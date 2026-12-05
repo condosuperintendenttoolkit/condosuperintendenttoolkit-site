@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CST Platform — The Building Trust Score</title>
+<meta name="description" content="CST turns a superintendent's daily work into a verified building score your board can trust, because on CST, work only counts after it is verified.">
+<style>
+  :root{
+    --green-900:#06231f; --green-800:#083830; --green-700:#063f39;
+    --cream:#fffdf6; --gold:#c9a227; --gold-soft:#e6d9ae; --ink:#22332f;
+    --muted:#5a6b64; --panel:#0a2e28; --panel-line:#155347;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background-color:var(--green-900);
+    background:linear-gradient(180deg,#083830 0%,#06231f 55%);
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    max-width:680px;margin:26px auto 34px;background:var(--cream);
+    border:3px solid var(--gold);box-shadow:0 12px 36px rgba(0,0,0,.45);
+  }
+  .inner{border:2px solid var(--gold);margin:10px;padding:4px;}
+  .frame{border:1px solid var(--gold-soft);padding:38px 34px 30px;}
+  @media (max-width:560px){ .frame{padding:28px 20px 24px;} .card{margin:12px 8px 20px;} }
+  .seal{display:block;margin:0 auto;width:110px;height:110px;}
+  .brand{
+    text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:11px;
+    letter-spacing:5px;color:var(--green-700);padding-top:12px;
+  }
+  .rule{width:150px;margin:16px auto 4px;border-top:1px solid var(--gold);}
+  .rule2{width:150px;margin:3px auto 0;border-top:1px solid var(--gold);}
+  .diamond{text-align:center;font-size:9px;color:var(--gold);padding:4px 0 10px;}
+  .eyebrow{
+    text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;
+    letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    font-size:31px;line-height:1.25;color:var(--green-700);text-align:center;
+    font-weight:bold;margin-bottom:16px;
+  }
+  @media (max-width:560px){ h1{font-size:25px;} }
+  .lede{font-size:17.5px;line-height:1.65;text-align:center;color:var(--ink);margin-bottom:12px;}
+  .basis{
+    font-size:12.5px;line-height:1.55;color:var(--muted);text-align:center;
+    font-style:italic;margin-bottom:8px;
+  }
+  section{margin-top:38px;}
+  .kicker{
+    font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:8px;
+  }
+  h2{font-size:23px;line-height:1.3;color:var(--green-700);margin-bottom:12px;}
+  p{font-size:16.5px;line-height:1.65;margin-bottom:14px;}
+  .approved{
+    font-size:18px;line-height:1.6;color:var(--green-700);
+    border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;
+  }
+  table.weights{width:100%;border-collapse:collapse;margin:16px 0 8px;}
+  table.weights th, table.weights td{
+    text-align:left;padding:10px 8px;border-bottom:1px solid var(--gold-soft);
+    font-size:15.5px;line-height:1.45;vertical-align:top;
+  }
+  table.weights th{
+    font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;
+  }
+  table.weights td.w{
+    font-size:22px;color:var(--green-700);font-weight:bold;text-align:right;white-space:nowrap;
+  }
+  table.weights th.w{text-align:right;}
+  .bands{font-size:14.5px;line-height:1.9;color:var(--ink);margin-top:10px;}
+  .bands strong{color:var(--green-700);}
+  .note{font-size:14px;line-height:1.6;color:var(--muted);}
+  .panel{
+    background:var(--panel);color:#eef3ec;border:1px solid var(--panel-line);
+    padding:22px 20px 18px;margin:18px 0 14px;
+  }
+  .panel .p-eyebrow{
+    font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:6px;
+  }
+  .panel .p-building{font-size:19px;color:#ffffff;margin-bottom:2px;}
+  .panel .p-sub{font-size:13px;color:#b9cdc4;margin-bottom:18px;font-style:italic;}
+  .score-row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+  .score-num{font-size:64px;line-height:.95;color:var(--gold);font-weight:bold;}
+  .score-meta{font-size:14px;line-height:1.55;color:#dbe7de;padding-bottom:6px;}
+  .score-meta strong{color:#ffffff;}
+  .band-label{
+    display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:11px;
+    letter-spacing:2px;color:#ffb3a0;text-transform:uppercase;margin-bottom:14px;
+  }
+  .cap{
+    border:1px solid #a4442f;background:rgba(164,68,47,.16);color:#ffd9cd;
+    font-size:14.5px;line-height:1.55;padding:12px 14px;margin-bottom:18px;
+  }
+  .cap strong{color:#ffffff;}
+  .comp{margin-bottom:11px;}
+  .comp-head{display:flex;justify-content:space-between;font-size:14px;color:#dbe7de;margin-bottom:4px;}
+  .comp-head .val{color:#ffffff;font-weight:bold;}
+  .bar{height:7px;background:#123c34;}
+  .bar i{display:block;height:7px;background:var(--gold);}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--panel-line);
+    padding-top:13px;margin-top:16px;font-size:13.5px;color:#b9cdc4;line-height:1.5;
+  }
+  .stats strong{color:#ffffff;}
+  ol.cycle{list-style:none;counter-reset:step;margin-top:6px;}
+  ol.cycle li{
+    counter-increment:step;position:relative;padding:0 0 18px 52px;font-size:16px;line-height:1.6;
+  }
+  ol.cycle li::before{
+    content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;
+    border:1px solid var(--gold);border-radius:50%;color:var(--green-700);
+    font-size:16px;font-weight:bold;text-align:center;line-height:34px;background:#fdf8ea;
+  }
+  ol.cycle li strong{color:var(--green-700);}
+  ul.plain{list-style:none;margin:4px 0 8px;}
+  ul.plain li{
+    font-size:16px;line-height:1.6;padding:0 0 10px 22px;position:relative;
+  }
+  ul.plain li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:10px;top:7px;}
+  .price-grid{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 6px;}
+  .price{
+    flex:1 1 160px;border:1px solid var(--gold-soft);background:#fdf8ea;
+    padding:16px 14px;text-align:center;
+  }
+  .price .amt{font-size:30px;color:var(--green-700);font-weight:bold;}
+  .price .per{font-size:13px;color:var(--muted);margin-bottom:6px;}
+  .price .who{font-size:14.5px;line-height:1.45;}
+  .cta-block{text-align:center;margin-top:42px;}
+  .cta-block p{font-size:16.5px;margin-bottom:18px;}
+  .cta{
+    display:inline-block;background:var(--green-700);color:#ffffff;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:3px;
+    padding:17px 38px;border:1px solid var(--green-700);text-transform:uppercase;
+  }
+  footer{
+    margin-top:44px;border-top:1px solid var(--gold-soft);padding-top:18px;
+    text-align:center;font-size:13.5px;line-height:1.7;color:var(--muted);
+  }
+  footer .f-brand{
+    font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:4px;color:var(--green-700);
+  }
+  footer .fine{font-size:11.5px;font-style:italic;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="inner">
+    <div class="frame">
+
+      <img class="seal" src="https://condosuperintendenttoolkit.com/images/selo-cst.png" width="110" height="110" alt="CST, Condo Superintendent Toolkit">
+      <div class="brand">CONDO SUPERINTENDENT TOOLKIT</div>
+      <div class="rule"></div><div class="rule2"></div>
+      <div class="diamond">&#9670;</div>
+
+      <div class="eyebrow">The CST Platform &middot; For property management and facilities companies</div>
+      <h1>A building score your board can trust.</h1>
+      <p class="lede">CST turns a superintendent&rsquo;s daily work into a verified building score, because on CST, work only counts after it is verified.</p>
+      <p class="basis">In a December 2026 review of the published materials of the platforms used in Canadian condominiums and facilities, no platform offered this combination.</p>
+
+      <section>
+        <div class="kicker">The Difference</div>
+        <h2>Declared complete. Then verified.</h2>
+        <p class="approved">&ldquo;On other platforms, the person who does the work marks it done. On CST, work only counts after it is verified.&rdquo;</p>
+        <p>The superintendent declares the work complete, with photo evidence attached. A supervisor then verifies it. Only verified work counts: in the record, in the report your office receives, and in the building&rsquo;s score.</p>
+        <p>The verifier is never the person who did the work, and the verifier&rsquo;s name stays on the record. Work that has been declared but not yet verified is shown exactly as that, carrying a visible seal: declared complete, awaiting verification.</p>
+      </section>
+
+      <section>
+        <div class="kicker">The Building Trust Score</div>
+        <h2>One score per building. Its formula, published.</h2>
+        <p class="approved">&ldquo;Our Building Trust Score is calculated only from verified records, and its formula is published to you: five components, fixed weights, no hidden adjustments.&rdquo;</p>
+        <table class="weights">
+          <tr><th>Component</th><th>What it measures</th><th class="w">Weight</th></tr>
+          <tr>
+            <td><strong>Evidence Coverage</strong></td>
+            <td>The share of closed activities carrying every piece of evidence the procedure requires.</td>
+            <td class="w">30</td>
+          </tr>
+          <tr>
+            <td><strong>Inspection Compliance</strong></td>
+            <td>The share of inspections completed inside their scheduled window.</td>
+            <td class="w">25</td>
+          </tr>
+          <tr>
+            <td><strong>Verification Rate</strong></td>
+            <td>The share of executed activities that passed independent supervisor verification.</td>
+            <td class="w">20</td>
+          </tr>
+          <tr>
+            <td><strong>Issue Resolution Time</strong></td>
+            <td>How resolution times compare with the service deadline set for each severity.</td>
+            <td class="w">15</td>
+          </tr>
+          <tr>
+            <td><strong>Reporting Accuracy</strong></td>
+            <td>The share of report figures that match the original records, checked in verifications and audits.</td>
+            <td class="w">10</td>
+          </tr>
+        </table>
+        <p class="bands">
+          <strong>90 to 100</strong> &middot; Reliable operation &nbsp;&nbsp;
+          <strong>75 to 89</strong> &middot; Solid, with located points of attention<br>
+          <strong>60 to 74</strong> &middot; Irregular, calls for a correction plan &nbsp;&nbsp;
+          <strong>Below 60</strong> &middot; Operation at risk
+        </p>
+        <p class="note">The score is always shown beside its five components, never alone. A building with less than 14 days of records, or fewer than 30 activities, shows &ldquo;insufficient data&rdquo; instead of an invented number. Declared work that is still awaiting verification never counts as verified, and past scores are never rewritten.</p>
+      </section>
+
+      <section>
+        <div class="kicker">The Director&rsquo;s Panel</div>
+        <h2>A good average never hides a critical problem.</h2>
+        <p class="approved">&ldquo;A good average never hides a critical problem. While a critical issue is overdue, the score is capped, and you see the reason on the same screen.&rdquo;</p>
+
+        <div class="panel">
+          <div class="p-eyebrow">Director&rsquo;s Panel &middot; Demonstration</div>
+          <div class="p-building">Harbourview Tower</div>
+          <div class="p-sub">A fictional demonstration building. Every figure below is demonstration data, calculated live by the platform&rsquo;s own scoring engine.</div>
+          <div class="score-row">
+            <div class="score-num">59</div>
+            <div class="score-meta">
+              <strong>Building Trust Score</strong><br>
+              Calculated score before the cap: <strong>87.5</strong><br>
+              Last 30 days
+            </div>
+          </div>
+          <span class="band-label">Operation at risk</span>
+          <div class="cap"><strong>Score capped at 59.</strong> One critical issue is past its deadline: Parking Level P1, a critical issue open past its 24 hour service deadline. The cap lifts only when the issue is resolved and verified.</div>
+          <div class="comp">
+            <div class="comp-head"><span>Evidence Coverage &middot; weight 30</span><span class="val">91.2</span></div>
+            <div class="bar"><i style="width:91.2%"></i></div>
+          </div>
+          <div class="comp">
+            <div class="comp-head"><span>Inspection Compliance &middot; weight 25</span><span class="val">86.4</span></div>
+            <div class="bar"><i style="width:86.4%"></i></div>
+          </div>
+          <div class="comp">
+            <div class="comp-head"><span>Verification Rate &middot; weight 20</span><span class="val">90.5</span></div>
+            <div class="bar"><i style="width:90.5%"></i></div>
+          </div>
+          <div class="comp">
+            <div class="comp-head"><span>Issue Resolution Time &middot; weight 15</span><span class="val">76.4</span></div>
+            <div class="bar"><i style="width:76.4%"></i></div>
+          </div>
+          <div class="comp">
+            <div class="comp-head"><span>Reporting Accuracy &middot; weight 10</span><span class="val">90.0</span></div>
+            <div class="bar"><i style="width:90%"></i></div>
+          </div>
+          <div class="stats">
+            <span><strong>68</strong> activities in the period</span>
+            <span><strong>57</strong> closed</span>
+            <span><strong>44</strong> inspections</span>
+            <span><strong>6</strong> declared complete, awaiting verification</span>
+          </div>
+        </div>
+        <p class="note">This is the screen your directors open. By every ordinary measure, this building is performing well, and its uncapped score of 87.5 would say so. The cap exists for the one thing the average would hide.</p>
+      </section>
+
+      <section>
+        <div class="kicker">The Inspection Cycle</div>
+        <h2>Every activity travels the same road.</h2>
+        <p>An inspection, a round, a work order, a meter reading, an issue response: on CST, everything is an activity, and every activity follows the same mandatory cycle. That cycle is what turns field work into a record your board can audit.</p>
+        <ol class="cycle">
+          <li><strong>Created.</strong> The activity exists with its building, its procedure and its deadline, set by management, by a supervisor, or by the preventive calendar itself.</li>
+          <li><strong>Assigned.</strong> A named person is responsible. An activity without an owner does not move.</li>
+          <li><strong>Executed, with evidence.</strong> The checklist is completed on the phone and the required photo evidence is attached. If the procedure requires a photograph, the activity cannot be concluded without it.</li>
+          <li><strong>Declared complete.</strong> Finishing the work moves the activity automatically into verification, carrying its visible seal: declared complete, awaiting verification.</li>
+          <li><strong>Independently verified.</strong> A supervisor confirms the work, or returns it with the reason recorded. Nobody verifies their own work.</li>
+          <li><strong>Closed.</strong> Confirmed, and preserved for audit with the complete history of everyone who touched it, and everything that was recorded along the way.</li>
+        </ol>
+        <p>Nothing is ever deleted. A correction is a new entry, so the history your board audits is the history that actually happened.</p>
+        <p class="approved">&ldquo;Every record carries its evidence, captured with a tamper-evident hash, in a history that is never deleted, only corrected by a new entry.&rdquo;</p>
+      </section>
+
+      <section>
+        <div class="kicker">The AI Assistant</div>
+        <h2>It works to raise the score. It never touches the record.</h2>
+        <p class="approved">&ldquo;Our AI works to raise each component of your score: it prioritizes the verification queue and warns before a deadline is missed. It never changes a record, and it never inflates the score.&rdquo;</p>
+        <ul class="plain">
+          <li>At capture, it checks that a photograph shows the item the procedure requires, and asks for a new photograph while the superintendent is still on site.</li>
+          <li>It watches each building&rsquo;s calendar and warns the assignee and the supervisor before an inspection falls due, not after.</li>
+          <li>It orders the supervisor&rsquo;s verification queue by risk and waiting time, and pre-checks records against the procedure. It prepares the verification; the supervisor decides.</li>
+          <li>It detects repeat failures on the same equipment and projects which open issues are about to pass their deadline, raising them in the queue with the reason.</li>
+          <li>Before a report leaves, it cross-checks every figure in the report against the original record and flags any difference for human correction.</li>
+        </ul>
+        <p>The AI suggests, warns, prioritizes and cross-checks. People decide. The score rises because the operation improved, and every action the AI takes is recorded and can be shown to you.</p>
+      </section>
+
+      <section>
+        <div class="kicker">The Founding Pilot</div>
+        <h2>A founding group, formed company by company.</h2>
+        <p>CST is forming its founding pilot group with the first property management and facilities companies. The pilot runs in one of your buildings, with scope and goals defined together before anything begins, and its start is confirmed company by company.</p>
+        <p>Companies that adopt the platform on an annual plan align the rollout on a video call with CST leadership, so the first building goes live with the operation, the team and the goals already agreed.</p>
+      </section>
+
+      <section>
+        <div class="kicker">Pricing</div>
+        <h2>Per building. Never per user.</h2>
+        <p>The price follows the operation, not the headcount. Your whole team works inside the platform, and nobody is charged for registering the people the platform depends on.</p>
+        <div class="price-grid">
+          <div class="price">
+            <div class="amt">US$49</div>
+            <div class="per">per building, per month</div>
+            <div class="who">One building</div>
+          </div>
+          <div class="price">
+            <div class="amt">US$39</div>
+            <div class="per">per building, per month</div>
+            <div class="who">Portfolios of 5 to 20 buildings</div>
+          </div>
+          <div class="price">
+            <div class="amt">US$29</div>
+            <div class="per">per building, per month</div>
+            <div class="who">Portfolios of 21 or more buildings</div>
+          </div>
+        </div>
+        <p class="note">All prices in US dollars. Setup and training are included for the first ten B2B contracts.</p>
+      </section>
+
+      <div class="cta-block">
+        <p>See the full cycle run, from the superintendent&rsquo;s phone to the director&rsquo;s screen, on the demonstration building.</p>
+        <a class="cta" href="mailto:contact@condosuperintendenttoolkit.com?subject=CST%20Platform%20demo%20request">Book a demo</a>
+      </div>
+
+      <footer>
+        <div class="f-brand">CONDO SUPERINTENDENT TOOLKIT</div>
+        condosuperintendenttoolkit.com &middot; contact@condosuperintendenttoolkit.com<br>
+        CST &middot; Canada
+        <div class="fine">Harbourview Tower is a fictional demonstration building, and the figures shown for it are demonstration data produced by the platform&rsquo;s scoring engine.</div>
+      </footer>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
