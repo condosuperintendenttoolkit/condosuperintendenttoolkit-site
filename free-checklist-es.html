@@ -462,6 +462,7 @@ footer h4.foot-brand{font-size:1.22rem;display:flex;align-items:center;gap:11px}
           </select>
           <input type="hidden" name="_subject" value="New checklist request (ES) — CST website">
           <input type="hidden" name="_next" value="https://condosuperintendenttoolkit.com/checklist-thanks-es.html">
+          <input type="hidden" name="src" id="cf-src" value="">
           <input type="hidden" name="source" id="cf-source" value="site">
           <button class="btn" type="submit">Quiero recibir la lista</button>
         </form>
@@ -505,6 +506,9 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classL
 <a class="talk-fab" href="index.html#contact" aria-label="Escríbenos">✉ Escríbenos</a>
 <script>
 (function(){function toast(m){var t=document.querySelector('.share-toast');if(!t){t=document.createElement('div');t.className='share-toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2000);}function fallback(u,done){try{var ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}catch(e){}}function copyLink(u){var done=function(){toast('Link copied!');};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){fallback(u,done);});}else{fallback(u,done);}}document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=window.location.href;if(navigator.share){try{var p=navigator.share({title:document.title,text:'Condo Superintendent Toolkit',url:u});if(p&&p.catch){p.catch(function(){});}}catch(e){}}else{copyLink(u);}});});})();
+</script>
+<script>
+(function(){var v=new URLSearchParams(window.location.search).get('src');if(v){var f=document.getElementById('cf-src');if(f){f.value=v;}}})();
 </script>
 </body>
 </html>
