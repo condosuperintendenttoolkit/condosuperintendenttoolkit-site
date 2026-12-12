@@ -86,6 +86,34 @@ gtag('config', 'G-BTX8YDN7W9');
   .nav button:hover{color:var(--text);background:rgba(255,255,255,.03)}
   .nav button.active{color:#fff;background:var(--gold-dim);border-color:rgba(201,162,39,.35)}
   .nav button.active svg{color:var(--gold-bright);opacity:1}
+  .nav a{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:40px;
+    color:var(--muted);padding:9px 12px;border-radius:8px;font-size:13.5px;font-weight:600;
+    text-decoration:none;border:1px solid transparent;transition:background .15s ease,color .15s ease;
+  }
+  .nav a:hover{color:var(--text);background:rgba(255,255,255,.03)}
+  .nav a svg{flex:0 0 18px;opacity:.85;color:var(--gold-bright)}
+  .soon-tag{
+    margin-left:auto;background:var(--gold);color:#141414;font-size:9px;font-weight:800;
+    letter-spacing:.8px;text-transform:uppercase;border-radius:999px;padding:3px 7px;white-space:nowrap;
+  }
+  .tabbar a{
+    flex:1;color:var(--muted);font-size:10px;font-weight:700;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;
+    border-radius:8px;position:relative;text-decoration:none;
+  }
+  .tabbar a .soon-tag{position:absolute;top:1px;right:calc(50% - 25px);margin-left:0;padding:1px 5px;font-size:8px}
+  .accounting-card{
+    padding:20px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;
+    gap:18px;border-color:rgba(201,162,39,.45);
+  }
+  .accounting-card h2{font-size:19px;line-height:1.3;margin:0 0 6px}
+  .accounting-card p{color:var(--muted);line-height:1.55;max-width:690px}
+  .accounting-link{text-decoration:none;flex:0 0 auto}
+  @media (max-width:860px){
+    .accounting-card{flex-direction:column;align-items:stretch;padding:18px 16px}
+    .accounting-link{text-align:center}
+  }
   .nav .badge{margin-left:auto;background:var(--gold);color:#141414;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
   .nav .badge.red{background:var(--red);color:#fff}
   .side-foot{margin-top:auto;padding:12px 6px 0;border-top:1px solid var(--line)}
@@ -407,6 +435,15 @@ gtag('config', 'G-BTX8YDN7W9');
         <iframe src="https://www.youtube.com/embed/FQrMgC2-y4E" title="CST Platform Demo: The Building Trust Score in Action" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <p style="color:var(--muted2);font-size:12.5px;margin:10px 0 0">Prefer YouTube? <a href="https://www.youtube.com/watch?v=FQrMgC2-y4E" target="_blank" rel="noopener" style="color:var(--gold-bright)">Watch the film on the CST channel</a>. Harbourview Tower is a demonstration building; every figure is demonstration data.</p>
+    </div>
+
+    <div class="card accounting-card" id="accountingModule">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px">Platform module &middot; Coming Soon</div>
+        <h2>Accounting</h2>
+        <p>Preview the module now under construction: the monthly closing package, dual approval, invoice verification, budget against actual, transparency and the audit trail &mdash; prepared for the building&rsquo;s own accountant.</p>
+      </div>
+      <a class="btn btn-gold accounting-link" href="platform-accounting.html">Preview Accounting</a>
     </div>
 
     <div class="card fatal" id="fatalError">
@@ -3648,7 +3685,8 @@ window.CST_DATA = {
     dashboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="12" width="7.5" height="9" rx="1.5"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.5"/></svg>',
     inspections: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg>',
     verification: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>',
-    issues: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+    issues: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    accounting: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 6h8M8 10h5"/></svg>'
   };
   var SCREENS = [
     { id: "dashboard", label: "Dashboard" },
@@ -3663,10 +3701,12 @@ window.CST_DATA = {
       var b = s.badge ? s.badge() : 0;
       return '<button data-screen="' + s.id + '">' + ICONS[s.id] + '<span>' + s.label + '</span>' + (b ? '<span class="badge' + (s.red ? " red" : "") + '">' + b + '</span>' : '') + '</button>';
     }).join("");
+    $("sideNav").insertAdjacentHTML("beforeend", '<a href="platform-accounting.html">' + ICONS.accounting + '<span>Accounting</span><span class="soon-tag">Soon</span></a>');
     $("tabBar").innerHTML = SCREENS.map(function(s){
       var b = s.badge ? s.badge() : 0;
       return '<button data-screen="' + s.id + '">' + ICONS[s.id] + '<span>' + s.label + '</span>' + (b ? '<span class="tb-badge' + (s.red ? " red" : "") + '">' + b + '</span>' : '') + '</button>';
     }).join("");
+    $("tabBar").insertAdjacentHTML("beforeend", '<a href="platform-accounting.html">' + ICONS.accounting + '<span>Accounting</span><span class="soon-tag">Soon</span></a>');
     document.querySelectorAll("[data-screen]").forEach(function(btn){
       btn.addEventListener("click", function(){ showScreen(btn.getAttribute("data-screen")); });
     });
