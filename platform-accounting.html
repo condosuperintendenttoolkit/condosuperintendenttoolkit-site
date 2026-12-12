@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CST Platform — Accounting Module · Coming Soon</title>
+<meta name="description" content="Preview of the CST platform's Accounting module, now under construction: the closed monthly package, dual approval, invoice verification, budget against actual, transparency and audit trail.">
+<style>
+  :root{
+    --navy-950:#040b16; --navy-900:#071426; --navy-800:#0a1c33; --navy-700:#10283f;
+    --gold:#c9a227; --gold-soft:#e6d9ae; --gold-dim:#8a742f;
+    --ink:#e9edf3; --muted:#9db1c6; --faint:#6e8299;
+    --panel:#050f1f; --panel-line:#1d3a58;
+    --ok:#8fd0a0; --warn:#e6c15c; --blocked:#eda08c;
+    color-scheme:dark;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background-color:var(--navy-950);
+    background:linear-gradient(180deg,#0a1c33 0%,#040b16 55%);
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .card{
+    max-width:720px;margin:26px auto 34px;background:var(--navy-800);
+    background:linear-gradient(180deg,#0c2038 0%,#08182c 100%);
+    border:3px solid var(--gold);box-shadow:0 12px 36px rgba(0,0,0,.55);
+  }
+  .inner{border:2px solid var(--gold);margin:10px;padding:4px;}
+  .frame{border:1px solid rgba(201,162,39,.45);padding:38px 34px 30px;}
+
+  .seal{display:block;margin:0 auto;width:110px;height:110px;}
+  .brand{
+    text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:11px;
+    letter-spacing:5px;color:var(--gold-soft);padding-top:12px;
+  }
+  .rule{width:150px;margin:16px auto 4px;border-top:1px solid var(--gold);}
+  .rule2{width:150px;margin:3px auto 0;border-top:1px solid var(--gold);}
+  .diamond{text-align:center;font-size:9px;color:var(--gold);padding:4px 0 10px;}
+
+  /* Module rail */
+  .rail{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    border-top:1px solid rgba(201,162,39,.35);border-bottom:1px solid rgba(201,162,39,.35);
+    padding:12px 4px;margin:6px 0 30px;
+  }
+  .rail .mod{
+    font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--muted);padding:10px 12px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .rail .mod.active{
+    color:var(--gold-soft);border-color:var(--gold);background:rgba(201,162,39,.08);
+  }
+  .rail .tag{
+    display:inline-block;margin-left:7px;padding:2px 7px;font-size:9px;letter-spacing:1.5px;
+    color:#0a1c33;background:var(--gold);vertical-align:1px;
+  }
+
+  .eyebrow{
+    text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;
+    letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;
+  }
+  .soon-wrap{text-align:center;margin-bottom:18px;}
+  .soon{
+    display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+    letter-spacing:4px;color:#0a1c33;background:var(--gold);
+    padding:10px 22px 10px 26px;text-transform:uppercase;font-weight:bold;
+  }
+  h1{
+    font-size:31px;line-height:1.25;color:#ffffff;text-align:center;
+    font-weight:bold;margin-bottom:16px;
+  }
+  @media (max-width:560px){ h1{font-size:25px;} }
+  .lede{font-size:17.5px;line-height:1.65;text-align:center;color:var(--ink);margin-bottom:12px;}
+  .notice{
+    border:1px solid var(--gold);background:rgba(201,162,39,.07);
+    padding:14px 16px;margin:20px 0 4px;font-size:14.5px;line-height:1.6;color:var(--gold-soft);
+    text-align:center;
+  }
+  .notice strong{
+    font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;
+  }
+  section{margin-top:38px;}
+  .kicker{
+    font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:8px;
+  }
+  h2{font-size:23px;line-height:1.3;color:#ffffff;margin-bottom:12px;}
+  p{font-size:16.5px;line-height:1.65;margin-bottom:14px;}
+  .approved{
+    font-size:18px;line-height:1.6;color:var(--gold-soft);
+    border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;
+  }
+  .note{font-size:14px;line-height:1.6;color:var(--muted);}
+
+  /* Preview panel */
+  .panel{
+    background:var(--panel);color:#eef3ec;border:1px solid var(--panel-line);
+    padding:22px 20px 18px;margin:18px 0 14px;
+  }
+  .panel .p-eyebrow{
+    font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:6px;
+  }
+  .panel .p-building{font-size:19px;color:#ffffff;margin-bottom:2px;}
+  .panel .p-sub{font-size:13px;color:#a9bfd4;margin-bottom:16px;font-style:italic;line-height:1.5;}
+
+  /* Month at a glance */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 6px;}
+  .kpi{border:1px solid var(--panel-line);background:rgba(201,162,39,.04);padding:10px 10px 8px;}
+  .kpi .k-label{
+    font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;margin-bottom:5px;line-height:1.5;
+  }
+  .kpi .k-value{font-size:17px;color:#ffffff;font-weight:bold;line-height:1.25;}
+  .kpi .k-sub{font-size:11.5px;color:var(--faint);font-style:italic;margin-top:3px;line-height:1.45;}
+  .kpi .k-sub .over{color:var(--warn);font-style:normal;}
+  .funds{
+    display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:#a9bfd4;
+    border-top:1px solid var(--panel-line);padding-top:11px;margin-top:10px;line-height:1.5;
+  }
+  .funds strong{color:#ffffff;}
+  .funds .f-name{
+    font-family:Arial,Helvetica,sans-serif;font-size:9.5px;letter-spacing:2px;
+    color:var(--gold);text-transform:uppercase;margin-right:6px;
+  }
+  .meter{height:5px;background:#16304e;margin-top:7px;position:relative;}
+  .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);display:block;}
+
+  table.pkg{width:100%;border-collapse:collapse;margin:6px 0 4px;}
+  table.pkg th, table.pkg td{
+    text-align:left;padding:10px 6px;border-bottom:1px solid #16304e;
+    font-size:14.5px;line-height:1.45;vertical-align:top;color:#dbe4ee;
+  }
+  table.pkg th{
+    font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;
+  }
+  table.pkg td.amt{text-align:right;white-space:nowrap;color:#ffffff;font-weight:bold;}
+  table.pkg th.amt{text-align:right;}
+  table.pkg td .doc{display:block;font-size:12px;color:var(--faint);font-style:italic;margin-top:2px;}
+  .sub-head{
+    font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin:18px 0 4px;
+  }
+  .blocked-box{
+    border:1px dashed #8a4636;background:rgba(164,68,47,.08);
+    padding:12px 12px 8px;margin:14px 0 4px;
+  }
+  .blocked-box .b-head{
+    font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:2.5px;
+    color:var(--blocked);text-transform:uppercase;margin-bottom:8px;
+  }
+  .blocked-box .b-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 10px;}
+  .blocked-box .b-desc{flex:1 1 180px;font-size:14px;line-height:1.45;color:#d8c6bf;}
+  .blocked-box .b-desc .doc{display:block;font-size:12px;color:#a98d84;font-style:italic;margin-top:2px;}
+  .blocked-box .b-amt{font-size:14px;color:#e8d5cf;font-weight:bold;white-space:nowrap;}
+  .chip{
+    display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:9.5px;
+    letter-spacing:1.5px;text-transform:uppercase;padding:4px 8px;margin:0 4px 4px 0;
+    border:1px solid;white-space:nowrap;
+  }
+  .chip.verified{color:var(--gold-soft);border-color:var(--gold-dim);}
+  .chip.approved{color:var(--ok);border-color:#3f7a52;}
+  .chip.awaiting{color:var(--warn);border-color:#7a6526;}
+  .chip.blocked{color:var(--blocked);border-color:#8a4636;background:rgba(164,68,47,.16);}
+
+  /* Budget vs actual */
+  table.bva{width:100%;border-collapse:collapse;margin:4px 0 2px;}
+  table.bva th, table.bva td{
+    text-align:left;padding:8px 6px;border-bottom:1px solid #16304e;
+    font-size:13.5px;line-height:1.4;vertical-align:middle;color:#dbe4ee;
+  }
+  table.bva th{
+    font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;
+  }
+  table.bva td.num, table.bva th.num{text-align:right;white-space:nowrap;}
+  table.bva td.num{color:#ffffff;}
+  table.bva td.bar-cell{width:26%;}
+  .bar{height:5px;background:#16304e;position:relative;min-width:70px;}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);display:block;}
+  .bar i.over{background:var(--warn);}
+  .delta{font-size:12px;color:var(--ok);white-space:nowrap;}
+  .delta.over{color:var(--warn);}
+
+  /* Delinquency aging */
+  .aging{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+  .aging .bucket{
+    flex:1 1 120px;border:1px solid var(--panel-line);padding:9px 10px 7px;
+    background:rgba(201,162,39,.03);
+  }
+  .aging .a-label{
+    font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;margin-bottom:4px;
+  }
+  .aging .a-value{font-size:15.5px;color:#ffffff;font-weight:bold;}
+  .aging .a-value.old{color:var(--warn);}
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--panel-line);
+    padding-top:13px;margin-top:16px;font-size:13.5px;color:#a9bfd4;line-height:1.5;
+  }
+  .stats strong{color:#ffffff;}
+  .trail{border-top:1px solid var(--panel-line);margin-top:16px;padding-top:14px;}
+  .trail .t-head{
+    font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:10px;
+  }
+  .trail ul{list-style:none;}
+  .trail li{
+    font-size:13.5px;line-height:1.55;color:#c3d2e2;padding:0 0 8px 18px;position:relative;
+  }
+  .trail li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:9px;top:5px;}
+  .trail li .when{color:var(--faint);font-style:italic;}
+
+  ol.cycle{list-style:none;counter-reset:step;margin-top:6px;}
+  ol.cycle li{
+    counter-increment:step;position:relative;padding:0 0 18px 52px;font-size:16px;line-height:1.6;
+  }
+  ol.cycle li::before{
+    content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;
+    border:1px solid var(--gold);border-radius:50%;color:var(--gold-soft);
+    font-size:16px;font-weight:bold;text-align:center;line-height:34px;background:rgba(201,162,39,.08);
+  }
+  ol.cycle li strong{color:#ffffff;}
+  ul.plain{list-style:none;margin:4px 0 8px;}
+  ul.plain li{
+    font-size:16px;line-height:1.6;padding:0 0 10px 22px;position:relative;
+  }
+  ul.plain li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:10px;top:7px;}
+  ul.plain li strong{color:#ffffff;}
+  footer{
+    margin-top:44px;border-top:1px solid rgba(201,162,39,.35);padding-top:18px;
+    text-align:center;font-size:13.5px;line-height:1.7;color:var(--muted);
+  }
+  footer .f-brand{
+    font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:4px;color:var(--gold-soft);
+  }
+  footer .roadmap{font-size:15.5px;line-height:1.6;color:var(--ink);margin:10px 0 4px;font-style:italic;}
+  footer .fine{font-size:11.5px;font-style:italic;margin-top:8px;}
+
+  /* Responsive overrides — kept last so they win the cascade */
+  @media (max-width:560px){
+    .frame{padding:28px 18px 24px;} .card{margin:12px 8px 20px;}
+    .panel{padding:18px 12px 14px;}
+    table.pkg{table-layout:fixed;}
+    table.pkg th, table.pkg td{font-size:12.5px;padding:8px 4px;}
+    table.pkg th:nth-child(1){width:37%;}
+    table.pkg th:nth-child(2){width:38%;}
+    table.pkg th:nth-child(3){width:25%;}
+    table.pkg td.amt{font-size:12px;}
+    .chip{white-space:normal;font-size:9px;letter-spacing:1px;padding:3px 6px;}
+    .kpis{grid-template-columns:1fr 1fr;}
+    table.bva td.bar-cell{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="inner">
+    <div class="frame">
+
+      <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="CST seal">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#c9a227" stroke-width="2"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#c9a227" stroke-width="1"/>
+        <path d="M60 22 L66 30 L60 38 L54 30 Z" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+        <path d="M44 92 L44 48 L60 40 L76 48 L76 92" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="38" y1="92" x2="82" y2="92" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="52" y1="56" x2="58" y2="56" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="62" y1="56" x2="68" y2="56" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="52" y1="66" x2="58" y2="66" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="62" y1="66" x2="68" y2="66" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="52" y1="76" x2="58" y2="76" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="62" y1="76" x2="68" y2="76" stroke="#c9a227" stroke-width="1.5"/>
+        <path d="M30 60 L34 60 M86 60 L90 60" stroke="#c9a227" stroke-width="1.5"/>
+      </svg>
+      <div class="brand">CONDO SUPERINTENDENT TOOLKIT</div>
+      <div class="rule"></div><div class="rule2"></div>
+      <div class="diamond">&#9670;</div>
+
+      <nav class="rail" aria-label="Platform modules">
+        <span class="mod">Inspections &amp; Reports</span>
+        <span class="mod">Verification Queue</span>
+        <span class="mod">Issues</span>
+        <span class="mod">Director&rsquo;s Panel</span>
+        <span class="mod active">Accounting<span class="tag">Coming Soon</span></span>
+      </nav>
+
+      <div class="eyebrow">The CST Platform &middot; Module Preview</div>
+      <div class="soon-wrap"><span class="soon">Coming Soon</span></div>
+      <h1>Accounting, closed with evidence.</h1>
+      <p class="lede">The Accounting module opens on the building&rsquo;s financial health and closes the month as one package &mdash; approved invoices, evidence and reports &mdash; prepared for the building&rsquo;s own accountant, with every figure traceable to the document behind it.</p>
+
+      <div class="notice">
+        <strong>Preview only</strong>
+        This module is being built. This screen shows the design with sample data; nothing on it can be operated, and no real building data appears here.
+      </div>
+
+      <section>
+        <div class="kicker">The Monthly Closing Package</div>
+        <h2>The month, at a glance &mdash; then closed as one package.</h2>
+        <p>The module opens the way a director opens the month: what was collected, what is overdue, where the reserve fund stands, and how spending runs against the budget. Below it, suppliers and service providers upload their own invoices in their own portal, each one seeing only their own documents. Every invoice is verified and approved before the package can close. When the month closes, the accountant receives the complete package &mdash; invoices, evidence and reports together, in working format &mdash; instead of chasing paper.</p>
+
+        <div class="panel">
+          <div class="p-eyebrow">Monthly Closing Package &middot; Preview</div>
+          <div class="p-building">Demo Building</div>
+          <div class="p-sub">A fictional building. Sample closing for one month, shown in progress to preview the module&rsquo;s design.</div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="k-label">Fees collected</div>
+              <div class="k-value">$48,210</div>
+              <div class="k-sub">of $51,300 expected this month</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Overdue fees</div>
+              <div class="k-value">$4,230</div>
+              <div class="k-sub">aged below, by how long</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Reserve fund</div>
+              <div class="k-value">$86,450</div>
+              <div class="k-sub">of $120,000 target</div>
+              <div class="meter"><i style="width:72%"></i></div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Operating balance</div>
+              <div class="k-value">$31,275</div>
+              <div class="k-sub">at this closing</div>
+            </div>
+          </div>
+          <div class="funds">
+            <span><span class="f-name">Operating fund</span>Day-to-day expenses, closed monthly</span>
+            <span><span class="f-name">Reserve fund</span><strong>$2,150</strong> contributed this month &middot; tracked apart, always</span>
+          </div>
+
+          <div class="sub-head">Latest invoices in this closing</div>
+          <table class="pkg">
+            <tr><th>Invoice</th><th>Status</th><th class="amt">Amount</th></tr>
+            <tr>
+              <td>Elevator maintenance &mdash; monthly service<span class="doc">Document key verified &middot; original locked</span></td>
+              <td><span class="chip verified">Verified</span><span class="chip approved">Approved &middot; Manager + Board</span></td>
+              <td class="amt">$1,240.00</td>
+            </tr>
+            <tr>
+              <td>Cleaning supplies<span class="doc">Document key verified &middot; original locked</span></td>
+              <td><span class="chip verified">Verified</span><span class="chip approved">Approved &middot; Manager</span></td>
+              <td class="amt">$386.75</td>
+            </tr>
+            <tr>
+              <td>Landscaping services<span class="doc">Document key verified &middot; original locked</span></td>
+              <td><span class="chip verified">Verified</span><span class="chip awaiting">Awaiting board</span></td>
+              <td class="amt">$920.00</td>
+            </tr>
+            <tr>
+              <td>Plumbing repair<span class="doc">Document key verified &middot; original locked</span></td>
+              <td><span class="chip verified">Verified</span><span class="chip approved">Approved &middot; Manager</span></td>
+              <td class="amt">$455.20</td>
+            </tr>
+          </table>
+          <div class="blocked-box">
+            <div class="b-head">Blocked at entry &middot; Not in the package</div>
+            <div class="b-row">
+              <span class="b-desc">Elevator maintenance &mdash; second submission<span class="doc">Same document key as an invoice already on record</span></span>
+              <span class="chip blocked">Duplicate blocked</span>
+              <span class="b-amt">$1,240.00</span>
+            </div>
+          </div>
+
+          <div class="sub-head">Budget against actual &middot; Selected categories</div>
+          <table class="bva">
+            <tr><th>Category</th><th class="num">Budget</th><th class="num">Actual</th><th class="bar-cell"></th><th class="num"></th></tr>
+            <tr>
+              <td>Elevator</td><td class="num">$1,300</td><td class="num">$1,240</td>
+              <td class="bar-cell"><div class="bar"><i style="width:95%"></i></div></td>
+              <td class="num"><span class="delta">5% under</span></td>
+            </tr>
+            <tr>
+              <td>Cleaning &amp; supplies</td><td class="num">$420</td><td class="num">$387</td>
+              <td class="bar-cell"><div class="bar"><i style="width:92%"></i></div></td>
+              <td class="num"><span class="delta">8% under</span></td>
+            </tr>
+            <tr>
+              <td>Landscaping</td><td class="num">$900</td><td class="num">$920</td>
+              <td class="bar-cell"><div class="bar"><i class="over" style="width:100%"></i></div></td>
+              <td class="num"><span class="delta over">2% over</span></td>
+            </tr>
+            <tr>
+              <td>Utilities</td><td class="num">$2,850</td><td class="num">$2,731</td>
+              <td class="bar-cell"><div class="bar"><i style="width:96%"></i></div></td>
+              <td class="num"><span class="delta">4% under</span></td>
+            </tr>
+            <tr>
+              <td>Repairs &amp; plumbing</td><td class="num">$600</td><td class="num">$455</td>
+              <td class="bar-cell"><div class="bar"><i style="width:76%"></i></div></td>
+              <td class="num"><span class="delta">24% under</span></td>
+            </tr>
+          </table>
+
+          <div class="sub-head">Overdue fees &middot; Aged</div>
+          <div class="aging">
+            <div class="bucket"><div class="a-label">1&ndash;30 days</div><div class="a-value">$2,410</div></div>
+            <div class="bucket"><div class="a-label">31&ndash;60 days</div><div class="a-value">$1,180</div></div>
+            <div class="bucket"><div class="a-label">Over 60 days</div><div class="a-value old">$640</div></div>
+          </div>
+
+          <div class="stats">
+            <span><strong>23</strong> documents in this closing</span>
+            <span><strong>22</strong> verified and approved</span>
+            <span><strong>1</strong> awaiting board approval</span>
+            <span>Evidence attached to <strong>every line</strong></span>
+          </div>
+          <div class="trail">
+            <div class="t-head">Audit Trail &middot; Latest Entries</div>
+            <ul>
+              <li>Supplier portal uploaded an invoice. <span class="when">Nov 3 &middot; 09:14</span></li>
+              <li>Manager approved an invoice below the board threshold. <span class="when">Nov 4 &middot; 16:02</span></li>
+              <li>Board member approved an invoice above the threshold. <span class="when">Nov 5 &middot; 11:47</span></li>
+              <li>Manager downloaded the draft package for review. <span class="when">Nov 6 &middot; 08:31</span></li>
+              <li>Manager entered a correction as a new entry; the original entry stands. <span class="when">Nov 6 &middot; 09:05</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">The blocked submission never entered the closing: its document key matched an invoice already on record, so it was stopped at entry, and the attempt itself is part of the record. The package closes only when every line is verified and approved &mdash; the landscaping invoice above joins it the moment the board approves. The overdue panel is a statement of the record at closing, aged from each unit&rsquo;s own ledger; collecting it stays the building&rsquo;s process, supported by the record.</p>
+      </section>
+
+      <section>
+        <div class="kicker">The Designed Flow</div>
+        <h2>From invoice to closed package.</h2>
+        <p>Every invoice travels the same road, and no step can be skipped. The platform checks; people approve. The design goal is simple: an attempt can be made, but it cannot pass the checks &mdash; and it always leaves a trace.</p>
+        <ol class="cycle">
+          <li><strong>Uploaded by the supplier.</strong> Material suppliers and service providers upload their own invoices in their own portal. Each account sees only its own documents &mdash; never another supplier&rsquo;s prices, never the building&rsquo;s other business.</li>
+          <li><strong>Verified against the official record.</strong> Each invoice carries a unique document key. The platform checks the document against the official record &mdash; issuer, value and date must match. A document that does not match does not pass, and the same key submitted twice is blocked at entry as a duplicate.</li>
+          <li><strong>The original is locked.</strong> At the moment of upload, the original file is sealed with a tamper-evident hash and a timestamp. Replacing a file creates a new, visible version; the original never disappears.</li>
+          <li><strong>Approved twice, never by the uploader.</strong> The manager approves every invoice; above a threshold set by the building, a board member approves as well. The person who uploads an invoice is never the person who approves it.</li>
+          <li><strong>Closed into the package.</strong> Approved invoices, their evidence and the month&rsquo;s reports close together into the Monthly Closing Package. The package is delivered to the building&rsquo;s accountant in working format &mdash; the statement of accounts as a document, and the entries as a spreadsheet &mdash; ready to work from.</li>
+          <li><strong>Rendered as the Statement of Accounts Book.</strong> The closed package becomes the building&rsquo;s book of accounts for the month: the statement carries the evidence attached to every line, the budget stands beside what was actually spent, and the overdue record is aged and dated. Anyone rendering or reviewing the accounts can open the document behind any figure. The audit trail records who viewed, downloaded, approved or corrected what, and when. Nothing is deleted; a correction is a new entry.</li>
+        </ol>
+      </section>
+
+      <section>
+        <div class="kicker">Dual Approval</div>
+        <h2>Two signatures. Two different people.</h2>
+        <p class="approved">&ldquo;Whoever uploads an invoice never approves it. Above the building&rsquo;s threshold, the board approves too &mdash; and both names stay on the record.&rdquo;</p>
+        <p>Approval is a separate role from upload, by design. The manager reviews and approves; invoices above the threshold wait for a board member&rsquo;s approval before the package can close. An invoice still awaiting its second approval is shown exactly as that &mdash; it is never counted as approved.</p>
+      </section>
+
+      <section>
+        <div class="kicker">Transparency View</div>
+        <h2>Accounts you can open, line by line.</h2>
+        <p class="approved">&ldquo;Every line of the statement carries the document behind it. A figure you cannot trace is a figure you do not have to accept.&rdquo;</p>
+        <ul class="plain">
+          <li><strong>The Statement of Accounts Book</strong> for the month &mdash; statement, budget against actual and the aged overdue record in one document &mdash; with the verified invoice and its evidence attached to every line.</li>
+          <li><strong>Two funds, never mixed.</strong> Operating and reserve money are kept apart in every view, and the reserve fund is tracked against its target at every closing.</li>
+          <li><strong>Locked originals</strong> behind each document, sealed by hash and timestamp at upload, so what was approved is what is shown.</li>
+          <li><strong>The full audit trail</strong> &mdash; views, downloads, approvals and corrections, each with its role and its time &mdash; open to the board at any moment.</li>
+        </ul>
+        <p>Nothing in the record is ever deleted. When something is corrected, the correction is a new entry beside the original, so the history the board reviews is the history that actually happened.</p>
+      </section>
+
+      <section>
+        <div class="kicker">Beyond the Package</div>
+        <h2>Where the road goes next.</h2>
+        <p>The closing package is the first step, not the whole road. Later steps on the same roadmap &mdash; payment processing for building fees, automatic bank feeds for reconciliation, and a payment view for each unit &mdash; are delivered with regulated partners, in their own time. They are named here as direction only: they are not part of this module, and no date is promised for them.</p>
+      </section>
+
+      <footer>
+        <div class="f-brand">CONDO SUPERINTENDENT TOOLKIT</div>
+        <p class="roadmap">Accounting is the first service expansion on the CST roadmap, delivered with the building's own accountant.</p>
+        <div class="fine">Demo Building is a fictional building, and all figures shown are sample data presented to preview a module that is under construction.</div>
+      </footer>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
