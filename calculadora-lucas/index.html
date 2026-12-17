@@ -200,6 +200,88 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
 .sobre-txt p{font-size:15px;line-height:1.65;color:#dbe6f4;}
 .rodape{text-align:center;color:#54749e;font-size:12px;padding:20px 10px 6px;line-height:1.6;}
 .oculto{display:none!important;}
+
+/* ============================================================
+   V2 PREMIUM — padrão Alvora: polimento, respiro e detalhe
+   ============================================================ */
+h2.titulo{letter-spacing:.2px;margin:4px 0 12px;}
+.card{padding:18px;}
+.btn{letter-spacing:.3px;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+input.campo,select.campo,textarea.campo{transition:border-color .18s ease;}
+.eq-linha input{transition:border-color .18s ease;}
+.eq-linha input:focus{border-color:var(--gold);outline:none;}
+.teclado button{transition:transform .1s ease, background .12s ease;}
+.chip{transition:background .18s ease, color .18s ease, border-color .18s ease;}
+.menu-grade button{transition:border-color .18s ease, background .18s ease, transform .15s ease;}
+.menu-grade button:active{transform:scale(.98);}
+/* ---------- Memória da calculadora ---------- */
+.memoria{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:7px;margin-bottom:10px;align-items:center;}
+.memoria button{
+  background:var(--navy3);border:1px solid #2b4a73;color:#cfe0f5;border-radius:10px;
+  min-height:40px;font-size:13.5px;font-weight:700;cursor:pointer;letter-spacing:.4px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.memoria button:active{border-color:var(--gold);background:var(--navy4);}
+.mem-ind{color:var(--gold2);font-size:12.5px;font-weight:700;padding:0 2px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+/* ---------- Menu de temas (Passo a passo) ---------- */
+.menu-grupo{margin:22px 0 4px;}
+.menu-grupo:first-of-type{margin-top:8px;}
+.menu-grupo h3{
+  display:flex;align-items:center;gap:10px;margin:0 0 11px;
+  font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold2);
+}
+.menu-grupo h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,39,.55),rgba(201,162,39,0));}
+.tema-item{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid #2b4a73;border-radius:var(--radius);
+  padding:15px 16px;margin-bottom:9px;color:var(--ink);
+  transition:border-color .18s ease, background .18s ease, transform .15s ease;
+}
+.tema-item:active{transform:scale(.99);border-color:var(--gold);}
+.tema-item .tt{flex:1;min-width:0;}
+.tema-item .tt b{display:block;font-size:15.5px;font-weight:700;line-height:1.3;}
+.tema-item .tt span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px;}
+.tema-item .seta{color:var(--gold2);font-size:22px;font-weight:300;flex:0 0 auto;}
+.voltar-temas{
+  background:none;border:none;color:var(--gold2);font-size:14.5px;font-weight:700;cursor:pointer;
+  padding:8px 2px;margin-bottom:6px;display:inline-flex;align-items:center;gap:6px;letter-spacing:.2px;
+}
+/* ---------- Passos: Modo Aula ---------- */
+.passo{padding:14px 16px;animation:passoIn .38s ease both;}
+@keyframes passoIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+.oculto-passo{display:none!important;}
+.passo .conta.rica{
+  font-family:inherit;font-size:16.5px;line-height:2;background:#122540;
+  border-radius:8px;padding:10px 12px;margin:8px 0;word-break:normal;overflow-x:auto;
+}
+.regra{
+  margin-top:10px;padding:9px 12px;border-left:2px solid var(--gold);
+  background:rgba(201,162,39,.07);border-radius:0 8px 8px 0;
+  color:#d9e4f2;font-size:13.5px;line-height:1.55;font-style:italic;
+}
+.regra span{
+  display:block;font-style:normal;font-size:10.5px;font-weight:800;
+  letter-spacing:1.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:3px;
+}
+.aula-controles{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;}
+.aula-controles .btn.peq{margin-top:0;}
+.aula-controles .btn[disabled]{opacity:.45;cursor:default;transform:none;}
+.aula-contador{color:var(--muted);font-size:13px;font-weight:600;margin-left:auto;font-variant-numeric:tabular-nums;}
+.passo .conta{word-break:normal;overflow-wrap:break-word;}
+.resposta-final{animation:passoIn .38s ease both;}
+/* ---------- Matemática rica ---------- */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .16em;line-height:1.18;font-size:.94em;}
+.frac .fnum{padding:0 .32em;border-bottom:1.6px solid currentColor;}
+.frac .fden{padding:0 .32em;}
+.raiz .radicando{border-top:1.6px solid currentColor;padding:0 .18em 0 .05em;}
+.passo sup,.conta.rica sup{font-size:.72em;}
+.passo sub,.conta.rica sub{font-size:.72em;}
+/* ---------- Tabelas dentro dos passos ---------- */
+.mat-wrap{display:flex;justify-content:center;overflow-x:auto;margin:6px 0;}
+table.mat-tab{border-collapse:collapse;}
+table.mat-tab td{border:1px solid #2b4a73;padding:8px 13px;text-align:center;background:#0a1524;font-size:16.5px;font-variant-numeric:tabular-nums;}
+.passo table.tabela{font-size:14.5px;}
+.passo table.tabela td:first-child,.passo table.tabela th:first-child{text-align:right;}
 </style>
 </head>
 <body>
@@ -245,24 +327,82 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
     <button class="chip" id="chipFracao">Modo fração exata</button>
     <button class="chip" id="chipHist">Ver histórico</button>
   </div>
+  <div class="memoria">
+    <button data-mem="MC">MC</button>
+    <button data-mem="MR">MR</button>
+    <button data-mem="M+">M+</button>
+    <button data-mem="M-">M−</button>
+    <button data-mem="MS">MS</button>
+    <span class="mem-ind" id="memInd"></span>
+  </div>
   <div class="teclado" id="teclado"></div>
   <p class="dica">Toque no resultado para alternar entre fração e decimal. No modo fração exata, contas com inteiros e decimais são feitas sem erro de arredondamento. Use C(n;r) para combinações e P(n;r) para permutações.</p>
 </section>
 
 <!-- ================= PASSO A PASSO ================= -->
 <section class="tela" id="tela-resolver">
-  <h2 class="titulo">Resolver com passo a passo</h2>
-  <p class="dica">Escolha o tipo de problema, preencha os valores e veja a resolução completa, do jeito que se escreve no caderno.</p>
-  <div class="abas" id="abasSolver">
-    <button data-solver="eq1" class="ativo">Equação 1º grau</button>
-    <button data-solver="eq2">Equação 2º grau</button>
-    <button data-solver="sist">Sistema 2×2</button>
-    <button data-solver="frac">Frações</button>
-    <button data-solver="porc">Porcentagem</button>
-    <button data-solver="regra3">Regra de três</button>
+  <h2 class="titulo">Passo a passo</h2>
+  <p class="dica">Escolha um tema, preencha os valores e revele a resolução um passo de cada vez, no seu ritmo, do jeito que se escreve no caderno. É o Modo Aula: cada passo traz a conta e a propriedade aplicada.</p>
+
+  <div id="menuTemas">
+    <div class="menu-grupo">
+      <h3>Álgebra</h3>
+      <button class="tema-item" data-tema="sol-eq1"><span class="tt"><b>Equação do 1º grau</b><span>Isolar o x operando dos dois lados</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-eq2" data-preset="eq2Metodo:bhaskara"><span class="tt"><b>Equação do 2º grau, por Bhaskara</b><span>Δ, raízes e vértice da parábola</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-eq2" data-preset="eq2Metodo:somaprod"><span class="tt"><b>2º grau por soma e produto</b><span>Relações de Girard e os casos incompletos (b = 0, c = 0)</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-sist" data-preset="sistMetodo:subst"><span class="tt"><b>Sistema 2×2, por substituição</b><span>Isola uma incógnita e substitui na outra equação</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-sist" data-preset="sistMetodo:adicao"><span class="tt"><b>Sistema 2×2, por adição</b><span>Soma ou subtrai as equações e elimina uma incógnita</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-sist3"><span class="tt"><b>Sistema 3×3, por escalonamento</b><span>Eliminação em etapas e retrossubstituição</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-frac"><span class="tt"><b>Operações com frações</b><span>mmc, inverso e simplificação, com calma</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-log"><span class="tt"><b>Logaritmos</b><span>Definição, propriedades e equação logarítmica</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-exp"><span class="tt"><b>Equação exponencial</b><span>Bases iguais e o caminho pelo logaritmo</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Funções</h3>
+      <button class="tema-item" data-tema="sol-afim"><span class="tt"><b>Função afim</b><span>Zero da função e estudo do sinal</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-quad"><span class="tt"><b>Função quadrática</b><span>Raízes, vértice, máximo e mínimo</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Sequências</h3>
+      <button class="tema-item" data-tema="sol-pa"><span class="tt"><b>Progressão aritmética (PA)</b><span>Termo geral e soma dos termos</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-pg"><span class="tt"><b>Progressão geométrica (PG)</b><span>Termo geral, soma finita e soma infinita</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Financeira</h3>
+      <button class="tema-item" data-tema="sol-porc"><span class="tt"><b>Porcentagem</b><span>Quanto é, quantos por cento, aumento e desconto</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-porc2"><span class="tt"><b>Porcentagem completa</b><span>Variação percentual e aumentos ou descontos sucessivos</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-jurosimples"><span class="tt"><b>Juros simples</b><span>Juros e montante, passo a passo</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-juroscomp"><span class="tt"><b>Juros compostos</b><span>Com a tabela mês a mês do crescimento</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-regra3"><span class="tt"><b>Regra de três simples</b><span>A proporção montada e resolvida</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-regra3c"><span class="tt"><b>Regra de três composta</b><span>Duas grandezas ao mesmo tempo, direta e inversa</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Trigonometria</h3>
+      <button class="tema-item" data-tema="sol-trig"><span class="tt"><b>Triângulo retângulo</b><span>Seno, cosseno e tangente a partir dos lados ou de lado e ângulo</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-leis"><span class="tt"><b>Lei dos senos e lei dos cossenos</b><span>Para triângulos quaisquer</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Geometria</h3>
+      <button class="tema-item" data-tema="sol-geo"><span class="tt"><b>Áreas e volumes</b><span>Fórmula, substituição e resultado</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Combinatória e Probabilidade</h3>
+      <button class="tema-item" data-tema="sol-comb"><span class="tt"><b>Combinatória</b><span>Fatorial, permutação, arranjo e combinação</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-prob"><span class="tt"><b>Probabilidade</b><span>Casos favoráveis sobre casos possíveis</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Estatística</h3>
+      <button class="tema-item" data-tema="sol-estat"><span class="tt"><b>Estatística explicada</b><span>Média, mediana, moda, amplitude, variância e desvio padrão</span></span><span class="seta">›</span></button>
+    </div>
+    <div class="menu-grupo">
+      <h3>Matrizes e Complexos</h3>
+      <button class="tema-item" data-tema="sol-matpasso"><span class="tt"><b>Matrizes com explicação</b><span>Multiplicação célula a célula e determinante por Sarrus</span></span><span class="seta">›</span></button>
+      <button class="tema-item" data-tema="sol-complex"><span class="tt"><b>Números complexos</b><span>Soma, subtração, multiplicação, conjugado e módulo</span></span><span class="seta">›</span></button>
+    </div>
   </div>
 
-  <div class="form-solver ativo" id="sol-eq1">
+  <div class="form-solver" id="sol-eq1">
+    <button class="voltar-temas">‹ Todos os temas</button>
     <div class="card">
       <div class="eq-linha">
         <input id="e1a" inputmode="decimal" value="2"><span class="var">x</span>
@@ -278,6 +418,7 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
   </div>
 
   <div class="form-solver" id="sol-eq2">
+    <button class="voltar-temas">‹ Todos os temas</button>
     <div class="card">
       <div class="eq-linha">
         <input id="e2a" inputmode="decimal" value="1"><span class="var">x²</span>
@@ -287,13 +428,19 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
         <input id="e2c" inputmode="decimal" value="6">
         <span class="sinal">= 0</span>
       </div>
-      <p class="dica">Formato: a·x² + b·x + c = 0, resolvida pela fórmula de Bhaskara.</p>
+      <label class="rotulo">Método de resolução</label>
+      <select id="eq2Metodo" class="campo">
+        <option value="bhaskara">Fórmula de Bhaskara</option>
+        <option value="somaprod">Soma e produto (e casos incompletos)</option>
+      </select>
+      <p class="dica">Formato: a·x² + b·x + c = 0. Por soma e produto, equações com b = 0 ou c = 0 ganham o caminho curto dos casos incompletos.</p>
       <button class="btn" id="btnEq2">Resolver passo a passo</button>
       <div id="outEq2"></div>
     </div>
   </div>
 
   <div class="form-solver" id="sol-sist">
+    <button class="voltar-temas">‹ Todos os temas</button>
     <div class="card">
       <div class="eq-linha">
         <input id="s1a" inputmode="decimal" value="1"><span class="var">x</span>
@@ -309,13 +456,28 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
         <span class="sinal">=</span>
         <input id="s2c" inputmode="decimal" value="1">
       </div>
-      <p class="dica">Resolução pelo método da substituição.</p>
+      <label class="rotulo">Método de resolução</label>
+      <select id="sistMetodo" class="campo">
+        <option value="subst">Substituição</option>
+        <option value="adicao">Adição (eliminação)</option>
+      </select>
       <button class="btn" id="btnSist">Resolver passo a passo</button>
       <div id="outSist"></div>
     </div>
   </div>
 
+  <div class="form-solver" id="sol-sist3">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <p class="dica">Preencha os coeficientes de x, y e z e o termo independente de cada equação. A resolução escala o sistema e volta substituindo, com as contas exatas em frações.</p>
+      <div class="grade-mat" id="gradeSist3"></div>
+      <button class="btn" id="btnSist3">Resolver passo a passo</button>
+      <div id="outSist3"></div>
+    </div>
+  </div>
+
   <div class="form-solver" id="sol-frac">
+    <button class="voltar-temas">‹ Todos os temas</button>
     <div class="card">
       <div class="eq-linha">
         <input id="f1n" inputmode="numeric" value="1"><span class="sinal">/</span>
@@ -332,7 +494,125 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
     </div>
   </div>
 
+  <div class="form-solver" id="sol-log">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">O que você quer fazer?</label>
+      <select id="logModo" class="campo">
+        <option value="definicao">Calcular um logaritmo (pela definição)</option>
+        <option value="equacao">Resolver log de x = c (equação logarítmica)</option>
+        <option value="propriedades">Propriedades: produto, quociente e potência</option>
+      </select>
+      <div id="gLogDef">
+        <div class="linha">
+          <div><label class="rotulo">Base (b)</label><input class="campo" id="logB" inputmode="decimal" value="2"></div>
+          <div><label class="rotulo">Logaritmando (x)</label><input class="campo" id="logX" inputmode="decimal" value="32"></div>
+        </div>
+        <p class="dica">Quanto vale log de 32 na base 2? A resposta é o expoente: 2 elevado a quanto dá 32?</p>
+      </div>
+      <div id="gLogEq" class="oculto">
+        <div class="linha">
+          <div><label class="rotulo">Base (b)</label><input class="campo" id="logB2" inputmode="decimal" value="3"></div>
+          <div><label class="rotulo">Resultado do log (c)</label><input class="campo" id="logC" inputmode="decimal" value="4"></div>
+        </div>
+        <p class="dica">Equação do tipo log de x na base b = c. Pela definição, x = b elevado a c.</p>
+      </div>
+      <div id="gLogProp" class="oculto">
+        <div class="linha">
+          <div><label class="rotulo">Base (b)</label><input class="campo" id="logB3" inputmode="decimal" value="10"></div>
+          <div><label class="rotulo">m</label><input class="campo" id="logM" inputmode="decimal" value="100"></div>
+        </div>
+        <div class="linha">
+          <div><label class="rotulo">n</label><input class="campo" id="logN" inputmode="decimal" value="10"></div>
+          <div><label class="rotulo">Expoente (k)</label><input class="campo" id="logK" inputmode="decimal" value="2"></div>
+        </div>
+        <p class="dica">Veja as três propriedades em ação com os seus números.</p>
+      </div>
+      <button class="btn" id="btnLog">Resolver passo a passo</button>
+      <div id="outLog"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-exp">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="eq-linha">
+        <input id="expA" inputmode="decimal" value="3"><span class="var">^(x +</span>
+        <input id="expD" inputmode="decimal" value="1"><span class="var">)</span>
+        <span class="sinal">=</span>
+        <input id="expV" inputmode="decimal" value="27">
+      </div>
+      <p class="dica">Formato: a^(x + d) = v. Se v for potência de a, igualamos os expoentes; se não for, o logaritmo resolve.</p>
+      <button class="btn" id="btnExp">Resolver passo a passo</button>
+      <div id="outExp"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-afim">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="eq-linha">
+        <span class="var">f(x) =</span>
+        <input id="afA" inputmode="decimal" value="2"><span class="var">x</span>
+        <span class="sinal">+</span>
+        <input id="afB" inputmode="decimal" value="-4">
+      </div>
+      <p class="dica">Estudo completo da função afim: comportamento, zero da função e sinal.</p>
+      <button class="btn" id="btnAfim">Estudar a função</button>
+      <div id="outAfim"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-quad">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="eq-linha">
+        <span class="var">f(x) =</span>
+        <input id="qA" inputmode="decimal" value="1"><span class="var">x²</span>
+        <span class="sinal">+</span>
+        <input id="qB" inputmode="decimal" value="-5"><span class="var">x</span>
+        <span class="sinal">+</span>
+        <input id="qC" inputmode="decimal" value="6">
+      </div>
+      <p class="dica">Estudo completo da função quadrática: concavidade, zeros, vértice e valor máximo ou mínimo.</p>
+      <button class="btn" id="btnQuad">Estudar a função</button>
+      <div id="outQuad"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-pa">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="linha">
+        <div><label class="rotulo">Primeiro termo (a₁)</label><input class="campo" id="paA1" inputmode="decimal" value="3"></div>
+        <div><label class="rotulo">Razão (r)</label><input class="campo" id="paR" inputmode="decimal" value="4"></div>
+        <div><label class="rotulo">Quantidade (n)</label><input class="campo" id="paN" inputmode="numeric" value="10"></div>
+      </div>
+      <button class="btn" id="btnPA">Resolver passo a passo</button>
+      <div id="outPA"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-pg">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="linha">
+        <div><label class="rotulo">Primeiro termo (a₁)</label><input class="campo" id="pgA1" inputmode="decimal" value="2"></div>
+        <div><label class="rotulo">Razão (q)</label><input class="campo" id="pgQ" inputmode="decimal" value="3"></div>
+        <div><label class="rotulo">Quantidade (n)</label><input class="campo" id="pgN" inputmode="numeric" value="5"></div>
+      </div>
+      <label class="rotulo">Tipo de soma</label>
+      <select id="pgModo" class="campo">
+        <option value="finita">Termo geral e soma finita</option>
+        <option value="infinita">Soma infinita (só quando −1 &lt; q &lt; 1)</option>
+      </select>
+      <button class="btn" id="btnPG">Resolver passo a passo</button>
+      <div id="outPG"></div>
+    </div>
+  </div>
+
   <div class="form-solver" id="sol-porc">
+    <button class="voltar-temas">‹ Todos os temas</button>
     <div class="card">
       <label class="rotulo">Tipo de conta</label>
       <select id="porcTipo" class="campo">
@@ -350,7 +630,67 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
     </div>
   </div>
 
+  <div class="form-solver" id="sol-porc2">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">Tipo de conta</label>
+      <select id="p2Tipo" class="campo">
+        <option value="variacao">Variação percentual (de um valor para outro)</option>
+        <option value="sucessivos">Aumentos e descontos sucessivos</option>
+      </select>
+      <div id="gP2Var">
+        <div class="linha">
+          <div><label class="rotulo">Valor inicial</label><input class="campo" id="p2Vi" inputmode="decimal" value="80"></div>
+          <div><label class="rotulo">Valor final</label><input class="campo" id="p2Vf" inputmode="decimal" value="100"></div>
+        </div>
+      </div>
+      <div id="gP2Suc" class="oculto">
+        <label class="rotulo">Valor inicial</label>
+        <input class="campo" id="p2Valor" inputmode="decimal" value="200">
+        <div class="linha">
+          <div><label class="rotulo">1º percentual (%)</label><input class="campo" id="p2P1" inputmode="decimal" value="20"></div>
+          <div><label class="rotulo">Tipo</label><select id="p2T1" class="campo"><option value="desconto">Desconto</option><option value="aumento">Aumento</option></select></div>
+        </div>
+        <div class="linha">
+          <div><label class="rotulo">2º percentual (%)</label><input class="campo" id="p2P2" inputmode="decimal" value="10"></div>
+          <div><label class="rotulo">Tipo</label><select id="p2T2" class="campo"><option value="desconto">Desconto</option><option value="aumento">Aumento</option></select></div>
+        </div>
+        <p class="dica">Desconto de 20% e depois de 10% não é desconto de 30%: veja por quê, na prática.</p>
+      </div>
+      <button class="btn" id="btnP2">Resolver passo a passo</button>
+      <div id="outP2"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-jurosimples">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="linha">
+        <div><label class="rotulo">Capital (R$)</label><input class="campo" id="jsC" inputmode="decimal" value="1000"></div>
+        <div><label class="rotulo">Taxa (% ao mês)</label><input class="campo" id="jsI" inputmode="decimal" value="2"></div>
+        <div><label class="rotulo">Tempo (meses)</label><input class="campo" id="jsT" inputmode="decimal" value="3"></div>
+      </div>
+      <button class="btn" id="btnJS">Resolver passo a passo</button>
+      <div id="outJS"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-juroscomp">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="linha">
+        <div><label class="rotulo">Capital (R$)</label><input class="campo" id="jcC" inputmode="decimal" value="1000"></div>
+        <div><label class="rotulo">Taxa (% ao mês)</label><input class="campo" id="jcI" inputmode="decimal" value="2"></div>
+        <div><label class="rotulo">Tempo (meses)</label><input class="campo" id="jcT" inputmode="numeric" value="3"></div>
+      </div>
+      <p class="dica">Com a tabela mês a mês: dá para ver o juro sobre juro acontecendo.</p>
+      <button class="btn" id="btnJC">Resolver passo a passo</button>
+      <div id="outJC"></div>
+    </div>
+  </div>
+
   <div class="form-solver" id="sol-regra3">
+    <button class="voltar-temas">‹ Todos os temas</button>
     <div class="card">
       <p class="dica">Se <b>a</b> está para <b>b</b>, então <b>c</b> está para quanto? Grandezas diretamente proporcionais.</p>
       <div class="linha">
@@ -361,6 +701,212 @@ table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
       <p class="dica">Exemplo: 5 cadernos custam 40; quanto custam 8 cadernos?</p>
       <button class="btn" id="btnR3">Resolver passo a passo</button>
       <div id="outR3"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-regra3c">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <p class="dica">Exemplo: 5 máquinas produzem 400 peças em 6 dias. Com 8 máquinas, em quantos dias saem 640 peças? Máquinas são inversas ao tempo (mais máquinas, menos dias); peças são diretas (mais peças, mais dias).</p>
+      <div class="linha">
+        <div><label class="rotulo">Grandeza A, antes</label><input class="campo" id="rcA1" inputmode="decimal" value="5"></div>
+        <div><label class="rotulo">Grandeza A, depois</label><input class="campo" id="rcA2" inputmode="decimal" value="8"></div>
+      </div>
+      <label class="rotulo">A grandeza A, em relação ao resultado, é</label>
+      <select id="rcRelA" class="campo">
+        <option value="inv">Inversamente proporcional</option>
+        <option value="dir">Diretamente proporcional</option>
+      </select>
+      <div class="linha">
+        <div><label class="rotulo">Grandeza B, antes</label><input class="campo" id="rcB1" inputmode="decimal" value="400"></div>
+        <div><label class="rotulo">Grandeza B, depois</label><input class="campo" id="rcB2" inputmode="decimal" value="640"></div>
+      </div>
+      <label class="rotulo">A grandeza B, em relação ao resultado, é</label>
+      <select id="rcRelB" class="campo">
+        <option value="dir">Diretamente proporcional</option>
+        <option value="inv">Inversamente proporcional</option>
+      </select>
+      <label class="rotulo">Resultado conhecido (o x será o novo resultado)</label>
+      <input class="campo" id="rcC1" inputmode="decimal" value="6">
+      <button class="btn" id="btnR3C">Resolver passo a passo</button>
+      <div id="outR3C"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-trig">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">O que você tem?</label>
+      <select id="trigModo" class="campo">
+        <option value="lados">Dois lados do triângulo</option>
+        <option value="ladoAngulo">Um lado e um ângulo agudo</option>
+      </select>
+      <div id="gTrigLados">
+        <div class="linha">
+          <div><label class="rotulo">Cateto oposto (a)</label><input class="campo" id="tgA" inputmode="decimal" value="3"></div>
+          <div><label class="rotulo">Cateto adjacente (b)</label><input class="campo" id="tgB" inputmode="decimal" value="4"></div>
+          <div><label class="rotulo">Hipotenusa (c)</label><input class="campo" id="tgC" inputmode="decimal" placeholder="em branco"></div>
+        </div>
+        <p class="dica">Preencha dois lados e deixe o terceiro em branco: ele sai por Pitágoras.</p>
+      </div>
+      <div id="gTrigAng" class="oculto">
+        <div class="linha">
+          <div><label class="rotulo">Ângulo A (graus)</label><input class="campo" id="tgAng" inputmode="decimal" value="30"></div>
+          <div><label class="rotulo">Lado conhecido</label><select id="tgTipo" class="campo"><option value="hip">Hipotenusa</option><option value="opo">Cateto oposto</option><option value="adj">Cateto adjacente</option></select></div>
+          <div><label class="rotulo">Valor do lado</label><input class="campo" id="tgValor" inputmode="decimal" value="10"></div>
+        </div>
+      </div>
+      <button class="btn" id="btnTrig">Resolver passo a passo</button>
+      <div id="outTrig"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-leis">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">Qual lei resolve o seu triângulo?</label>
+      <select id="leisModo" class="campo">
+        <option value="cossenos">Lei dos cossenos: dois lados e o ângulo entre eles</option>
+        <option value="senos">Lei dos senos: um lado e dois ângulos</option>
+      </select>
+      <div id="gLeisCos">
+        <div class="linha">
+          <div><label class="rotulo">Lado a</label><input class="campo" id="lcA" inputmode="decimal" value="5"></div>
+          <div><label class="rotulo">Lado b</label><input class="campo" id="lcB" inputmode="decimal" value="7"></div>
+          <div><label class="rotulo">Ângulo C (graus)</label><input class="campo" id="lcAng" inputmode="decimal" value="60"></div>
+        </div>
+        <p class="dica">O lado c, oposto ao ângulo C, é a resposta.</p>
+      </div>
+      <div id="gLeisSen" class="oculto">
+        <div class="linha">
+          <div><label class="rotulo">Lado a</label><input class="campo" id="lsA" inputmode="decimal" value="10"></div>
+          <div><label class="rotulo">Ângulo A (graus)</label><input class="campo" id="lsAngA" inputmode="decimal" value="30"></div>
+          <div><label class="rotulo">Ângulo B (graus)</label><input class="campo" id="lsAngB" inputmode="decimal" value="90"></div>
+        </div>
+        <p class="dica">O lado b, oposto ao ângulo B, é a resposta (e o ângulo C e o lado c vêm de quebra).</p>
+      </div>
+      <button class="btn" id="btnLeis">Resolver passo a passo</button>
+      <div id="outLeis"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-geo">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">Figura</label>
+      <select id="geoFigura" class="campo">
+        <option value="quadrado">Quadrado (área)</option>
+        <option value="retangulo">Retângulo (área)</option>
+        <option value="triangulo">Triângulo (área)</option>
+        <option value="trapezio">Trapézio (área)</option>
+        <option value="circulo">Círculo (área)</option>
+        <option value="cubo">Cubo (volume)</option>
+        <option value="paralelepipedo">Paralelepípedo (volume)</option>
+        <option value="cilindro">Cilindro (volume)</option>
+        <option value="cone">Cone (volume)</option>
+        <option value="esfera">Esfera (volume)</option>
+      </select>
+      <div id="geoCampos"></div>
+      <button class="btn" id="btnGeo">Resolver passo a passo</button>
+      <div id="outGeo"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-comb">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">Tipo de contagem</label>
+      <select id="combTipo" class="campo">
+        <option value="comb">Combinação: a ordem não importa</option>
+        <option value="arr">Arranjo: a ordem importa</option>
+        <option value="perm">Permutação: embaralhar tudo</option>
+        <option value="fat">Fatorial</option>
+      </select>
+      <div class="linha">
+        <div><label class="rotulo">Total de elementos (n)</label><input class="campo" id="combN" inputmode="numeric" value="10"></div>
+        <div id="combPWrap"><label class="rotulo">Escolhidos (p)</label><input class="campo" id="combP" inputmode="numeric" value="3"></div>
+      </div>
+      <button class="btn" id="btnComb">Resolver passo a passo</button>
+      <div id="outComb"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-prob">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="linha">
+        <div><label class="rotulo">Casos favoráveis</label><input class="campo" id="probFav" inputmode="numeric" value="3"></div>
+        <div><label class="rotulo">Casos possíveis (total)</label><input class="campo" id="probPoss" inputmode="numeric" value="6"></div>
+      </div>
+      <p class="dica">Exemplo: sair número par num dado: 3 favoráveis (2, 4 e 6) em 6 possíveis.</p>
+      <button class="btn" id="btnProb">Resolver passo a passo</button>
+      <div id="outProb"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-estat">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">Lista de valores (separados por vírgula, ponto e vírgula ou espaço)</label>
+      <textarea class="campo" id="estatIn">4, 8, 15, 16, 23, 42</textarea>
+      <p class="dica">A resolução mostra cada medida sendo construída: ordem, média, mediana, moda, amplitude e o desvio padrão com a tabela dos desvios.</p>
+      <button class="btn" id="btnEstat">Resolver passo a passo</button>
+      <div id="outEstat"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-matpasso">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <label class="rotulo">Operação</label>
+      <select id="matOp" class="campo">
+        <option value="mul">Multiplicação de matrizes (explicada)</option>
+        <option value="det2">Determinante 2×2</option>
+        <option value="det3">Determinante 3×3 (regra de Sarrus)</option>
+      </select>
+      <div id="matTamWrap">
+        <label class="rotulo">Tamanho das matrizes</label>
+        <select id="matTamP" class="campo">
+          <option value="2">2 × 2</option>
+          <option value="3">3 × 3</option>
+        </select>
+      </div>
+      <label class="rotulo">Matriz A</label>
+      <div class="grade-mat" id="gradeMatA"></div>
+      <div id="matBWrap">
+        <label class="rotulo">Matriz B</label>
+        <div class="grade-mat" id="gradeMatB"></div>
+      </div>
+      <button class="btn" id="btnMatP">Resolver passo a passo</button>
+      <div id="outMatP"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-complex">
+    <button class="voltar-temas">‹ Todos os temas</button>
+    <div class="card">
+      <div class="eq-linha">
+        <span class="var">z₁ =</span>
+        <input id="cxA" inputmode="decimal" value="2">
+        <span class="sinal">+</span>
+        <input id="cxB" inputmode="decimal" value="3"><span class="var">i</span>
+      </div>
+      <div class="eq-linha">
+        <span class="var">z₂ =</span>
+        <input id="cxC" inputmode="decimal" value="1">
+        <span class="sinal">+</span>
+        <input id="cxD" inputmode="decimal" value="-1"><span class="var">i</span>
+      </div>
+      <label class="rotulo">Operação</label>
+      <select id="cxOp" class="campo">
+        <option value="soma">Soma z₁ + z₂</option>
+        <option value="sub">Subtração z₁ − z₂</option>
+        <option value="mul">Multiplicação z₁ · z₂</option>
+        <option value="conj">Conjugado de z₁</option>
+        <option value="mod">Módulo de z₁</option>
+      </select>
+      <button class="btn" id="btnCx">Resolver passo a passo</button>
+      <div id="outCx"></div>
     </div>
   </div>
 </section>
@@ -681,6 +1227,7 @@ function tokeniza(src) {
       if (c === "π") { toks.push({ t: "const", v: "pi" }); i++; continue; }
       nome = nome.toLowerCase();
       if (nome === "pi") toks.push({ t: "const", v: "pi" });
+      else if (nome === "mod") toks.push({ t: "op", v: "mod" });
       else if (nome === "e") toks.push({ t: "const", v: "e" });
       else if (nome === "x") toks.push({ t: "var", v: "x" });
       else if (nome === "ans") toks.push({ t: "var", v: "ans" });
@@ -720,7 +1267,7 @@ function parseExpr(src) {
     let esq = fator();
     for (;;) {
       const tk = peek();
-      if (tk && tk.t === "op" && (tk.v === "*" || tk.v === "/")) {
+      if (tk && tk.t === "op" && (tk.v === "*" || tk.v === "/" || tk.v === "mod")) {
         next();
         esq = { k: "bin", op: tk.v, a: esq, b: fator() };
       } else if (tk && (tk.t === "num" || tk.t === "const" || tk.t === "var" || tk.t === "func" || tk.t === "func2" || (tk.t === "op" && tk.v === "("))) {
@@ -815,6 +1362,7 @@ function avalia(no, amb) {
       if (no.op === "-") return a - b;
       if (no.op === "*") return a * b;
       if (no.op === "/") { if (b === 0) throw new Error("Divisão por zero"); return a / b; }
+      if (no.op === "mod") { if (b === 0) throw new Error("Divisão por zero"); return a - b * Math.floor(a / b); }
       if (no.op === "^") return Math.pow(a, b);
       break;
     }
@@ -880,6 +1428,13 @@ function avaliaExato(no, amb) {
       if (no.op === "-") return a.sub(b);
       if (no.op === "*") return a.mul(b);
       if (no.op === "/") return a.div(b);
+      if (no.op === "mod") {
+        if (b.isZero()) return null;
+        const q = a.div(b);
+        let fl = q.n / q.d;
+        if (q.n % q.d !== 0n && q.n < 0n) fl -= 1n;
+        return a.sub(b.mul(new Frac(fl, 1n)));
+      }
       if (no.op === "^") { if (!b.isInt()) return null; return a.pow(Number(b.n)); }
       return null;
     }
@@ -1366,6 +1921,861 @@ function raizesGrafico(ast, x0, x1, angulo) {
   raizes.sort((a, b) => a - b);
   return raizes.filter((r, i) => i === 0 || Math.abs(r - raizes[i - 1]) > 1e-6);
 }
+
+/* ============================================================
+   V2 PREMIUM — renderização matemática rica e novos resolvedores
+   ============================================================ */
+
+/* ---------- HTML matemático: frações empilhadas, raízes, potências ---------- */
+function fracHtml(num, den) {
+  return '<span class="frac"><span class="fnum">' + num + '</span><span class="fden">' + den + '</span></span>';
+}
+/* Frac -> HTML com fração empilhada (e número misto quando faz sentido) */
+function MF(f) {
+  if (!(f instanceof Frac)) f = Frac.fromNumber(f);
+  if (f.isInt()) return esc(f.n.toString());
+  const neg = f.n < 0n;
+  const an = neg ? -f.n : f.n;
+  const inteiro = an / f.d, resto = an % f.d;
+  let corpo;
+  if (inteiro > 0n && resto > 0n) corpo = inteiro.toString() + fracHtml(resto.toString(), f.d.toString());
+  else corpo = fracHtml(an.toString(), f.d.toString());
+  return (neg ? "−" : "") + corpo;
+}
+function supHtml(exp) { return "<sup>" + exp + "</sup>"; }
+function raizHtml(inner) { return '<span class="raiz"><span class="radicando">' + inner + "</span></span>"; }
+/* Dinheiro: sempre 2 casas, padrão brasileiro */
+function fmtDin(x) {
+  const neg = x < 0;
+  const s = Math.abs(x).toFixed(2);
+  let partes = s.split(".");
+  partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "-" : "") + partes[0] + "," + partes[1];
+}
+function fatB(n) { let r = 1n; n = BigInt(n); for (let i = 2n; i <= n; i++) r *= i; return r; }
+/* Matriz de Frac -> tabela HTML para os passos */
+function matTab(M) {
+  let h = '<div class="mat-wrap"><table class="mat-tab"><tbody>';
+  M.forEach(l => { h += "<tr>" + l.map(v => "<td>" + MF(v) + "</td>").join("") + "</tr>"; });
+  return h + "</tbody></table></div>";
+}
+/* Linha de equação de um sistema a partir dos coeficientes (Frac) */
+function eqLinhaTxt(coefs, vars, rhs) {
+  let s = "";
+  coefs.forEach((c, i) => { s += termoCoef(c, vars[i], i === 0); });
+  return s + " = " + fracTxt(rhs);
+}
+/* Número complexo (Frac, Frac) -> texto: "5 + i", "3 − 2i", "-i" */
+function fmtComplexo(re, im) {
+  if (im.isZero()) return fracTxt(re);
+  const aim = im.abs();
+  const coef = aim.cmp(F1) === 0 ? "" : fracTxt(aim);
+  if (re.isZero()) return (im.cmp(F0) < 0 ? "−" : "") + coef + "i";
+  return fracTxt(re) + (im.cmp(F0) > 0 ? " + " : " − ") + coef + "i";
+}
+
+/* ---------- Sistema 2×2 pelo método da ADIÇÃO ---------- */
+function solveSistemaAdicao(a1, b1, c1, a2, b2, c2) {
+  const passos = [];
+  const eq1 = eqLinhaTxt([a1, b1], ["x", "y"], c1);
+  const eq2 = eqLinhaTxt([a2, b2], ["x", "y"], c2);
+  passos.push({ titulo: "Sistema dado", conta: "(I)  " + eq1 + "\n(II) " + eq2 });
+  const D = a1.mul(b2).sub(a2.mul(b1));
+  if (D.isZero()) {
+    const prop = a1.mul(c2).cmp(a2.mul(c1)) === 0 && b1.mul(c2).cmp(b2.mul(c1)) === 0;
+    if (prop) return { passos, resposta: "As duas equações dizem a mesma coisa (são proporcionais): o sistema tem infinitas soluções.", x: null, y: null };
+    return { passos, resposta: "As retas são paralelas e nunca se encontram: o sistema não tem solução.", x: null, y: null };
+  }
+  let x, y;
+  const voltaX = (yy) => {
+    if (!a1.isZero()) {
+      x = c1.sub(b1.mul(yy)).div(a1);
+      passos.push({ titulo: "Volte a uma equação e ache o x", texto: "Substitua y = " + fracTxt(yy) + " na equação (I):", conta: termoCoef(a1, "x", true) + termoCoef(b1.mul(yy), "", false) + " = " + fracTxt(c1) + "\nx = (" + fracTxt(c1) + " − " + fracTxt(b1.mul(yy)) + ") ÷ " + fracTxt(a1) + " = " + fracTxt(x), regra: "Depois de achar uma incógnita, a outra sai por substituição em qualquer das equações." });
+    } else {
+      x = c2.sub(b2.mul(yy)).div(a2);
+      passos.push({ titulo: "Volte a uma equação e ache o x", texto: "Substitua y = " + fracTxt(yy) + " na equação (II):", conta: termoCoef(a2, "x", true) + termoCoef(b2.mul(yy), "", false) + " = " + fracTxt(c2) + "\nx = (" + fracTxt(c2) + " − " + fracTxt(b2.mul(yy)) + ") ÷ " + fracTxt(a2) + " = " + fracTxt(x), regra: "Depois de achar uma incógnita, a outra sai por substituição em qualquer das equações." });
+    }
+  };
+  const voltaY = (xx) => {
+    if (!b1.isZero()) {
+      y = c1.sub(a1.mul(xx)).div(b1);
+      passos.push({ titulo: "Volte a uma equação e ache o y", texto: "Substitua x = " + fracTxt(xx) + " na equação (I):", conta: "y = (" + fracTxt(c1) + " − " + fracTxt(a1.mul(xx)) + ") ÷ " + fracTxt(b1) + " = " + fracTxt(y), regra: "Depois de achar uma incógnita, a outra sai por substituição em qualquer das equações." });
+    } else {
+      y = c2.sub(a2.mul(xx)).div(b2);
+      passos.push({ titulo: "Volte a uma equação e ache o y", texto: "Substitua x = " + fracTxt(xx) + " na equação (II):", conta: "y = (" + fracTxt(c2) + " − " + fracTxt(a2.mul(xx)) + ") ÷ " + fracTxt(b2) + " = " + fracTxt(y), regra: "Depois de achar uma incógnita, a outra sai por substituição em qualquer das equações." });
+    }
+  };
+  if (a1.isZero()) {
+    y = c1.div(b1);
+    passos.push({ titulo: "Passo 1: a equação (I) já não tem x", texto: "Ela entrega o y direto:", conta: termoCoef(b1, "y", true) + " = " + fracTxt(c1) + "\ny = " + fracTxt(y) });
+    voltaX(y);
+  } else if (a2.isZero()) {
+    y = c2.div(b2);
+    passos.push({ titulo: "Passo 1: a equação (II) já não tem x", texto: "Ela entrega o y direto:", conta: termoCoef(b2, "y", true) + " = " + fracTxt(c2) + "\ny = " + fracTxt(y) });
+    voltaX(y);
+  } else {
+    const mI = a2, mII = a1;
+    const nb1 = b1.mul(mI), nc1 = c1.mul(mI), na1 = a1.mul(mI);
+    const nb2 = b2.mul(mII), nc2 = c2.mul(mII), na2 = a2.mul(mII);
+    passos.push({
+      titulo: "Passo 1: iguale os coeficientes de x",
+      texto: "Multiplique a equação (I) por " + fracTxt(mI) + " e a (II) por " + fracTxt(mII) + ", para o x ficar com o mesmo coeficiente nas duas:",
+      conta: "(I')  " + eqLinhaTxt([na1, nb1], ["x", "y"], nc1) + "\n(II') " + eqLinhaTxt([na2, nb2], ["x", "y"], nc2),
+      regra: "Multiplicar os dois lados de uma equação pelo mesmo número não muda a solução."
+    });
+    const coefY = nb1.sub(nb2), rhsY = nc1.sub(nc2);
+    y = rhsY.div(coefY);
+    passos.push({
+      titulo: "Passo 2: subtraia (I') − (II') e o x some",
+      texto: "Como os coeficientes de x são iguais, a subtração elimina o x e sobra uma equação só com y:",
+      conta: termoCoef(coefY, "y", true) + " = " + fracTxt(rhsY) + "\ny = " + fracTxt(rhsY) + " ÷ " + fracTxt(coefY) + " = " + fracTxt(y),
+      regra: "É daí que vem o nome do método: somar ou subtrair equações para eliminar uma incógnita."
+    });
+    voltaX(y);
+  }
+  passos.push({
+    titulo: "Conferência",
+    conta: "(I) " + fracTxt(a1) + "·" + fracTxt(x) + " + " + fracTxt(b1) + "·" + fracTxt(y) + " = " + fracTxt(a1.mul(x).add(b1.mul(y))) + " ✓   (II) " + fracTxt(a2.mul(x).add(b2.mul(y))) + " ✓"
+  });
+  return { passos, resposta: "x = " + fracTxt(x) + "  e  y = " + fracTxt(y), x, y };
+}
+
+/* ---------- Sistema 3×3 por ESCALONAMENTO ---------- */
+function solveSistema3(A) {
+  const chk = solveSistemaGauss(A);
+  const passos = [];
+  const vars = ["x", "y", "z"];
+  const sistemaTxt = (M) => M.map((l, i) => "(" + ["I", "II", "III"][i] + ")  " + eqLinhaTxt(l.slice(0, 3), vars, l[3])).join("\n");
+  passos.push({ titulo: "Sistema dado", conta: sistemaTxt(A) });
+  if (chk.status === "sem") return { passos, resposta: "O escalonamento leva a uma linha do tipo 0 = número diferente de zero: o sistema não tem solução.", x: null };
+  if (chk.status === "infinitas") return { passos, resposta: "O escalonamento mostra que uma equação é combinação das outras: o sistema tem infinitas soluções.", x: null };
+  const M = A.map(l => l.slice());
+  let etapa = 1;
+  for (let col = 0; col < 2; col++) {
+    let piv = -1;
+    for (let r = col; r < 3; r++) if (!M[r][col].isZero()) { piv = r; break; }
+    if (piv === -1) continue;
+    if (piv !== col) {
+      const t = M[piv]; M[piv] = M[col]; M[col] = t;
+      passos.push({ titulo: "Etapa " + (etapa++) + ": troque as linhas " + (col + 1) + " e " + (piv + 1), texto: "Trocar a ordem das equações não muda a solução; fazemos isso para ter pivô diferente de zero.", conta: sistemaTxt(M), regra: "As operações permitidas no escalonamento são: trocar linhas, multiplicar uma linha por número não nulo e somar um múltiplo de uma linha a outra." });
+    }
+    for (let r = col + 1; r < 3; r++) {
+      if (M[r][col].isZero()) continue;
+      const fator = M[r][col].div(M[col][col]);
+      for (let c = col; c < 4; c++) M[r][c] = M[r][c].sub(fator.mul(M[col][c]));
+      passos.push({
+        titulo: "Etapa " + (etapa++) + ": zere o " + vars[col] + " da linha " + (r + 1),
+        texto: "Linha " + (r + 1) + " ← linha " + (r + 1) + " − (" + fracTxt(fator) + ") × linha " + (col + 1) + ":",
+        conta: sistemaTxt(M),
+        regra: "Somar a uma linha um múltiplo de outra não muda a solução do sistema."
+      });
+    }
+  }
+  const z = M[2][3].div(M[2][2]);
+  passos.push({ titulo: "Retrossubstituição: ache o z", texto: "A última linha virou uma equação só com z:", conta: termoCoef(M[2][2], "z", true) + " = " + fracTxt(M[2][3]) + "\nz = " + fracTxt(z) });
+  const y = M[1][3].sub(M[1][2].mul(z)).div(M[1][1]);
+  passos.push({ titulo: "Suba uma linha e ache o y", conta: termoCoef(M[1][1], "y", true) + termoCoef(M[1][2], "z", false) + " = " + fracTxt(M[1][3]) + "\n" + termoCoef(M[1][1], "y", true) + " = " + fracTxt(M[1][3]) + " − " + fracTxt(M[1][2]) + " · " + fracTxt(z) + " = " + fracTxt(M[1][3].sub(M[1][2].mul(z))) + "\ny = " + fracTxt(y), regra: "No escalonamento, resolve-se de baixo para cima: cada linha entrega uma incógnita nova." });
+  const x = M[0][3].sub(M[0][1].mul(y)).sub(M[0][2].mul(z)).div(M[0][0]);
+  passos.push({ titulo: "Suba à primeira linha e ache o x", conta: "x = " + fracTxt(x) });
+  passos.push({
+    titulo: "Conferência",
+    conta: A.map((l, i) => "(" + ["I", "II", "III"][i] + ") " + fracTxt(l[0].mul(x).add(l[1].mul(y)).add(l[2].mul(z))) + " = " + fracTxt(l[3]) + " ✓").join("   ")
+  });
+  return { passos, resposta: "x = " + fracTxt(x) + ",  y = " + fracTxt(y) + ",  z = " + fracTxt(z), x, y, z };
+}
+
+/* ---------- Equação do 2º grau por SOMA E PRODUTO (e casos incompletos) ---------- */
+function solveEq2SomaProduto(a, b, c) {
+  const passos = [];
+  if (a.isZero()) return { erro: "O coeficiente a não pode ser zero. Sem x², não é equação do 2º grau." };
+  const eqTxt = termoCoef(a, "x²", true) + termoCoef(b, "x", false) + termoCoef(c, "", false) + " = 0";
+  passos.push({ titulo: "Equação dada", conta: eqTxt });
+  if (c.isZero()) {
+    const x2 = b.neg().div(a);
+    passos.push({ titulo: "Caso incompleto: falta o termo independente (c = 0)", texto: "Ponha o x em evidência:", conta: "x · (" + termoCoef(a, "x", true) + termoCoef(b, "", false) + ") = 0", regra: "Um produto é zero quando um dos fatores é zero." });
+    passos.push({ titulo: "Igual cada fator a zero", conta: "x = 0     ou     " + termoCoef(a, "x", true) + termoCoef(b, "", false) + " = 0  →  x = " + fracTxt(x2) });
+    return { passos, resposta: "x₁ = 0  e  x₂ = " + fracTxt(x2), x1: F0, x2 };
+  }
+  if (b.isZero()) {
+    const w = c.neg().div(a);
+    passos.push({ titulo: "Caso incompleto: falta o termo em x (b = 0)", texto: "Isole o x²:", conta: termoCoef(a, "x²", true) + " = " + fracTxt(c.neg()) + "\nx² = " + fracTxt(w), regra: "Equações incompletas com b = 0 se resolvem isolando o x², sem precisar de Bhaskara." });
+    if (w.cmp(F0) < 0) return { passos, resposta: "x² = " + fracTxt(w) + " é impossível nos reais (um quadrado nunca é negativo): não há raízes reais.", x1: null, x2: null };
+    if (w.isZero()) return { passos, resposta: "x = 0 (raiz dupla)", x1: F0, x2: F0 };
+    const rn = raizInt(w.n), rd = raizInt(w.d);
+    if (rn !== null && rd !== null) {
+      const r = new Frac(rn, rd);
+      passos.push({ titulo: "Extraia a raiz quadrada dos dois lados", conta: "x = ±" + fracTxt(r), regra: "De x² = k saem duas soluções: +√k e −√k." });
+      return { passos, resposta: "x₁ = " + fracTxt(r) + "  e  x₂ = " + fracTxt(r.neg()), x1: r, x2: r.neg() };
+    }
+    const r = Math.sqrt(w.toNumber());
+    passos.push({ titulo: "Extraia a raiz quadrada dos dois lados", conta: "x = ±√" + fracTxt(w) + " ≈ ±" + fmtNum(r), regra: "De x² = k saem duas soluções: +√k e −√k." });
+    return { passos, resposta: "x₁ ≈ " + fmtNum(r) + "  e  x₂ ≈ " + fmtNum(-r), x1: { dec: r }, x2: { dec: -r } };
+  }
+  const S = b.neg().div(a), P = c.div(a);
+  passos.push({
+    titulo: "Passo 1: calcule a soma e o produto das raízes",
+    html: "S = −" + fracHtml("b", "a") + " = " + MF(S) + " &nbsp;&nbsp;e&nbsp;&nbsp; P = " + fracHtml("c", "a") + " = " + MF(P),
+    regra: "Relações de Girard: em ax² + bx + c = 0, a soma das raízes é −b/a e o produto é c/a."
+  });
+  const D2 = S.mul(S).sub(P.mul(new Frac(4n)));
+  if (D2.cmp(F0) < 0) {
+    return { passos, resposta: "Não há raízes reais: com essa soma e esse produto, nenhum par de números reais fecha a conta (Δ < 0).", x1: null, x2: null };
+  }
+  const rn = raizInt(D2.n), rd = raizInt(D2.d);
+  if (rn !== null && rd !== null) {
+    const r = new Frac(rn, rd);
+    const u = S.add(r).div(new Frac(2n)), v = S.sub(r).div(new Frac(2n));
+    const fat = (raiz) => "(x " + (raiz.cmp(F0) >= 0 ? "− " + fracTxt(raiz) : "+ " + fracTxt(raiz.neg())) + ")";
+    passos.push({
+      titulo: "Passo 2: procure dois números com essa soma e esse produto",
+      texto: "Os números são " + fracTxt(u) + " e " + fracTxt(v) + ": a soma dá " + fracTxt(u.add(v)) + " e o produto dá " + fracTxt(u.mul(v)) + ".",
+      regra: "Quando as raízes são números “redondos”, soma e produto resolvem de cabeça, sem Bhaskara."
+    });
+    passos.push({ titulo: "Passo 3: escreva na forma fatorada", conta: termoCoef(a, "", true) + " · " + fat(u) + " · " + fat(v) + " = 0\nx = " + fracTxt(u) + "     ou     x = " + fracTxt(v) });
+    return { passos, resposta: "x₁ = " + fracTxt(u) + "  e  x₂ = " + fracTxt(v), x1: u, x2: v };
+  }
+  const alt = solveEq2(a, b, c);
+  passos.push({ titulo: "Passo 2: as raízes não são números redondos", texto: "Nenhum par de frações simples tem essa soma e esse produto. Nesse caso, o caminho é a fórmula de Bhaskara, que entrega as raízes exatas." });
+  return { passos, resposta: alt.resposta, x1: alt.x1, x2: alt.x2 };
+}
+
+/* ---------- Função AFIM ---------- */
+function solveAfim(a, b) {
+  const passos = [];
+  const fTxt = "f(x) = " + termoCoef(a, "x", true) + termoCoef(b, "", false);
+  passos.push({ titulo: "A função", conta: fTxt });
+  if (a.isZero()) {
+    passos.push({ titulo: "Função constante", texto: "Como a = 0, a função vale sempre " + fracTxt(b) + ": o gráfico é uma reta horizontal e não há zero da função (a reta nunca cruza o eixo x), a não ser que b também seja zero.", regra: "O coeficiente a é a taxa de variação: se a = 0, nada varia." });
+    return { passos, resposta: "Função constante: f(x) = " + fracTxt(b) + " para todo x.", zero: null };
+  }
+  const zero = b.neg().div(a);
+  passos.push({
+    titulo: "Passo 1: o coeficiente angular",
+    texto: a.cmp(F0) > 0 ? "a = " + fracTxt(a) + " > 0: a função é crescente. A cada 1 que o x aumenta, o f(x) sobe " + fracTxt(a) + "." : "a = " + fracTxt(a) + " < 0: a função é decrescente. A cada 1 que o x aumenta, o f(x) desce " + fracTxt(a.neg()) + ".",
+    regra: "O sinal de a decide o comportamento: a > 0, crescente; a < 0, decrescente."
+  });
+  passos.push({
+    titulo: "Passo 2: o zero da função",
+    texto: "Zero da função é o x que anula f(x). Igual a função a zero e isole o x:",
+    html: fTxt.replace("f(x)", "0") + " &nbsp;→&nbsp; x = " + fracHtml("−b", "a") + " = " + MF(zero),
+    regra: "O zero da função afim é sempre x = −b/a, e é onde o gráfico cruza o eixo x."
+  });
+  const sinal = a.cmp(F0) > 0
+    ? "f(x) > 0 para x > " + fracTxt(zero) + " (à direita do zero a função é positiva)\nf(x) < 0 para x < " + fracTxt(zero) + " (à esquerda do zero a função é negativa)"
+    : "f(x) > 0 para x < " + fracTxt(zero) + " (à esquerda do zero a função é positiva)\nf(x) < 0 para x > " + fracTxt(zero) + " (à direita do zero a função é negativa)";
+  passos.push({ titulo: "Passo 3: estudo do sinal", texto: "O sinal só troca no zero da função:", conta: sinal, regra: "Função afim troca de sinal uma única vez: exatamente no seu zero." });
+  passos.push({ titulo: "Pontos de referência", conta: "Cruza o eixo x em (" + fracTxt(zero) + "; 0) e o eixo y em (0; " + fracTxt(b) + ").", texto: "O coeficiente b é o valor de f(0): onde a reta cruza o eixo y." });
+  return { passos, resposta: "Zero da função: x = " + fracTxt(zero) + ". Função " + (a.cmp(F0) > 0 ? "crescente" : "decrescente") + ".", zero };
+}
+
+/* ---------- Função QUADRÁTICA ---------- */
+function solveQuadFunc(a, b, c) {
+  if (a.isZero()) return { erro: "O coeficiente a não pode ser zero. Sem x², não é função quadrática." };
+  const base = solveEq2(a, b, c);
+  const passos = [];
+  const fTxt = "f(x) = " + termoCoef(a, "x²", true) + termoCoef(b, "x", false) + termoCoef(c, "", false);
+  passos.push({
+    titulo: "Passo 1: coeficientes e concavidade",
+    conta: fTxt + "\na = " + fracTxt(a) + ",  b = " + fracTxt(b) + ",  c = " + fracTxt(c),
+    texto: a.cmp(F0) > 0 ? "Como a > 0, a parábola tem concavidade para cima: o vértice é o ponto mais baixo do gráfico (mínimo)." : "Como a < 0, a parábola tem concavidade para baixo: o vértice é o ponto mais alto do gráfico (máximo).",
+    regra: "Quem manda na concavidade é o sinal de a, o coeficiente do x²."
+  });
+  let raizesTxt;
+  if (base.x1 === null || base.x1 === undefined) raizesTxt = "Δ = " + fracTxt(base.delta) + " < 0: a função não tem zeros reais, a parábola não cruza o eixo x.";
+  else if (base.x1 instanceof Frac) raizesTxt = "Δ = " + fracTxt(base.delta) + " → zeros da função: x₁ = " + fracTxt(base.x1) + " e x₂ = " + fracTxt(base.x2) + " (onde a parábola cruza o eixo x).";
+  else raizesTxt = "Δ = " + fracTxt(base.delta) + " → zeros da função: x₁ ≈ " + fmtNum(base.x1.dec) + " e x₂ ≈ " + fmtNum(base.x2.dec) + ".";
+  passos.push({ titulo: "Passo 2: os zeros da função (raízes)", texto: "São os valores de x com f(x) = 0, calculados por Bhaskara:", conta: raizesTxt });
+  passos.push({
+    titulo: "Passo 3: o vértice",
+    html: "x" + "<sub>v</sub>" + " = " + fracHtml("−b", "2a") + " = " + MF(base.xv) + " &nbsp;&nbsp;e&nbsp;&nbsp; y" + "<sub>v</sub>" + " = " + fracHtml("−Δ", "4a") + " = " + MF(base.yv) + "<br>Vértice: V = (" + MF(base.xv) + "; " + MF(base.yv) + ")",
+    regra: "O vértice fica no eixo de simetria da parábola: xᵥ = −b/2a e yᵥ = −Δ/4a."
+  });
+  passos.push({
+    titulo: "Passo 4: " + (a.cmp(F0) > 0 ? "valor mínimo" : "valor máximo"),
+    texto: a.cmp(F0) > 0
+      ? "O menor valor que a função assume é yᵥ = " + fracTxt(base.yv) + ", atingido em x = " + fracTxt(base.xv) + ". A imagem da função é o intervalo [" + fracTxt(base.yv) + "; +∞)."
+      : "O maior valor que a função assume é yᵥ = " + fracTxt(base.yv) + ", atingido em x = " + fracTxt(base.xv) + ". A imagem da função é o intervalo (−∞; " + fracTxt(base.yv) + "].",
+    regra: "Em problemas de otimização (lucro, área, altura), a resposta quase sempre está no vértice."
+  });
+  passos.push({ titulo: "Intercepto com o eixo y", conta: "f(0) = c = " + fracTxt(c) + "  →  o gráfico cruza o eixo y no ponto (0; " + fracTxt(c) + ")." });
+  return { passos, resposta: "Vértice (" + fracTxt(base.xv) + "; " + fracTxt(base.yv) + ") — " + (a.cmp(F0) > 0 ? "mínimo" : "máximo") + " da função: " + fracTxt(base.yv) + ".", xv: base.xv, yv: base.yv, x1: base.x1, x2: base.x2, delta: base.delta };
+}
+
+/* ---------- PA: termo geral e soma ---------- */
+function solvePA(a1, r, n) {
+  if (!Number.isInteger(n) || n < 1) return { erro: "n precisa ser um inteiro maior ou igual a 1." };
+  const passos = [];
+  const an = a1.add(r.mul(new Frac(BigInt(n - 1))));
+  const sn = a1.add(an).mul(new Frac(BigInt(n))).div(new Frac(2n));
+  passos.push({ titulo: "Os dados", conta: "a₁ = " + fracTxt(a1) + ",  razão r = " + fracTxt(r) + ",  n = " + n, texto: "Na PA, cada termo é o anterior mais a razão, sempre o mesmo salto." });
+  passos.push({
+    titulo: "Passo 1: o termo geral",
+    html: "a<sub>n</sub> = a₁ + (n − 1) · r<br>a<sub>" + n + "</sub> = " + MF(a1) + " + (" + n + " − 1) · " + MF(r) + " = " + MF(a1) + " + " + MF(r.mul(new Frac(BigInt(n - 1)))) + " = <b>" + MF(an) + "</b>",
+    regra: "Do primeiro termo até o n-ésimo, damos (n − 1) saltos de tamanho r."
+  });
+  passos.push({
+    titulo: "Passo 2: a soma dos " + n + " primeiros termos",
+    html: "S<sub>n</sub> = " + fracHtml("(a₁ + a<sub>n</sub>) · n", "2") + " = " + fracHtml("(" + fracTxt(a1) + " + " + fracTxt(an) + ") · " + n, "2") + " = <b>" + MF(sn) + "</b>",
+    regra: "A soma pareia o primeiro com o último termo: cada par soma o mesmo valor (a ideia de Gauss)."
+  });
+  return { passos, resposta: "a" + n + " = " + fracTxt(an) + "  e  S" + n + " = " + fracTxt(sn), an, sn };
+}
+
+/* ---------- PG: termo geral, soma finita e soma infinita ---------- */
+function solvePG(a1, q, n, infinita) {
+  const passos = [];
+  if (infinita) {
+    passos.push({ titulo: "Os dados", conta: "a₁ = " + fracTxt(a1) + ",  razão q = " + fracTxt(q), texto: "Na PG, cada termo é o anterior multiplicado pela razão q." });
+    if (q.abs().cmp(F1) >= 0) {
+      passos.push({ titulo: "A soma infinita não converge", texto: "Para somar infinitos termos, eles precisam ir encolhendo até zero, e isso só acontece quando −1 < q < 1. Com q = " + fracTxt(q) + ", os termos não diminuem: a soma infinita não tem valor finito.", regra: "Soma infinita de PG só existe quando |q| < 1." });
+      return { passos, resposta: "A soma infinita não converge para q = " + fracTxt(q) + " (é preciso −1 < q < 1).", somaInf: null };
+    }
+    const S = a1.div(F1.sub(q));
+    passos.push({
+      titulo: "A soma infinita",
+      html: "S = " + fracHtml("a₁", "1 − q") + " = " + fracHtml(fracTxt(a1), "1 − " + fracTxt(q)) + " = <b>" + MF(S) + "</b>",
+      regra: "Somando infinitos termos que encolhem na razão q, o total fecha em a₁/(1 − q)."
+    });
+    return { passos, resposta: "Soma infinita = " + fracTxt(S), somaInf: S };
+  }
+  if (!Number.isInteger(n) || n < 1) return { erro: "n precisa ser um inteiro maior ou igual a 1." };
+  const passosF = passos;
+  passosF.push({ titulo: "Os dados", conta: "a₁ = " + fracTxt(a1) + ",  razão q = " + fracTxt(q) + ",  n = " + n, texto: "Na PG, cada termo é o anterior multiplicado pela razão q." });
+  const an = a1.mul(q.pow(n - 1));
+  passosF.push({
+    titulo: "Passo 1: o termo geral",
+    html: "a<sub>n</sub> = a₁ · q<sup>n − 1</sup><br>a<sub>" + n + "</sub> = " + MF(a1) + " · " + MF(q) + "<sup>" + (n - 1) + "</sup> = <b>" + MF(an) + "</b>",
+    regra: "Do primeiro termo até o n-ésimo, multiplicamos por q exatamente (n − 1) vezes."
+  });
+  let sn;
+  if (q.cmp(F1) === 0) {
+    sn = a1.mul(new Frac(BigInt(n)));
+    passosF.push({ titulo: "Passo 2: a soma (caso q = 1)", texto: "Com q = 1, todos os termos valem a₁: basta multiplicar por n.", conta: "S" + n + " = " + n + " · " + fracTxt(a1) + " = " + fracTxt(sn) });
+  } else {
+    sn = a1.mul(q.pow(n).sub(F1)).div(q.sub(F1));
+    passosF.push({
+      titulo: "Passo 2: a soma dos " + n + " primeiros termos",
+      html: "S<sub>n</sub> = " + fracHtml("a₁ · (q<sup>n</sup> − 1)", "q − 1") + " = " + fracHtml(fracTxt(a1) + " · (" + fracTxt(q) + "<sup>" + n + "</sup> − 1)", fracTxt(q) + " − 1") + " = <b>" + MF(sn) + "</b>",
+      regra: "A fórmula da soma vem de multiplicar a soma por q e subtrair: quase tudo se cancela."
+    });
+  }
+  return { passos: passosF, resposta: "a" + n + " = " + fracTxt(an) + "  e  S" + n + " = " + fracTxt(sn), an, sn };
+}
+
+/* ---------- Juros SIMPLES ---------- */
+function solveJurosSimples(C, i, t) {
+  const passos = [];
+  const taxa = i / 100;
+  const J = C * taxa * t;
+  const M = C + J;
+  passos.push({ titulo: "Os dados", conta: "Capital C = R$ " + fmtDin(C) + ",  taxa i = " + fmtNum(i, 4) + "% ao mês,  tempo t = " + fmtNum(t, 4) + " meses" });
+  passos.push({
+    titulo: "Passo 1: os juros",
+    texto: "No juro simples, só o capital inicial rende: a taxa incide sempre sobre o mesmo valor.",
+    conta: "J = C · i · t = " + fmtDin(C) + " · " + fmtNum(taxa, 6) + " · " + fmtNum(t, 4) + " = R$ " + fmtDin(J),
+    regra: "Juro simples cresce em linha reta: o rendimento de cada mês é sempre igual."
+  });
+  passos.push({ titulo: "Passo 2: o montante", conta: "M = C + J = " + fmtDin(C) + " + " + fmtDin(J) + " = R$ " + fmtDin(M) });
+  return { passos, resposta: "Juros: R$ " + fmtDin(J) + "  •  Montante: R$ " + fmtDin(M), J, M };
+}
+
+/* ---------- Juros COMPOSTOS (com tabela mês a mês) ---------- */
+function solveJurosCompostos(C, i, t) {
+  if (!Number.isInteger(t) || t < 1 || t > 60) return { erro: "Para a tabela mês a mês, use um tempo inteiro de 1 a 60 meses." };
+  const passos = [];
+  const taxa = i / 100, fator = 1 + taxa;
+  const M = C * Math.pow(fator, t);
+  passos.push({ titulo: "Os dados", conta: "Capital C = R$ " + fmtDin(C) + ",  taxa i = " + fmtNum(i, 4) + "% ao mês,  tempo t = " + t + " meses" });
+  passos.push({
+    titulo: "Passo 1: a fórmula do montante",
+    html: "M = C · (1 + i)<sup>t</sup> = " + fmtDin(C) + " · (1 + " + fmtNum(taxa, 6) + ")<sup>" + t + "</sup> = " + fmtDin(C) + " · " + fmtNum(Math.pow(fator, t), 8),
+    regra: "No juro composto, cada mês rende sobre o total acumulado: é juro sobre juro."
+  });
+  let linhas = '<table class="tabela"><tr><th>Mês</th><th>Juros do mês</th><th>Montante</th></tr>';
+  linhas += "<tr><td>0 (início)</td><td>—</td><td>R$ " + fmtDin(C) + "</td></tr>";
+  const tabela = [C];
+  let atual = C;
+  for (let m = 1; m <= t; m++) {
+    const j = atual * taxa;
+    atual += j;
+    tabela.push(atual);
+    linhas += "<tr><td>" + m + "</td><td>R$ " + fmtDin(j) + "</td><td>R$ " + fmtDin(atual) + "</td></tr>";
+  }
+  linhas += "</table>";
+  passos.push({ titulo: "Passo 2: mês a mês", texto: "Repare como os juros de cada mês vão crescendo: a base de cálculo aumenta junto.", html: linhas });
+  passos.push({ titulo: "Resultado", conta: "Montante (" + t + " meses): R$ " + fmtDin(M) + "\nJuros acumulados: R$ " + fmtDin(M - C), texto: "Compare com o juro simples, que renderia sempre o mesmo valor por mês: no composto, o crescimento acelera." });
+  return { passos, resposta: "Montante: R$ " + fmtDin(M) + "  •  Juros: R$ " + fmtDin(M - C), M, juros: M - C, tabela };
+}
+
+/* ---------- Regra de três COMPOSTA ---------- */
+function solveRegra3Composta(a1, b1, c1, a2, b2, relA, relB) {
+  const passos = [];
+  if (a1.isZero() || b1.isZero() || a2.isZero() || b2.isZero()) return { erro: "Nenhuma grandeza pode ser zero." };
+  const fxA = relA === "dir" ? a2.div(a1) : a1.div(a2);
+  const fxB = relB === "dir" ? b2.div(b1) : b1.div(b2);
+  const x = c1.mul(fxA).mul(fxB);
+  passos.push({
+    titulo: "Passo 1: organize as grandezas",
+    conta: "Grandeza A: " + fracTxt(a1) + " → " + fracTxt(a2) + "\nGrandeza B: " + fracTxt(b1) + " → " + fracTxt(b2) + "\nResultado:  " + fracTxt(c1) + " → x",
+    texto: "Na regra de três composta, o resultado depende de duas grandezas ao mesmo tempo."
+  });
+  passos.push({
+    titulo: "Passo 2: analise cada proporcionalidade",
+    texto: "Grandeza A é " + (relA === "dir" ? "DIRETAMENTE" : "INVERSAMENTE") + " proporcional ao resultado, e a grandeza B é " + (relB === "dir" ? "DIRETAMENTE" : "INVERSAMENTE") + " proporcional.",
+    regra: "Grandeza inversa entra na conta com a razão invertida: se ela aumenta, o resultado diminui, e vice-versa."
+  });
+  passos.push({
+    titulo: "Passo 3: monte a conta com as razões",
+    html: "x = " + MF(c1) + " · " + MF(fxA) + " · " + MF(fxB) + " = <b>" + MF(x) + "</b>",
+    texto: "O valor conhecido do resultado é multiplicado pela razão de cada grandeza (invertida quando a proporcionalidade é inversa)."
+  });
+  return { passos, resposta: "x = " + fracTxt(x) + (x.isInt() ? "" : " ≈ " + fmtNum(x.toNumber())), x };
+}
+
+/* ---------- Porcentagem COMPLETA: variação e sucessivos ---------- */
+function solvePorcentagem2(tipo, dados) {
+  const passos = [];
+  const cem = new Frac(100n);
+  if (tipo === "variacao") {
+    const vi = dados.vi, vf = dados.vf;
+    if (vi.isZero()) return { erro: "O valor inicial não pode ser zero." };
+    const delta = vf.sub(vi);
+    const pct = delta.div(vi).mul(cem);
+    passos.push({ titulo: "Passo 1: a diferença entre os valores", conta: fracTxt(vf) + " − " + fracTxt(vi) + " = " + fracTxt(delta) });
+    passos.push({
+      titulo: "Passo 2: compare com o valor inicial",
+      html: "Variação = " + fracHtml(fracTxt(vf) + " − " + fracTxt(vi), fracTxt(vi)) + " · 100 = <b>" + (pct.cmp(F0) >= 0 ? "+" : "") + fmtNum(pct.toNumber(), 4) + "%</b>",
+      regra: "Variação percentual se mede sempre em relação ao valor de partida, nunca ao de chegada."
+    });
+    return { passos, resposta: "Variação de " + (pct.cmp(F0) >= 0 ? "+" : "") + fmtNum(pct.toNumber(), 4) + "% (" + (pct.cmp(F0) >= 0 ? "aumento" : "redução") + " de " + fracTxt(delta.abs()) + ")", variacao: pct.toNumber(), delta };
+  }
+  /* sucessivos */
+  let atual = dados.valor;
+  const valores = [atual];
+  passos.push({ titulo: "Valor inicial", conta: fracTxt(atual) });
+  dados.ops.forEach((op, idx) => {
+    const fator = op.tipo === "aumento" ? F1.add(op.p.div(cem)) : F1.sub(op.p.div(cem));
+    const novo = atual.mul(fator);
+    passos.push({
+      titulo: "Passo " + (idx + 1) + ": " + (op.tipo === "aumento" ? "aumento" : "desconto") + " de " + fracTxt(op.p) + "%",
+      texto: "Multiplique pelo fator " + (op.tipo === "aumento" ? "(1 + " : "(1 − ") + fmtNum(op.p.toNumber() / 100, 6) + ") = " + fmtNum(fator.toNumber(), 6) + ":",
+      conta: fracTxt(atual) + " · " + fmtNum(fator.toNumber(), 6) + " = " + fracTxt(novo),
+      regra: "Cada percentual incide sobre o valor do momento, não sobre o valor inicial."
+    });
+    atual = novo;
+    valores.push(atual);
+  });
+  passos.push({ titulo: "Por que não basta somar os percentuais?", texto: "Percentuais sucessivos NÃO se somam: eles se multiplicam em cadeia, cada um sobre uma base diferente. É o erro mais comum em porcentagem.", regra: "Aumentos e descontos sucessivos se calculam um de cada vez, em cadeia." });
+  return { passos, resposta: "Valor final: " + fracTxt(atual) + (atual.isInt() ? "" : " ≈ " + fmtNum(atual.toNumber())), final: atual, valores };
+}
+
+/* ---------- LOGARITMOS ---------- */
+function solveLog(modo, P) {
+  const passos = [];
+  if (modo === "definicao") {
+    const b = P.b, x = P.x;
+    if (b <= 0 || b === 1) return { erro: "A base do logaritmo precisa ser positiva e diferente de 1." };
+    if (x <= 0) return { erro: "O logaritmando precisa ser positivo." };
+    const y = Math.log(x) / Math.log(b);
+    const yInt = Math.round(y);
+    const exato = Math.abs(y - yInt) < 1e-9 && Math.abs(Math.pow(b, yInt) - x) < 1e-6 * Math.max(1, x);
+    passos.push({
+      titulo: "A definição de logaritmo",
+      html: "log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(x, 6) + " = y &nbsp;⟺&nbsp; " + fmtNum(b, 4) + "<sup>y</sup> = " + fmtNum(x, 6),
+      texto: "O logaritmo é a pergunta: “a que expoente devo elevar a base para obter o logaritmando?”",
+      regra: "log_b(x) = y significa exatamente b^y = x. Logaritmo e potência são a mesma conta, lida ao contrário."
+    });
+    if (exato) {
+      passos.push({ titulo: "Procure a potência", html: fmtNum(b, 4) + "<sup>" + yInt + "</sup> = " + fmtNum(Math.pow(b, yInt), 6) + " &nbsp;→&nbsp; y = <b>" + yInt + "</b>" });
+      return { passos, resposta: "log" + " de " + fmtNum(x, 6) + " na base " + fmtNum(b, 4) + " = " + yInt, y: yInt };
+    }
+    passos.push({ titulo: "Mudança de base", html: "y = " + fracHtml("ln " + fmtNum(x, 6), "ln " + fmtNum(b, 4)) + " ≈ <b>" + fmtNum(y, 6) + "</b>", texto: "Quando o resultado não é um expoente “redondo”, a calculadora usa a mudança de base.", regra: "log_b(x) = ln(x) / ln(b): vale para qualquer base." });
+    return { passos, resposta: "log na base " + fmtNum(b, 4) + " de " + fmtNum(x, 6) + " ≈ " + fmtNum(y, 6), y };
+  }
+  if (modo === "equacao") {
+    const b = P.b, c = P.c;
+    if (b <= 0 || b === 1) return { erro: "A base do logaritmo precisa ser positiva e diferente de 1." };
+    const x = Math.pow(b, c);
+    passos.push({
+      titulo: "A equação",
+      html: "log<sub>" + fmtNum(b, 4) + "</sub> x = " + fmtNum(c, 4),
+      texto: "Aplicamos a definição: o logaritmo é o expoente."
+    });
+    passos.push({
+      titulo: "Converta em potência",
+      html: "x = " + fmtNum(b, 4) + "<sup>" + fmtNum(c, 4) + "</sup> = <b>" + fmtNum(x, 6) + "</b>",
+      regra: "log_b(x) = c se e somente se x = b^c."
+    });
+    passos.push({ titulo: "Conferência", texto: "log na base " + fmtNum(b, 4) + " de " + fmtNum(x, 6) + " = " + fmtNum(Math.log(x) / Math.log(b), 6) + " ✓ (o logaritmando é positivo, então a solução vale)." });
+    return { passos, resposta: "x = " + fmtNum(x, 6), x };
+  }
+  /* propriedades */
+  const b = P.b, m = P.m, n = P.n, k = P.k;
+  if (b <= 0 || b === 1 || m <= 0 || n <= 0) return { erro: "Base positiva e diferente de 1; logaritmandos positivos." };
+  const lm = Math.log(m) / Math.log(b), ln2 = Math.log(n) / Math.log(b);
+  passos.push({ titulo: "Os valores de partida", html: "log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(m, 4) + " ≈ " + fmtNum(lm, 6) + " &nbsp;&nbsp;e&nbsp;&nbsp; log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(n, 4) + " ≈ " + fmtNum(ln2, 6) });
+  passos.push({
+    titulo: "Propriedade do produto",
+    html: "log<sub>" + fmtNum(b, 4) + "</sub> (" + fmtNum(m, 4) + " · " + fmtNum(n, 4) + ") = log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(m, 4) + " + log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(n, 4) + " ≈ " + fmtNum(lm + ln2, 6),
+    regra: "O logaritmo do produto é a soma dos logaritmos."
+  });
+  passos.push({
+    titulo: "Propriedade do quociente",
+    html: "log<sub>" + fmtNum(b, 4) + "</sub> (" + fmtNum(m, 4) + " ÷ " + fmtNum(n, 4) + ") = log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(m, 4) + " − log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(n, 4) + " ≈ " + fmtNum(lm - ln2, 6),
+    regra: "O logaritmo do quociente é a diferença dos logaritmos."
+  });
+  passos.push({
+    titulo: "Propriedade da potência",
+    html: "log<sub>" + fmtNum(b, 4) + "</sub> (" + fmtNum(m, 4) + "<sup>" + fmtNum(k, 4) + "</sup>) = " + fmtNum(k, 4) + " · log<sub>" + fmtNum(b, 4) + "</sub> " + fmtNum(m, 4) + " ≈ " + fmtNum(k * lm, 6),
+    regra: "O expoente do logaritmando “desce” multiplicando o logaritmo."
+  });
+  return { passos, resposta: "Produto: " + fmtNum(lm + ln2, 6) + "  •  Quociente: " + fmtNum(lm - ln2, 6) + "  •  Potência: " + fmtNum(k * lm, 6), lm, ln: ln2, soma: lm + ln2, dif: lm - ln2, pot: k * lm };
+}
+
+/* ---------- Equação EXPONENCIAL ---------- */
+function solveExp(a, d, v) {
+  const passos = [];
+  if (a <= 0 || a === 1) return { erro: "A base precisa ser positiva e diferente de 1." };
+  if (v <= 0) return { erro: "O resultado da potência precisa ser positivo." };
+  const eqTxt = fmtNum(a, 4) + "^(x" + (d === 0 ? "" : (d > 0 ? " + " + fmtNum(d, 4) : " − " + fmtNum(-d, 4))) + ") = " + fmtNum(v, 6);
+  passos.push({ titulo: "A equação", conta: eqTxt });
+  const e = Math.log(v) / Math.log(a);
+  const eInt = Math.round(e);
+  const basesIguais = Math.abs(e - eInt) < 1e-9 && Math.abs(Math.pow(a, eInt) - v) < 1e-6 * Math.max(1, v);
+  const x = basesIguais ? eInt - d : e - d;
+  if (basesIguais) {
+    passos.push({
+      titulo: "Passo 1: escreva os dois lados na mesma base",
+      html: fmtNum(v, 6) + " = " + fmtNum(a, 4) + "<sup>" + eInt + "</sup> &nbsp;→&nbsp; " + fmtNum(a, 4) + "<sup>x" + (d === 0 ? "" : (d > 0 ? " + " + fmtNum(d, 4) : " − " + fmtNum(-d, 4))) + "</sup> = " + fmtNum(a, 4) + "<sup>" + eInt + "</sup>",
+      regra: "Se as bases são iguais e positivas, os expoentes são iguais."
+    });
+    passos.push({
+      titulo: "Passo 2: iguale os expoentes e isole o x",
+      conta: "x" + (d === 0 ? "" : (d > 0 ? " + " + fmtNum(d, 4) : " − " + fmtNum(-d, 4))) + " = " + eInt + "\nx = " + fmtNum(x, 6)
+    });
+    return { passos, resposta: "x = " + fmtNum(x, 6), x };
+  }
+  passos.push({
+    titulo: "Passo 1: aplique logaritmo dos dois lados",
+    texto: "Como " + fmtNum(v, 6) + " não é uma potência “redonda” de " + fmtNum(a, 4) + ", usamos o logaritmo para “derrubar” o expoente:",
+    html: "x" + (d === 0 ? "" : (d > 0 ? " + " + fmtNum(d, 4) : " − " + fmtNum(-d, 4))) + " = log<sub>" + fmtNum(a, 4) + "</sub> " + fmtNum(v, 6) + " = " + fracHtml("ln " + fmtNum(v, 6), "ln " + fmtNum(a, 4)) + " ≈ " + fmtNum(e, 6),
+    regra: "log_a(v) se calcula pela mudança de base: ln(v) / ln(a)."
+  });
+  passos.push({ titulo: "Passo 2: isole o x", conta: "x = " + fmtNum(e, 6) + (d === 0 ? "" : (d > 0 ? " − " + fmtNum(d, 4) : " + " + fmtNum(-d, 4))) + " = " + fmtNum(x, 6) });
+  return { passos, resposta: "x ≈ " + fmtNum(x, 6), x };
+}
+
+/* ---------- Trigonometria no TRIÂNGULO RETÂNGULO ---------- */
+function trigFinaliza(passos, a, b, c) {
+  const sen = a / c, cos = b / c, tan = a / b;
+  const angA = Math.asin(Math.min(1, Math.max(-1, sen))) * 180 / Math.PI;
+  const angB = 90 - angA;
+  passos.push({
+    titulo: "As razões trigonométricas do ângulo A",
+    texto: "Com os três lados, calculamos seno, cosseno e tangente do ângulo oposto ao lado a:",
+    conta: "sen A = cateto oposto ÷ hipotenusa = " + fmtNum(a, 6) + " ÷ " + fmtNum(c, 6) + " = " + fmtNum(sen, 6) + "\ncos A = cateto adjacente ÷ hipotenusa = " + fmtNum(b, 6) + " ÷ " + fmtNum(c, 6) + " = " + fmtNum(cos, 6) + "\ntan A = cateto oposto ÷ cateto adjacente = " + fmtNum(a, 6) + " ÷ " + fmtNum(b, 6) + " = " + fmtNum(tan, 6),
+    regra: "Seno = oposto/hipotenusa, cosseno = adjacente/hipotenusa, tangente = oposto/adjacente. (O famoso “SOH-CAH-TOA”.)"
+  });
+  passos.push({
+    titulo: "Os ângulos",
+    conta: "A = sen⁻¹(" + fmtNum(sen, 6) + ") ≈ " + fmtNum(angA, 4) + "°\nB = 90° − A ≈ " + fmtNum(angB, 4) + "°",
+    regra: "Num triângulo retângulo, os dois ângulos agudos são complementares: somam 90°."
+  });
+  return { passos, resposta: "Lados: a = " + fmtNum(a, 6) + ", b = " + fmtNum(b, 6) + ", c = " + fmtNum(c, 6) + "  •  sen A = " + fmtNum(sen, 6) + ", cos A = " + fmtNum(cos, 6) + ", tan A = " + fmtNum(tan, 6), a, b, c, sen, cos, tan, angA, angB };
+}
+function solveTrigLados(d) {
+  const passos = [];
+  let a = d.a, b = d.b, c = d.c;
+  const dados = [a, b, c].filter(v => v !== null && v !== undefined);
+  if (dados.length < 2) return { erro: "Preencha dois dos três lados (deixe o terceiro em branco)." };
+  if (dados.some(v => !(v > 0))) return { erro: "Os lados precisam ser positivos." };
+  passos.push({ titulo: "O triângulo", texto: "Triângulo retângulo com cateto oposto a, cateto adjacente b e hipotenusa c (o lado do ângulo reto é a hipotenusa)." });
+  if (c === null || c === undefined) {
+    c = Math.sqrt(a * a + b * b);
+    passos.push({ titulo: "Passo 1: a hipotenusa, por Pitágoras", conta: "c² = a² + b² = " + fmtNum(a, 6) + "² + " + fmtNum(b, 6) + "² = " + fmtNum(a * a + b * b, 6) + "\nc = √" + fmtNum(a * a + b * b, 6) + " = " + fmtNum(c, 6), regra: "Teorema de Pitágoras: o quadrado da hipotenusa é a soma dos quadrados dos catetos." });
+  } else if (a === null || a === undefined) {
+    if (c <= b) return { erro: "A hipotenusa precisa ser maior que qualquer cateto." };
+    a = Math.sqrt(c * c - b * b);
+    passos.push({ titulo: "Passo 1: o cateto oposto, por Pitágoras", conta: "a² = c² − b² = " + fmtNum(c, 6) + "² − " + fmtNum(b, 6) + "² = " + fmtNum(c * c - b * b, 6) + "\na = √" + fmtNum(c * c - b * b, 6) + " = " + fmtNum(a, 6), regra: "Isolando um cateto no teorema de Pitágoras: cateto² = hipotenusa² − outro cateto²." });
+  } else if (b === null || b === undefined) {
+    if (c <= a) return { erro: "A hipotenusa precisa ser maior que qualquer cateto." };
+    b = Math.sqrt(c * c - a * a);
+    passos.push({ titulo: "Passo 1: o cateto adjacente, por Pitágoras", conta: "b² = c² − a² = " + fmtNum(c, 6) + "² − " + fmtNum(a, 6) + "² = " + fmtNum(c * c - a * a, 6) + "\nb = √" + fmtNum(c * c - a * a, 6) + " = " + fmtNum(b, 6), regra: "Isolando um cateto no teorema de Pitágoras: cateto² = hipotenusa² − outro cateto²." });
+  }
+  return trigFinaliza(passos, a, b, c);
+}
+function solveTrigLadoAngulo(ang, tipo, valor) {
+  const passos = [];
+  if (!(ang > 0 && ang < 90)) return { erro: "O ângulo agudo precisa estar entre 0° e 90°." };
+  if (!(valor > 0)) return { erro: "O lado precisa ser positivo." };
+  const rad = ang * Math.PI / 180;
+  const s = Math.sin(rad), co = Math.cos(rad), tg = Math.tan(rad);
+  passos.push({ titulo: "Os dados", conta: "Ângulo A = " + fmtNum(ang, 4) + "°,  " + (tipo === "hip" ? "hipotenusa" : tipo === "opo" ? "cateto oposto" : "cateto adjacente") + " = " + fmtNum(valor, 6), texto: "sen A = " + fmtNum(s, 6) + ", cos A = " + fmtNum(co, 6) + ", tan A = " + fmtNum(tg, 6) + "." });
+  let a, b, c;
+  if (tipo === "hip") {
+    c = valor; a = c * s; b = c * co;
+    passos.push({ titulo: "Passo 1: os catetos a partir da hipotenusa", conta: "a = c · sen A = " + fmtNum(c, 6) + " · " + fmtNum(s, 6) + " = " + fmtNum(a, 6) + "\nb = c · cos A = " + fmtNum(c, 6) + " · " + fmtNum(co, 6) + " = " + fmtNum(b, 6), regra: "Cateto oposto = hipotenusa × seno; cateto adjacente = hipotenusa × cosseno." });
+  } else if (tipo === "opo") {
+    a = valor; c = a / s; b = a / tg;
+    passos.push({ titulo: "Passo 1: hipotenusa e adjacente a partir do oposto", conta: "c = a ÷ sen A = " + fmtNum(a, 6) + " ÷ " + fmtNum(s, 6) + " = " + fmtNum(c, 6) + "\nb = a ÷ tan A = " + fmtNum(a, 6) + " ÷ " + fmtNum(tg, 6) + " = " + fmtNum(b, 6), regra: "Isolamos a hipotenusa e o adjacente nas definições de seno e tangente." });
+  } else {
+    b = valor; c = b / co; a = b * tg;
+    passos.push({ titulo: "Passo 1: hipotenusa e oposto a partir do adjacente", conta: "c = b ÷ cos A = " + fmtNum(b, 6) + " ÷ " + fmtNum(co, 6) + " = " + fmtNum(c, 6) + "\na = b · tan A = " + fmtNum(b, 6) + " · " + fmtNum(tg, 6) + " = " + fmtNum(a, 6), regra: "Isolamos a hipotenusa e o oposto nas definições de cosseno e tangente." });
+  }
+  return trigFinaliza(passos, a, b, c);
+}
+
+/* ---------- Lei dos COSSENOS e Lei dos SENOS ---------- */
+function solveLeiCossenos(a, b, angC) {
+  const passos = [];
+  if (!(a > 0 && b > 0) || !(angC > 0 && angC < 180)) return { erro: "Lados positivos e ângulo entre 0° e 180°." };
+  const rad = angC * Math.PI / 180;
+  const cosC = Math.cos(rad);
+  const c2 = a * a + b * b - 2 * a * b * cosC;
+  const c = Math.sqrt(c2);
+  passos.push({ titulo: "Os dados", conta: "Lados a = " + fmtNum(a, 6) + " e b = " + fmtNum(b, 6), texto: "O ângulo C = " + fmtNum(angC, 4) + "° fica entre os lados a e b; queremos o lado c, oposto a ele." });
+  passos.push({
+    titulo: "Passo 1: aplique a lei dos cossenos",
+    conta: "c² = a² + b² − 2ab · cos C\nc² = " + fmtNum(a, 6) + "² + " + fmtNum(b, 6) + "² − 2 · " + fmtNum(a, 6) + " · " + fmtNum(b, 6) + " · cos " + fmtNum(angC, 4) + "°\nc² = " + fmtNum(a * a, 6) + " + " + fmtNum(b * b, 6) + " − " + fmtNum(2 * a * b * cosC, 6) + " = " + fmtNum(c2, 6),
+    regra: "A lei dos cossenos é o teorema de Pitágoras generalizado: o termo −2ab·cos C corrige o fato de o ângulo não ser reto."
+  });
+  const c2Int = Math.round(c2);
+  const cTxt = Math.abs(c2 - c2Int) < 1e-9 && Math.abs(Math.sqrt(c2Int) - Math.round(Math.sqrt(c2Int))) > 1e-9 ? "√" + c2Int + " ≈ " + fmtNum(c, 6) : fmtNum(c, 6);
+  passos.push({ titulo: "Passo 2: extraia a raiz", conta: "c = √" + fmtNum(c2, 6) + " = " + cTxt });
+  return { passos, resposta: "c = " + cTxt, c };
+}
+function solveLeiSenos(a, angA, angB) {
+  const passos = [];
+  if (!(a > 0) || !(angA > 0 && angA < 180) || !(angB > 0 && angB < 180) || angA + angB >= 180) return { erro: "Lado positivo e ângulos válidos (a soma dos três ângulos é 180°)." };
+  const sA = Math.sin(angA * Math.PI / 180), sB = Math.sin(angB * Math.PI / 180);
+  const b = a * sB / sA;
+  const angC = 180 - angA - angB;
+  const c = a * Math.sin(angC * Math.PI / 180) / sA;
+  passos.push({ titulo: "Os dados", conta: "Lado a = " + fmtNum(a, 6) + " (oposto ao ângulo A = " + fmtNum(angA, 4) + "°), ângulo B = " + fmtNum(angB, 4) + "°", texto: "Queremos o lado b, oposto ao ângulo B." });
+  passos.push({
+    titulo: "Passo 1: monte a proporção da lei dos senos",
+    conta: "a ÷ sen A = b ÷ sen B\n" + fmtNum(a, 6) + " ÷ " + fmtNum(sA, 6) + " = b ÷ " + fmtNum(sB, 6),
+    regra: "Na lei dos senos, cada lado dividido pelo seno do ângulo oposto dá sempre o mesmo valor."
+  });
+  passos.push({ titulo: "Passo 2: isole o b", conta: "b = " + fmtNum(a, 6) + " · " + fmtNum(sB, 6) + " ÷ " + fmtNum(sA, 6) + " = " + fmtNum(b, 6) });
+  passos.push({ titulo: "De quebra: o terceiro ângulo e o lado c", conta: "C = 180° − " + fmtNum(angA, 4) + "° − " + fmtNum(angB, 4) + "° = " + fmtNum(angC, 4) + "°\nc = " + fmtNum(c, 6), regra: "Os ângulos internos de qualquer triângulo somam 180°." });
+  return { passos, resposta: "b = " + fmtNum(b, 6) + "  •  C = " + fmtNum(angC, 4) + "°  •  c = " + fmtNum(c, 6), b, c, angC };
+}
+
+/* ---------- GEOMETRIA: áreas e volumes ---------- */
+function solveGeometria(figura, m) {
+  const passos = [];
+  let formula, subst, valor, pi = null, respLabel;
+  const dois = new Frac(2n);
+  switch (figura) {
+    case "quadrado": formula = "A = l²"; subst = "A = " + MF(m.l) + "² = " + MF(m.l.mul(m.l)); valor = m.l.mul(m.l).toNumber(); respLabel = "Área"; passos.push({ titulo: "Fórmula", conta: formula, regra: "A área do quadrado é o lado elevado ao quadrado: são l fileiras de l quadradinhos unitários." }); break;
+    case "retangulo": formula = "A = b · h"; subst = "A = " + MF(m.b) + " · " + MF(m.h) + " = " + MF(m.b.mul(m.h)); valor = m.b.mul(m.h).toNumber(); respLabel = "Área"; passos.push({ titulo: "Fórmula", conta: formula }); break;
+    case "triangulo": formula = "A = (b · h) / 2"; subst = "A = (" + MF(m.b) + " · " + MF(m.h) + ") / 2 = " + MF(m.b.mul(m.h).div(dois)); valor = m.b.mul(m.h).div(dois).toNumber(); respLabel = "Área"; passos.push({ titulo: "Fórmula", conta: formula, regra: "O triângulo é metade de um retângulo de mesma base e altura: daí o ÷ 2." }); break;
+    case "trapezio": { const s = m.B.add(m.b); formula = "A = ((B + b) · h) / 2"; subst = "A = ((" + MF(m.B) + " + " + MF(m.b) + ") · " + MF(m.h) + ") / 2 = " + MF(s.mul(m.h).div(dois)); valor = s.mul(m.h).div(dois).toNumber(); respLabel = "Área"; passos.push({ titulo: "Fórmula", conta: formula, regra: "Some as duas bases, multiplique pela altura e divida por 2: é a média das bases vezes a altura." }); break; }
+    case "circulo": pi = m.r.mul(m.r); formula = "A = π · r²"; subst = "A = π · " + MF(m.r) + "² = " + MF(pi) + "π"; valor = pi.toNumber() * Math.PI; respLabel = "Área"; passos.push({ titulo: "Fórmula", conta: formula }); break;
+    case "cubo": formula = "V = a³"; subst = "V = " + MF(m.a) + "³ = " + MF(m.a.mul(m.a).mul(m.a)); valor = Math.pow(m.a.toNumber(), 3); respLabel = "Volume"; passos.push({ titulo: "Fórmula", conta: formula }); break;
+    case "paralelepipedo": formula = "V = a · b · c"; subst = "V = " + MF(m.a) + " · " + MF(m.b) + " · " + MF(m.c) + " = " + MF(m.a.mul(m.b).mul(m.c)); valor = m.a.mul(m.b).mul(m.c).toNumber(); respLabel = "Volume"; passos.push({ titulo: "Fórmula", conta: formula, regra: "Volume de um bloco retangular: comprimento × largura × altura." }); break;
+    case "cilindro": pi = m.r.mul(m.r).mul(m.h); formula = "V = π · r² · h"; subst = "V = π · " + MF(m.r) + "² · " + MF(m.h) + " = " + MF(pi) + "π"; valor = pi.toNumber() * Math.PI; respLabel = "Volume"; passos.push({ titulo: "Fórmula", conta: formula, regra: "O cilindro é um “prisma redondo”: área da base (πr²) vezes a altura." }); break;
+    case "cone": pi = m.r.mul(m.r).mul(m.h).div(new Frac(3n)); formula = "V = (π · r² · h) / 3"; subst = "V = (π · " + MF(m.r) + "² · " + MF(m.h) + ") / 3 = " + MF(pi) + "π"; valor = pi.toNumber() * Math.PI; respLabel = "Volume"; passos.push({ titulo: "Fórmula", conta: formula, regra: "O cone ocupa exatamente um terço do cilindro de mesma base e altura." }); break;
+    case "esfera": pi = m.r.mul(m.r).mul(m.r).mul(new Frac(4n)).div(new Frac(3n)); formula = "V = (4 · π · r³) / 3"; subst = "V = (4 · π · " + MF(m.r) + "³) / 3 = " + MF(pi) + "π"; valor = pi.toNumber() * Math.PI; respLabel = "Volume"; passos.push({ titulo: "Fórmula", conta: formula }); break;
+    default: return { erro: "Figura inválida." };
+  }
+  passos.push({ titulo: "Substituição", html: subst });
+  let resposta;
+  if (pi !== null) {
+    passos.push({ titulo: "Resultado", texto: "Deixamos o π indicado na resposta exata e aproximamos no fim: π ≈ 3,14159.", conta: respLabel + " = " + fracTxt(pi) + "π ≈ " + fmtNum(valor) });
+    resposta = respLabel + " = " + fracTxt(pi) + "π ≈ " + fmtNum(valor);
+  } else {
+    resposta = respLabel + " = " + fmtNum(valor);
+  }
+  return { passos, resposta, valor, pi };
+}
+
+/* ---------- COMBINATÓRIA ---------- */
+function solveCombinatoria(tipo, n, p) {
+  const passos = [];
+  if (!Number.isInteger(n) || n < 0 || n > 500) return { erro: "n precisa ser um inteiro entre 0 e 500." };
+  if (tipo === "fat" || tipo === "perm") {
+    const exp = n <= 12 && n >= 2 ? Array.from({ length: n }, (_, i) => n - i).join(" × ") : null;
+    passos.push({ titulo: tipo === "fat" ? "Fatorial" : "Permutação simples", texto: tipo === "fat" ? "O fatorial conta de quantas maneiras podemos ordenar n elementos: n! = n · (n−1) · … · 1." : "Permutar é embaralhar n elementos em fila: são n! ordens possíveis.", conta: n + "! = " + (exp ? exp + " = " : "") + fatB(n).toString(), regra: "A ordem importa: trocar dois elementos de lugar cria um resultado diferente." });
+    return { passos, resposta: n + "! = " + fatB(n).toString(), valor: Number(fatB(n)), valorTxt: fatB(n).toString() };
+  }
+  if (!Number.isInteger(p) || p < 0 || p > n) return { erro: "p precisa ser um inteiro entre 0 e n." };
+  if (tipo === "arr") {
+    let prod = 1n; const termos = [];
+    for (let i = 0; i < p; i++) { prod *= BigInt(n - i); termos.push(String(n - i)); }
+    passos.push({ titulo: "Arranjo A(" + n + ", " + p + ")", texto: "Escolhemos " + p + " elementos em sequência, e a ordem da escolha muda o resultado (como em senhas e pódios).", conta: "A(" + n + ", " + p + ") = " + n + "! / (" + n + " − " + p + ")!\n= " + termos.join(" × ") + " = " + prod.toString(), regra: "No arranjo, a ordem IMPORTA: são p escolhas seguidas, com 1 possibilidade a menos a cada passo." });
+    return { passos, resposta: "A(" + n + ", " + p + ") = " + prod.toString(), valor: Number(prod), valorTxt: prod.toString() };
+  }
+  const num = fatB(n), den = fatB(p) * fatB(n - p);
+  const val = num / den;
+  let termos = [];
+  for (let i = 0; i < p; i++) termos.push(String(n - i));
+  passos.push({ titulo: "Combinação C(" + n + ", " + p + ")", texto: "Escolhemos " + p + " elementos de um grupo, e a ordem da escolha NÃO muda o resultado (como em comissões e grupos).", conta: "C(" + n + ", " + p + ") = " + n + "! / (" + p + "! · " + (n - p) + "!)\n= (" + termos.join(" × ") + ") / " + fatB(p).toString() + " = " + val.toString(), regra: "Na combinação, a ordem NÃO importa: contamos o arranjo e dividimos pelas " + p + "! ordens repetidas do mesmo grupo." });
+  return { passos, resposta: "C(" + n + ", " + p + ") = " + val.toString(), valor: Number(val), valorTxt: val.toString() };
+}
+
+/* ---------- PROBABILIDADE ---------- */
+function solveProbabilidade(fav, poss) {
+  const passos = [];
+  if (poss.isZero() || poss.cmp(F0) < 0) return { erro: "O total de casos possíveis precisa ser positivo." };
+  if (fav.cmp(F0) < 0 || fav.cmp(poss) > 0) return { erro: "Os casos favoráveis ficam entre 0 e o total de casos." };
+  const p = fav.div(poss);
+  passos.push({ titulo: "A definição clássica", html: "P = " + fracHtml("casos favoráveis", "casos possíveis") + " = " + MF(fav) + " ÷ " + MF(poss) + " → " + MF(p), regra: "Probabilidade clássica: razão entre o que queremos e tudo o que pode acontecer (casos igualmente prováveis)." });
+  passos.push({ titulo: "Em decimal e em porcentagem", conta: "P = " + fmtNum(p.toNumber(), 6) + " = " + fmtNum(p.toNumber() * 100, 4) + "%" });
+  return { passos, resposta: "P = " + p.toString() + " = " + fmtNum(p.toNumber() * 100, 4) + "%", p };
+}
+
+/* ---------- ESTATÍSTICA EXPLICADA ---------- */
+function solveEstatisticaExplicada(valores) {
+  if (!valores.length) return { erro: "Digite pelo menos um valor." };
+  const st = estatisticas(valores);
+  const passos = [];
+  passos.push({ titulo: "Passo 1: ordene os dados", conta: st.ordenados.map(v => fmtNum(v, 6)).join(", "), texto: "Quase tudo em estatística começa colocando os dados em ordem crescente." });
+  passos.push({
+    titulo: "Passo 2: a média",
+    html: "x̄ = " + fracHtml(st.ordenados.map(v => fmtNum(v, 6)).join(" + "), String(st.n)) + " = " + fracHtml(fmtNum(st.soma, 6), String(st.n)) + " = <b>" + fmtNum(st.media, 6) + "</b>",
+    regra: "A média é a soma de todos os valores dividida pela quantidade de valores."
+  });
+  passos.push({
+    titulo: "Passo 3: a mediana",
+    texto: st.n % 2 === 1 ? "Com " + st.n + " valores (quantidade ímpar), a mediana é o valor central da lista ordenada, o de posição " + ((st.n + 1) / 2) + "." : "Com " + st.n + " valores (quantidade par), a mediana é a média dos dois valores centrais.",
+    conta: "Mediana = " + fmtNum(st.mediana, 6),
+    regra: "A mediana divide a turma ao meio: metade dos valores fica abaixo dela."
+  });
+  passos.push({
+    titulo: "Passo 4: a moda",
+    texto: st.moda.length ? "O valor que mais se repete é " + st.moda.map(v => fmtNum(v, 6)).join(", ") + " (aparece " + Math.max(...valores.map(v => valores.filter(u => u === v).length)) + " vezes)." : "Nenhum valor se repete: a lista é amodal (não tem moda).",
+    conta: st.moda.length ? "Moda = " + st.moda.map(v => fmtNum(v, 6)).join(", ") : "Sem moda"
+  });
+  passos.push({ titulo: "Passo 5: a amplitude", conta: "Amplitude = maior − menor = " + fmtNum(st.max, 6) + " − " + fmtNum(st.min, 6) + " = " + fmtNum(st.amplitude, 6), regra: "A amplitude mede o tamanho do intervalo onde os dados vivem." });
+  let sq = 0;
+  let linhas = '<table class="tabela"><tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th></tr>';
+  st.ordenados.forEach(v => { const dv = v - st.media; sq += dv * dv; linhas += "<tr><td>" + fmtNum(v, 6) + "</td><td>" + fmtNum(dv, 6) + "</td><td>" + fmtNum(dv * dv, 6) + "</td></tr>"; });
+  linhas += "<tr><td></td><td><b>Soma</b></td><td><b>" + fmtNum(sq, 6) + "</b></td></tr></table>";
+  passos.push({ titulo: "Passo 6: quanto os dados se espalham", texto: "Para cada valor, medimos o desvio em relação à média e elevamos ao quadrado:", html: linhas });
+  passos.push({
+    titulo: "Passo 7: variância e desvio padrão",
+    html: "Populacional: σ² = " + fracHtml(fmtNum(sq, 6), String(st.n)) + " = " + fmtNum(st.varPop, 6) + " &nbsp;→&nbsp; σ = " + raizHtml(fmtNum(st.varPop, 6)) + " ≈ <b>" + fmtNum(st.dpPop, 6) + "</b>" +
+      (st.n > 1 ? "<br>Amostral: s² = " + fracHtml(fmtNum(sq, 6), String(st.n - 1)) + " = " + fmtNum(st.varAmostra, 6) + " &nbsp;→&nbsp; s = " + raizHtml(fmtNum(st.varAmostra, 6)) + " ≈ <b>" + fmtNum(st.dpAmostra, 6) + "</b>" : ""),
+    regra: "Populacional divide por n (os dados são a turma inteira); amostral divide por n − 1 (os dados são só uma amostra da turma)."
+  });
+  return { passos, resposta: "Média " + fmtNum(st.media, 6) + "  •  Mediana " + fmtNum(st.mediana, 6) + "  •  Desvio padrão pop. " + fmtNum(st.dpPop, 6), media: st.media, mediana: st.mediana, moda: st.moda, amplitude: st.amplitude, varPop: st.varPop, varAmostra: st.varAmostra, dpPop: st.dpPop, dpAmostra: st.dpAmostra, soma: st.soma, n: st.n };
+}
+
+/* ---------- MATRIZES passo a passo ---------- */
+function solveMatrizPasso(op, A, B) {
+  const passos = [];
+  if (op === "mul") {
+    const R = matMul(A, B);
+    const n = A.length;
+    passos.push({ titulo: "As matrizes", html: "A =" + matTab(A) + "B =" + matTab(B), regra: "Para multiplicar, o número de colunas de A precisa igualar o número de linhas de B. Cada elemento do resultado é uma linha de A “multiplicada” por uma coluna de B." });
+    if (n === 2) {
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+        passos.push({
+          titulo: "Elemento (" + (i + 1) + ", " + (j + 1) + "): linha " + (i + 1) + " de A × coluna " + (j + 1) + " de B",
+          html: MF(A[i][0]) + " · " + MF(B[0][j]) + " + " + MF(A[i][1]) + " · " + MF(B[1][j]) + " = " + MF(A[i][0].mul(B[0][j])) + " + " + MF(A[i][1].mul(B[1][j])) + " = <b>" + MF(R[i][j]) + "</b>"
+        });
+      }
+    } else {
+      for (let i = 0; i < 3; i++) {
+        const linhasCel = [0, 1, 2].map(j => "(" + (i + 1) + ", " + (j + 1) + "): " + MF(A[i][0]) + " · " + MF(B[0][j]) + " + " + MF(A[i][1]) + " · " + MF(B[1][j]) + " + " + MF(A[i][2]) + " · " + MF(B[2][j]) + " = <b>" + MF(R[i][j]) + "</b>").join("<br>");
+        passos.push({ titulo: "Linha " + (i + 1) + " do resultado", html: linhasCel, texto: "Cada elemento é a soma dos produtos da linha " + (i + 1) + " de A pela coluna correspondente de B." });
+      }
+    }
+    passos.push({ titulo: "Matriz produto", html: "A · B =" + matTab(R) });
+    return { passos, resposta: "Multiplicação concluída (veja a matriz produto).", resultado: R };
+  }
+  if (op === "det2") {
+    const a = A[0][0], b = A[0][1], c = A[1][0], d = A[1][1];
+    const det = a.mul(d).sub(b.mul(c));
+    passos.push({ titulo: "A matriz", html: matTab(A) });
+    passos.push({ titulo: "Passo 1: as diagonais", html: "Diagonal principal: " + MF(a) + " · " + MF(d) + " = " + MF(a.mul(d)) + "<br>Diagonal secundária: " + MF(b) + " · " + MF(c) + " = " + MF(b.mul(c)), regra: "Determinante 2×2: produto da diagonal principal menos o produto da secundária." });
+    passos.push({ titulo: "Passo 2: subtraia", html: "det = " + MF(a.mul(d)) + " − " + MF(b.mul(c)) + " = <b>" + MF(det) + "</b>" });
+    return { passos, resposta: "det = " + fracTxt(det), det };
+  }
+  /* det3 por Sarrus */
+  const M = A;
+  const ext = M.map(l => l.concat([l[0], l[1]]));
+  const princ = [
+    M[0][0].mul(M[1][1]).mul(M[2][2]),
+    M[0][1].mul(M[1][2]).mul(M[2][0]),
+    M[0][2].mul(M[1][0]).mul(M[2][1])
+  ];
+  const sec = [
+    M[0][2].mul(M[1][1]).mul(M[2][0]),
+    M[0][0].mul(M[1][2]).mul(M[2][1]),
+    M[0][1].mul(M[1][0]).mul(M[2][2])
+  ];
+  const somaP = princ.reduce((s, v) => s.add(v), F0);
+  const somaS = sec.reduce((s, v) => s.add(v), F0);
+  const det = somaP.sub(somaS);
+  passos.push({ titulo: "Passo 1: repita as duas primeiras colunas ao lado", html: matTab(ext), texto: "É o truque visual da regra de Sarrus: com as colunas repetidas, as diagonais aparecem desenhadas.", regra: "A regra de Sarrus só vale para determinantes 3×3." });
+  passos.push({
+    titulo: "Passo 2: diagonais principais (descendo para a direita)",
+    html: MF(M[0][0]) + " · " + MF(M[1][1]) + " · " + MF(M[2][2]) + " = " + MF(princ[0]) + "<br>" +
+      MF(M[0][1]) + " · " + MF(M[1][2]) + " · " + MF(M[2][0]) + " = " + MF(princ[1]) + "<br>" +
+      MF(M[0][2]) + " · " + MF(M[1][0]) + " · " + MF(M[2][1]) + " = " + MF(princ[2]) + "<br>Soma das principais: <b>" + MF(somaP) + "</b>"
+  });
+  passos.push({
+    titulo: "Passo 3: diagonais secundárias (descendo para a esquerda)",
+    html: MF(M[0][2]) + " · " + MF(M[1][1]) + " · " + MF(M[2][0]) + " = " + MF(sec[0]) + "<br>" +
+      MF(M[0][0]) + " · " + MF(M[1][2]) + " · " + MF(M[2][1]) + " = " + MF(sec[1]) + "<br>" +
+      MF(M[0][1]) + " · " + MF(M[1][0]) + " · " + MF(M[2][2]) + " = " + MF(sec[2]) + "<br>Soma das secundárias: <b>" + MF(somaS) + "</b>"
+  });
+  passos.push({ titulo: "Passo 4: principais menos secundárias", html: "det = " + MF(somaP) + " − " + MF(somaS) + " = <b>" + MF(det) + "</b>" });
+  return { passos, resposta: "det = " + fracTxt(det), det };
+}
+
+/* ---------- NÚMEROS COMPLEXOS ---------- */
+function solveComplexos(z1, z2, op) {
+  const passos = [];
+  const a = z1.re, b = z1.im, c = z2.re, d = z2.im;
+  passos.push({ titulo: "Os números", conta: "z₁ = " + fmtComplexo(a, b) + "\nz₂ = " + fmtComplexo(c, d), texto: "Todo número complexo tem parte real e parte imaginária: z = a + bi, com i² = −1." });
+  if (op === "soma" || op === "sub") {
+    const re = op === "soma" ? a.add(c) : a.sub(c);
+    const im = op === "soma" ? b.add(d) : b.sub(d);
+    passos.push({
+      titulo: "Some (ou subtraia) parte com parte",
+      texto: "Parte real só opera com parte real; parte imaginária, com parte imaginária:",
+      html: "(" + MF(a) + (op === "soma" ? " + " : " − ") + MF(c) + ") + (" + MF(b) + (op === "soma" ? " + " : " − ") + MF(d) + ")i = <b>" + fmtComplexo(re, im) + "</b>",
+      regra: "Complexos se somam como binômios: juntam-se os termos semelhantes."
+    });
+    return { passos, resposta: "Resultado: " + fmtComplexo(re, im), re, im };
+  }
+  if (op === "mul") {
+    const re = a.mul(c).sub(b.mul(d));
+    const im = a.mul(d).add(b.mul(c));
+    passos.push({
+      titulo: "Passo 1: distribua os quatro produtos",
+      html: "(" + fmtComplexo(a, b) + ") · (" + fmtComplexo(c, d) + ") = " + MF(a) + "·" + MF(c) + " + " + MF(a) + "·" + MF(d) + "i + " + MF(b) + "·" + MF(c) + "i + " + MF(b) + "·" + MF(d) + "i²",
+      texto: "É a distributiva de sempre (o “chuveirinho”), termo a termo."
+    });
+    passos.push({
+      titulo: "Passo 2: use i² = −1 e junte as partes",
+      html: "= (" + MF(a.mul(c)) + " − " + MF(b.mul(d)) + ") + (" + MF(a.mul(d)) + " + " + MF(b.mul(c)) + ")i = <b>" + fmtComplexo(re, im) + "</b>",
+      regra: "O termo em i² vira número real negativo: é ele que mistura as partes no produto."
+    });
+    return { passos, resposta: "Resultado: " + fmtComplexo(re, im), re, im };
+  }
+  if (op === "conj") {
+    passos.push({ titulo: "O conjugado de z₁", texto: "O conjugado troca o sinal da parte imaginária:", conta: "z₁ = " + fmtComplexo(a, b) + "  →  conjugado = " + fmtComplexo(a, b.neg()), regra: "z · z̄ é sempre um número real: |z|². É o truque usado para dividir complexos." });
+    return { passos, resposta: "Conjugado de z₁: " + fmtComplexo(a, b.neg()), re: a, im: b.neg() };
+  }
+  /* módulo */
+  const soma = a.mul(a).add(b.mul(b));
+  const rn = raizInt(soma.n), rd = raizInt(soma.d);
+  let modTxt, modulo;
+  if (rn !== null && rd !== null) { modulo = new Frac(rn, rd); modTxt = fracTxt(modulo); }
+  else { modulo = Math.sqrt(soma.toNumber()); modTxt = "√" + fracTxt(soma) + " ≈ " + fmtNum(modulo); }
+  passos.push({
+    titulo: "O módulo de z₁",
+    html: "|z₁| = " + raizHtml(MF(a) + "² + " + MF(b) + "²") + " = " + raizHtml(fracTxt(soma)) + " = <b>" + modTxt + "</b>",
+    texto: "O módulo é a distância do ponto (a, b) até a origem no plano complexo: é Pitágoras disfarçado.",
+    regra: "|z| = √(a² + b²): a hipotenusa do triângulo de catetos a e b."
+  });
+  return { passos, resposta: "|z₁| = " + modTxt, modulo };
+}
 /*MATHCORE-END*/
 </script>
 
@@ -1437,6 +2847,7 @@ function raizesGrafico(ast, x0, x1, angulo) {
     [{ t: "2ⁿᵈ", cls: "fn", acao: "segunda" }, { t: "(", cls: "fn", v: "(" }, { t: ")", cls: "fn", v: ")" }, { t: "⌫", cls: "apagar", acao: "apagar" }, { t: "C", cls: "limpar", acao: "limpar" }],
     [{ t: "sin", cls: "fn", v: "sin(", a2: "asin(", t2: "sin⁻¹" }, { t: "cos", cls: "fn", v: "cos(", a2: "acos(", t2: "cos⁻¹" }, { t: "tan", cls: "fn", v: "tan(", a2: "atan(", t2: "tan⁻¹" }, { t: "π", cls: "fn", v: "π" }, { t: "%", cls: "op", v: "%" }],
     [{ t: "ln", cls: "fn", v: "ln(", a2: "exp(", t2: "eˣ" }, { t: "log", cls: "fn", v: "log(", a2: "log2(", t2: "log₂" }, { t: "√", cls: "fn", v: "sqrt(", a2: "cbrt(", t2: "∛" }, { t: "x²", cls: "fn", v: "^2", a2: "^3", t2: "x³" }, { t: "xʸ", cls: "fn", v: "^" }],
+    [{ t: "e", cls: "fn", v: "e" }, { t: "mod", cls: "fn", v: " mod " }, { t: "∛", cls: "fn", v: "cbrt(" }, { t: "x³", cls: "fn", v: "^3" }, { t: "1/x", cls: "fn", v: "^(-1)" }],
     [{ t: "7", cls: "num", v: "7" }, { t: "8", cls: "num", v: "8" }, { t: "9", cls: "num", v: "9" }, { t: "÷", cls: "op", v: "/", a2: "^(-1)", t2: "1/x" }, { t: "−", cls: "op", v: "-" }],
     [{ t: "4", cls: "num", v: "4" }, { t: "5", cls: "num", v: "5" }, { t: "6", cls: "num", v: "6" }, { t: "×", cls: "op", v: "*" }, { t: "+", cls: "op", v: "+" }],
     [{ t: "1", cls: "num", v: "1" }, { t: "2", cls: "num", v: "2" }, { t: "3", cls: "num", v: "3" }, { t: "nCr", cls: "fn", v: "C(", a2: "P(", t2: "nPr" }, { t: "x!", cls: "fn", v: "!" }],
@@ -1461,7 +2872,7 @@ function raizesGrafico(ast, x0, x1, angulo) {
     return s.replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−")
       .replace(/sqrt\(/g, "√(").replace(/cbrt\(/g, "∛(")
       .replace(/asin\(/g, "sin⁻¹(").replace(/acos\(/g, "cos⁻¹(").replace(/atan\(/g, "tan⁻¹(")
-      .replace(/log2\(/g, "log₂(").replace(/pi/g, "π");
+      .replace(/log2\(/g, "log₂(").replace(/pi/g, "π").replace(/ mod /g, " mod ");
   }
   function atualizaVisor() {
     $("calcExpr").textContent = mostraExpr(calc.expr);
@@ -1488,7 +2899,7 @@ function raizesGrafico(ast, x0, x1, angulo) {
     if (tecla.acao === "limpar") { calc.expr = ""; calc.resultado = null; calc.resFrac = null; atualizaVisor(); return; }
     if (tecla.acao === "apagar") {
       if (calc.resultado !== null) { calc.resultado = null; calc.resFrac = null; atualizaVisor(); return; }
-      const fins = ["sin(", "cos(", "tan(", "asin(", "acos(", "atan(", "sinh(", "cosh(", "tanh(", "log2(", "log(", "ln(", "sqrt(", "cbrt(", "abs(", "exp(", "Ans"];
+      const fins = ["sin(", "cos(", "tan(", "asin(", "acos(", "atan(", "sinh(", "cosh(", "tanh(", "log2(", "log(", "ln(", "sqrt(", "cbrt(", "abs(", "exp(", "Ans", " mod ", "^(-1)"];
       let cortou = false;
       for (const f of fins) if (calc.expr.endsWith(f)) { calc.expr = calc.expr.slice(0, -f.length); cortou = true; break; }
       if (!cortou) calc.expr = calc.expr.slice(0, -1);
@@ -1504,7 +2915,7 @@ function raizesGrafico(ast, x0, x1, angulo) {
     let v = tecla.v;
     if (calc.segunda && tecla.a2) { v = tecla.a2; calc.segunda = false; rotulosSegunda(); }
     if (calc.resultado !== null) {
-      if (/^[\d,(]/.test(v) || v === "π" || /^(sin|cos|tan|asin|acos|atan|ln|log|log2|sqrt|cbrt|abs|exp|C\(|P\()/.test(v)) calc.expr = "";
+      if (/^[\d,(]/.test(v) || v === "π" || v === "e" || /^(sin|cos|tan|asin|acos|atan|ln|log|log2|sqrt|cbrt|abs|exp|C\(|P\()/.test(v)) calc.expr = "";
       else calc.expr = "Ans";
       calc.resultado = null; calc.resFrac = null;
     }
@@ -1562,24 +2973,59 @@ function raizesGrafico(ast, x0, x1, angulo) {
   function leNum(id) { const v = parseFloat(normalizaNumero($(id).value)); if (isNaN(v)) throw new Error("Preencha todos os campos com números."); return v; }
   function renderPassos(out, dados) {
     if (dados.erro) { out.innerHTML = '<div class="aviso-erro">' + esc(dados.erro) + "</div>"; return; }
+    const passos = dados.passos || [];
     let h = '<div class="passos">';
-    (dados.passos || []).forEach(p => {
-      h += '<div class="passo">' + (p.titulo ? "<h4>" + esc(p.titulo) + "</h4>" : "");
+    passos.forEach((p, i) => {
+      h += '<div class="passo' + (i === 0 ? "" : " oculto-passo") + '">' + (p.titulo ? "<h4>" + esc(p.titulo) + "</h4>" : "");
       if (p.texto) h += "<p>" + esc(p.texto) + "</p>";
-      if (p.conta) h += '<div class="conta">' + esc(p.conta).replace(/\n/g, "<br>") + "</div>";
+      if (p.html) h += '<div class="conta rica">' + p.html + "</div>";
+      else if (p.conta) h += '<div class="conta">' + esc(p.conta).replace(/\n/g, "<br>") + "</div>";
+      if (p.regra) h += '<div class="regra"><span>Propriedade aplicada</span>' + esc(p.regra) + "</div>";
       h += "</div>";
     });
     h += "</div>";
-    if (dados.resposta) h += '<div class="resposta-final">' + esc(dados.resposta) + "</div>";
+    if (passos.length > 1) {
+      h += '<div class="aula-controles">' +
+        '<button class="btn peq" data-aula="prox">Próximo passo</button>' +
+        '<button class="btn peq sec" data-aula="tudo">Mostrar tudo</button>' +
+        '<button class="btn peq sec" data-aula="recom">Recomeçar</button>' +
+        '<span class="aula-contador"></span></div>';
+    }
+    if (dados.resposta) h += '<div class="resposta-final' + (passos.length > 1 ? " oculto-passo" : "") + '">' + esc(dados.resposta) + "</div>";
     out.innerHTML = h;
+    /* Modo Aula: revela um passo de cada vez */
+    const lista = Array.from(out.querySelectorAll(".passo"));
+    const resp = out.querySelector(".resposta-final");
+    const cont = out.querySelector(".aula-contador");
+    const btnProx = out.querySelector('[data-aula="prox"]');
+    const btnTudo = out.querySelector('[data-aula="tudo"]');
+    const btnRecom = out.querySelector('[data-aula="recom"]');
+    let vis = lista.length ? 1 : 0;
+    function atualizaAula() {
+      lista.forEach((el, i) => el.classList.toggle("oculto-passo", i >= vis));
+      const fim = vis >= lista.length;
+      if (resp) resp.classList.toggle("oculto-passo", !fim && lista.length > 1);
+      if (btnProx) { btnProx.disabled = fim; btnProx.textContent = fim ? "Fim da resolução" : "Próximo passo"; }
+      if (cont) cont.textContent = lista.length ? "Passo " + Math.min(vis, lista.length) + " de " + lista.length : "";
+    }
+    if (btnProx) btnProx.addEventListener("click", () => { if (vis < lista.length) vis++; atualizaAula(); });
+    if (btnTudo) btnTudo.addEventListener("click", () => { vis = lista.length; atualizaAula(); });
+    if (btnRecom) btnRecom.addEventListener("click", () => { vis = lista.length ? 1 : 0; atualizaAula(); out.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    atualizaAula();
   }
   function rodaSolver(outId, fn) {
     const out = $(outId);
     try { renderPassos(out, fn()); } catch (e) { out.innerHTML = '<div class="aviso-erro">' + esc(e.message) + "</div>"; }
   }
   $("btnEq1").addEventListener("click", () => rodaSolver("outEq1", () => solveEq1(leFrac("e1a"), leFrac("e1b"), leFrac("e1c"))));
-  $("btnEq2").addEventListener("click", () => rodaSolver("outEq2", () => solveEq2(leFrac("e2a"), leFrac("e2b"), leFrac("e2c"))));
-  $("btnSist").addEventListener("click", () => rodaSolver("outSist", () => solveSistemaSubst(leFrac("s1a"), leFrac("s1b"), leFrac("s1c"), leFrac("s2a"), leFrac("s2b"), leFrac("s2c"))));
+  $("btnEq2").addEventListener("click", () => rodaSolver("outEq2", () => {
+    const a = leFrac("e2a"), b = leFrac("e2b"), c = leFrac("e2c");
+    return $("eq2Metodo").value === "somaprod" ? solveEq2SomaProduto(a, b, c) : solveEq2(a, b, c);
+  }));
+  $("btnSist").addEventListener("click", () => rodaSolver("outSist", () => {
+    const v = [leFrac("s1a"), leFrac("s1b"), leFrac("s1c"), leFrac("s2a"), leFrac("s2b"), leFrac("s2c")];
+    return $("sistMetodo").value === "adicao" ? solveSistemaAdicao(v[0], v[1], v[2], v[3], v[4], v[5]) : solveSistemaSubst(v[0], v[1], v[2], v[3], v[4], v[5]);
+  }));
   $("btnFrac").addEventListener("click", () => rodaSolver("outFrac", () => {
     const d1 = leFrac("f1d"), d2 = leFrac("f2d");
     if (d1.isZero() || d2.isZero()) return { erro: "O denominador não pode ser zero." };
@@ -1934,6 +3380,222 @@ function raizesGrafico(ast, x0, x1, angulo) {
   $("ajDecimais").addEventListener("change", () => { casasDec = parseInt($("ajDecimais").value); store.set("decimais", casasDec); atualizaVisor(); });
   $("ajAngulo").addEventListener("change", () => { angulo = $("ajAngulo").value; store.set("angulo", angulo); pintaChips(); atualizaVisor(); });
 
+
+  /* ---------- V2: menu de temas do Passo a passo ---------- */
+  function abreSolver(id, preset) {
+    document.querySelectorAll(".form-solver").forEach(f => f.classList.toggle("ativo", f.id === id));
+    $("menuTemas").classList.add("oculto");
+    if (preset) {
+      const partes = preset.split(":");
+      const el = $(partes[0]);
+      if (el) { el.value = partes[1]; el.dispatchEvent(new Event("change")); }
+    }
+    window.scrollTo(0, 0);
+  }
+  function voltaTemas() {
+    document.querySelectorAll(".form-solver").forEach(f => f.classList.remove("ativo"));
+    $("menuTemas").classList.remove("oculto");
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("[data-tema]").forEach(b => b.addEventListener("click", () => abreSolver(b.dataset.tema, b.dataset.preset || null)));
+  document.querySelectorAll(".voltar-temas").forEach(b => b.addEventListener("click", voltaTemas));
+
+  function leFracOpt(id) { const v = $(id).value.trim(); return v === "" ? null : Frac.fromString(v); }
+  function grupo(selId, mapa) {
+    const sel = $(selId);
+    const aplica = () => { Object.keys(mapa).forEach(id => { $(id).classList.toggle("oculto", sel.value !== mapa[id]); }); };
+    sel.addEventListener("change", aplica);
+    aplica();
+  }
+  grupo("logModo", { gLogDef: "definicao", gLogEq: "equacao", gLogProp: "propriedades" });
+  grupo("p2Tipo", { gP2Var: "variacao", gP2Suc: "sucessivos" });
+  grupo("trigModo", { gTrigLados: "lados", gTrigAng: "ladoAngulo" });
+  grupo("leisModo", { gLeisCos: "cossenos", gLeisSen: "senos" });
+  $("combTipo").addEventListener("change", () => {
+    const t = $("combTipo").value;
+    $("combPWrap").classList.toggle("oculto", t === "fat" || t === "perm");
+  });
+
+  /* ---------- V2: novos resolvedores (UI) ---------- */
+  montaGrade($("gradeSist3"), 3, 4, ["1", "1", "1", "6", "2", "-1", "1", "3", "1", "2", "-1", "2"]);
+  $("btnSist3").addEventListener("click", () => rodaSolver("outSist3", () => solveSistema3(leGrade($("gradeSist3"), 3, 4))));
+
+  $("btnLog").addEventListener("click", () => rodaSolver("outLog", () => {
+    const modo = $("logModo").value;
+    if (modo === "definicao") return solveLog("definicao", { b: leNum("logB"), x: leNum("logX") });
+    if (modo === "equacao") return solveLog("equacao", { b: leNum("logB2"), c: leNum("logC") });
+    return solveLog("propriedades", { b: leNum("logB3"), m: leNum("logM"), n: leNum("logN"), k: leNum("logK") });
+  }));
+  $("btnExp").addEventListener("click", () => rodaSolver("outExp", () => solveExp(leNum("expA"), leNum("expD"), leNum("expV"))));
+  $("btnAfim").addEventListener("click", () => rodaSolver("outAfim", () => solveAfim(leFrac("afA"), leFrac("afB"))));
+  $("btnQuad").addEventListener("click", () => rodaSolver("outQuad", () => solveQuadFunc(leFrac("qA"), leFrac("qB"), leFrac("qC"))));
+  $("btnPA").addEventListener("click", () => rodaSolver("outPA", () => solvePA(leFrac("paA1"), leFrac("paR"), parseInt($("paN").value))));
+  $("btnPG").addEventListener("click", () => rodaSolver("outPG", () => solvePG(leFrac("pgA1"), leFrac("pgQ"), parseInt($("pgN").value) || 0, $("pgModo").value === "infinita")));
+  $("btnP2").addEventListener("click", () => rodaSolver("outP2", () => {
+    if ($("p2Tipo").value === "variacao") return solvePorcentagem2("variacao", { vi: leFrac("p2Vi"), vf: leFrac("p2Vf") });
+    return solvePorcentagem2("sucessivos", { valor: leFrac("p2Valor"), ops: [{ p: leFrac("p2P1"), tipo: $("p2T1").value }, { p: leFrac("p2P2"), tipo: $("p2T2").value }] });
+  }));
+  $("btnJS").addEventListener("click", () => rodaSolver("outJS", () => solveJurosSimples(leNum("jsC"), leNum("jsI"), leNum("jsT"))));
+  $("btnJC").addEventListener("click", () => rodaSolver("outJC", () => solveJurosCompostos(leNum("jcC"), leNum("jcI"), parseInt($("jcT").value))));
+  $("btnR3C").addEventListener("click", () => rodaSolver("outR3C", () => solveRegra3Composta(leFrac("rcA1"), leFrac("rcB1"), leFrac("rcC1"), leFrac("rcA2"), leFrac("rcB2"), $("rcRelA").value, $("rcRelB").value)));
+  $("btnTrig").addEventListener("click", () => rodaSolver("outTrig", () => {
+    if ($("trigModo").value === "lados") {
+      const a = leFracOpt("tgA"), b = leFracOpt("tgB"), c = leFracOpt("tgC");
+      return solveTrigLados({ a: a ? a.toNumber() : null, b: b ? b.toNumber() : null, c: c ? c.toNumber() : null });
+    }
+    return solveTrigLadoAngulo(leNum("tgAng"), $("tgTipo").value, leNum("tgValor"));
+  }));
+  $("btnLeis").addEventListener("click", () => rodaSolver("outLeis", () => {
+    if ($("leisModo").value === "cossenos") return solveLeiCossenos(leNum("lcA"), leNum("lcB"), leNum("lcAng"));
+    return solveLeiSenos(leNum("lsA"), leNum("lsAngA"), leNum("lsAngB"));
+  }));
+
+  const GEO_CAMPOS = {
+    quadrado: [["l", "Lado (l)"]],
+    retangulo: [["b", "Base (b)"], ["h", "Altura (h)"]],
+    triangulo: [["b", "Base (b)"], ["h", "Altura (h)"]],
+    trapezio: [["B", "Base maior (B)"], ["b", "Base menor (b)"], ["h", "Altura (h)"]],
+    circulo: [["r", "Raio (r)"]],
+    cubo: [["a", "Aresta (a)"]],
+    paralelepipedo: [["a", "Comprimento (a)"], ["b", "Largura (b)"], ["c", "Altura (c)"]],
+    cilindro: [["r", "Raio (r)"], ["h", "Altura (h)"]],
+    cone: [["r", "Raio (r)"], ["h", "Altura (h)"]],
+    esfera: [["r", "Raio (r)"]]
+  };
+  const GEO_PADRAO = {
+    quadrado: { l: "5" }, retangulo: { b: "8", h: "3" }, triangulo: { b: "10", h: "4" },
+    trapezio: { B: "10", b: "6", h: "4" }, circulo: { r: "3" }, cubo: { a: "3" },
+    paralelepipedo: { a: "2", b: "3", h: "4", c: "4" }, cilindro: { r: "3", h: "5" },
+    cone: { r: "3", h: "4" }, esfera: { r: "3" }
+  };
+  function montaGeo() {
+    const fig = $("geoFigura").value;
+    const box = $("geoCampos");
+    box.innerHTML = "";
+    GEO_CAMPOS[fig].forEach(par => {
+      const div = document.createElement("div");
+      const lab = document.createElement("label");
+      lab.className = "rotulo"; lab.textContent = par[1];
+      const inp = document.createElement("input");
+      inp.className = "campo"; inp.id = "geo_" + par[0]; inp.inputMode = "decimal";
+      inp.value = (GEO_PADRAO[fig] && GEO_PADRAO[fig][par[0]]) || "2";
+      div.appendChild(lab); div.appendChild(inp);
+      box.appendChild(div);
+    });
+    $("outGeo").innerHTML = "";
+  }
+  $("geoFigura").addEventListener("change", montaGeo);
+  montaGeo();
+  $("btnGeo").addEventListener("click", () => rodaSolver("outGeo", () => {
+    const fig = $("geoFigura").value;
+    const m = {};
+    GEO_CAMPOS[fig].forEach(par => { m[par[0]] = leFrac("geo_" + par[0]); });
+    return solveGeometria(fig, m);
+  }));
+
+  $("btnComb").addEventListener("click", () => rodaSolver("outComb", () => solveCombinatoria($("combTipo").value, parseInt($("combN").value), parseInt($("combP").value) || 0)));
+  $("btnProb").addEventListener("click", () => rodaSolver("outProb", () => solveProbabilidade(leFrac("probFav"), leFrac("probPoss"))));
+
+  function parseListaEstat(txt) {
+    const tokens = [];
+    txt.split(/[;\n]+/).forEach(parte => {
+      parte.split(/,\s+|\s+/).forEach(tok => {
+        tok = tok.trim();
+        if (!tok) return;
+        if ((tok.match(/,/g) || []).length >= 2) tok.split(",").forEach(q => { if (q !== "") tokens.push(q); });
+        else tokens.push(tok);
+      });
+    });
+    return tokens.map(t => {
+      const v = parseFloat(normalizaNumero(t));
+      if (isNaN(v)) throw new Error("Valor inválido na lista: " + t);
+      return v;
+    });
+  }
+  $("btnEstat").addEventListener("click", () => rodaSolver("outEstat", () => solveEstatisticaExplicada(parseListaEstat($("estatIn").value))));
+
+  function montaMatPasso() {
+    const op = $("matOp").value;
+    const tam = op === "det2" ? 2 : op === "det3" ? 3 : parseInt($("matTamP").value);
+    $("matTamWrap").classList.toggle("oculto", op !== "mul");
+    $("matBWrap").classList.toggle("oculto", op !== "mul");
+    const padA = op === "det3" ? ["1", "2", "3", "0", "1", "4", "5", "6", "0"] : tam === 2 ? ["1", "2", "3", "4"] : ["1", "0", "2", "0", "1", "0", "3", "0", "1"];
+    const padB = tam === 2 ? ["5", "6", "7", "8"] : ["1", "0", "0", "0", "1", "0", "0", "0", "1"];
+    montaGrade($("gradeMatA"), tam, tam, padA);
+    if (op === "mul") montaGrade($("gradeMatB"), tam, tam, padB);
+    $("outMatP").innerHTML = "";
+  }
+  $("matOp").addEventListener("change", montaMatPasso);
+  $("matTamP").addEventListener("change", montaMatPasso);
+  montaMatPasso();
+  $("btnMatP").addEventListener("click", () => rodaSolver("outMatP", () => {
+    const op = $("matOp").value;
+    const tam = op === "det2" ? 2 : op === "det3" ? 3 : parseInt($("matTamP").value);
+    const A = leGrade($("gradeMatA"), tam, tam);
+    const B = op === "mul" ? leGrade($("gradeMatB"), tam, tam) : null;
+    return solveMatrizPasso(op, A, B);
+  }));
+
+  $("btnCx").addEventListener("click", () => rodaSolver("outCx", () => solveComplexos(
+    { re: leFrac("cxA"), im: leFrac("cxB") }, { re: leFrac("cxC"), im: leFrac("cxD") }, $("cxOp").value
+  )));
+
+  /* ---------- V2: memória da calculadora (MC, MR, M+, M−, MS) ---------- */
+  let memoria = store.get("memoria", null);
+  function pintaMemoria() {
+    $("memInd").textContent = memoria === null ? "" : "M = " + fmtNum(memoria, 6);
+  }
+  function valorAtualCalc() {
+    if (calc.resultado !== null) return calc.resultado;
+    if (!calc.expr) return null;
+    try { return avalia(parseExpr(calc.expr), { angulo, ans: calc.ans }); } catch (e) { return null; }
+  }
+  document.querySelectorAll("[data-mem]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.mem;
+    if (k === "MC") { memoria = null; }
+    else if (k === "MR") {
+      if (memoria === null) return;
+      if (calc.resultado !== null) { calc.expr = ""; calc.resultado = null; calc.resFrac = null; }
+      calc.expr += String(memoria).replace(".", ",");
+      atualizaVisor();
+      return;
+    } else {
+      const v = valorAtualCalc();
+      if (v === null) return;
+      if (k === "MS") memoria = v;
+      else if (k === "M+") memoria = (memoria || 0) + v;
+      else if (k === "M-") memoria = (memoria || 0) - v;
+    }
+    store.set("memoria", memoria);
+    pintaMemoria();
+  }));
+  pintaMemoria();
+
+  /* ---------- V2: atalhos por hash (links diretos para um tema) ---------- */
+  setTimeout(function () { try {
+    if (location.hash === "#passos") ir("resolver");
+    const mh = location.hash.match(/^#p:(sol-[a-z0-9-]+)(?::(\d+|tudo))?$/);
+    if (mh) {
+      ir("resolver");
+      abreSolver(mh[1]);
+      const form = $(mh[1]);
+      const btn = form ? form.querySelector(".btn") : null;
+      if (btn) {
+        btn.click();
+        if (mh[2]) {
+          const out = form.querySelector("[id^='out']");
+          if (mh[2] === "tudo") {
+            const tudo = out && out.querySelector('[data-aula="tudo"]');
+            if (tudo) tudo.click();
+          } else {
+            const prox = out && out.querySelector('[data-aula="prox"]');
+            const n = parseInt(mh[2]);
+            for (let i = 1; i < n && prox; i++) prox.click();
+          }
+        }
+      }
+    }
+  } catch (e) {} }, 60);
   /* ---------- Início ---------- */
   montaMatrizes();
   montaSistema();
