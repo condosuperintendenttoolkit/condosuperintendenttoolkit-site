@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#16283f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prof. Lucas">
+<title>Prof. Lucas — Calculadora Científica</title>
+<style>
+:root{
+  --navy:#16283f; --navy2:#0f1c2e; --navy3:#1e3a5f; --navy4:#274b7a;
+  --gold:#c9a227; --gold2:#e6c65c; --ink:#f2f5f9; --muted:#9db2cc;
+  --card:#1b3252; --danger:#e0655f; --ok:#63c98a; --radius:14px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--navy2); color:var(--ink); min-height:100vh;
+  padding-bottom:76px;
+}
+header.topo{
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+  border-bottom:2px solid var(--gold);
+  padding:10px 16px; position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:10px;
+}
+header.topo .logo{
+  width:38px;height:38px;border-radius:10px;background:var(--navy3);
+  border:1.5px solid var(--gold); color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;letter-spacing:.5px;flex:0 0 auto;
+}
+header.topo h1{font-size:16px;margin:0;line-height:1.15;font-weight:700;}
+header.topo small{display:block;color:var(--muted);font-size:11px;font-weight:500;}
+main{max-width:560px;margin:0 auto;padding:14px 12px 8px;}
+section.tela{display:none;animation:fade .18s ease-in;}
+section.tela.ativa{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+h2.titulo{font-size:19px;margin:2px 0 10px;color:var(--gold2);font-weight:700;}
+h3.sub{font-size:15px;margin:18px 0 8px;color:var(--ink);font-weight:700;}
+p.dica{color:var(--muted);font-size:13px;line-height:1.45;margin:6px 0 10px;}
+.card{background:var(--card);border:1px solid #2b4a73;border-radius:var(--radius);padding:14px;margin-bottom:12px;}
+/* ---------- CAPA ---------- */
+.capa-hero{text-align:center;padding:26px 16px 8px;}
+.capa-hero .selo{
+  width:86px;height:86px;margin:0 auto 14px;border-radius:22px;
+  background:linear-gradient(145deg,var(--navy3),var(--navy));
+  border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-size:30px;font-weight:800;color:var(--gold2);letter-spacing:1px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.capa-hero h2{font-size:24px;margin:0 0 4px;line-height:1.2;}
+.capa-hero .sub{color:var(--gold2);font-size:15px;font-weight:600;letter-spacing:.4px;margin:0 0 6px;}
+.dedicatoria{
+  background:linear-gradient(160deg,#1d3a5f,#16283f);
+  border:1px solid var(--gold);border-radius:var(--radius);
+  padding:18px 16px;margin:16px 0 10px;text-align:left;
+}
+.dedicatoria .aspas{color:var(--gold);font-size:26px;line-height:0;vertical-align:-6px;margin-right:2px;}
+.dedicatoria p{font-size:15.5px;line-height:1.65;margin:0;font-style:italic;color:#eef3fa;}
+.nota-ia{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 2px;}
+.nota-ia b{color:var(--gold2);font-weight:600;}
+.menu-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.menu-grade button{
+  background:var(--card);border:1px solid #2b4a73;color:var(--ink);
+  border-radius:var(--radius);padding:16px 12px;text-align:left;cursor:pointer;
+  font-size:15px;font-weight:600;display:flex;flex-direction:column;gap:3px;min-height:74px;
+}
+.menu-grade button span{font-size:12px;color:var(--muted);font-weight:500;line-height:1.35;}
+.menu-grade button:active{border-color:var(--gold);background:var(--navy3);}
+.menu-grade .ic{font-size:21px;}
+/* ---------- NAV INFERIOR ---------- */
+nav.barra{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);
+  border-top:1.5px solid var(--gold);
+  display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+nav.barra::-webkit-scrollbar{display:none;}
+nav.barra button{
+  flex:1 0 auto;min-width:64px;background:none;border:none;color:var(--muted);
+  font-size:10.5px;font-weight:600;padding:8px 4px 10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+nav.barra button .ic{font-size:19px;line-height:1;}
+nav.barra button.ativo{color:var(--gold2);}
+/* ---------- CALCULADORA ---------- */
+.visor{
+  background:#0a1524;border:1.5px solid #2b4a73;border-radius:var(--radius);
+  padding:12px 14px 10px;margin-bottom:10px;min-height:104px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.visor .expr{
+  font-size:26px;line-height:1.3;word-break:break-all;text-align:right;
+  min-height:34px;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.visor .expr:empty::before{content:"0";color:#41608a;}
+.visor .previa{font-size:15px;color:var(--muted);text-align:right;min-height:20px;word-break:break-all;}
+.visor .res{
+  font-size:21px;color:var(--gold2);text-align:right;font-weight:700;min-height:26px;word-break:break-all;
+}
+.visor .res:empty{display:none;}
+.calc-opcoes{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.chip{
+  background:var(--navy3);border:1px solid #2b4a73;color:var(--muted);
+  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;
+}
+.chip.ligado{background:var(--gold);border-color:var(--gold);color:#221a02;}
+.teclado{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;}
+.teclado button{
+  background:var(--navy3);border:1px solid #2b4a73;color:var(--ink);
+  border-radius:12px;font-size:19px;font-weight:600;min-height:54px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:2px;
+}
+.teclado button:active{transform:scale(.96);background:var(--navy4);}
+.teclado button.num{background:#24466e;font-size:22px;}
+.teclado button.op{color:var(--gold2);}
+.teclado button.fn{font-size:15.5px;color:#cfe0f5;}
+.teclado button.igual{background:var(--gold);color:#221a02;font-weight:800;font-size:24px;border-color:var(--gold);}
+.teclado button.limpar{color:var(--danger);font-weight:800;}
+.teclado button.apagar{color:var(--danger);}
+/* ---------- FORMULÁRIOS ---------- */
+label.rotulo{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 5px;}
+input.campo,select.campo,textarea.campo{
+  width:100%;background:#0a1524;border:1.5px solid #2b4a73;border-radius:10px;
+  color:var(--ink);font-size:17px;padding:11px 12px;outline:none;font-family:inherit;
+}
+input.campo:focus,select.campo:focus,textarea.campo:focus{border-color:var(--gold);}
+textarea.campo{resize:vertical;min-height:64px;font-size:16px;}
+.linha{display:flex;gap:8px;}
+.linha>*{flex:1;}
+.btn{
+  background:var(--gold);color:#221a02;border:none;border-radius:11px;
+  font-size:16px;font-weight:800;padding:13px 16px;cursor:pointer;width:100%;margin-top:12px;min-height:50px;
+}
+.btn:active{transform:scale(.98);}
+.btn.sec{background:var(--navy3);color:var(--ink);border:1px solid #2b4a73;font-weight:700;}
+.btn.peq{width:auto;padding:9px 14px;font-size:14px;min-height:42px;margin-top:0;}
+.abas{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+.abas button{
+  background:var(--navy3);border:1px solid #2b4a73;color:var(--muted);border-radius:999px;
+  padding:9px 13px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px;
+}
+.abas button.ativo{background:var(--gold);color:#221a02;border-color:var(--gold);}
+.form-solver{display:none;}
+.form-solver.ativo{display:block;}
+.eq-linha{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
+.eq-linha input{width:70px;text-align:center;background:#0a1524;border:1.5px solid #2b4a73;border-radius:9px;color:var(--ink);font-size:17px;padding:10px 4px;}
+.eq-linha .var{font-size:18px;font-weight:700;color:var(--gold2);}
+.eq-linha .sinal{font-size:17px;color:var(--muted);font-weight:700;}
+.passos{margin-top:14px;}
+.passo{background:#0a1524;border-left:3.5px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 13px;margin-bottom:9px;}
+.passo h4{margin:0 0 5px;font-size:13px;color:var(--gold2);text-transform:uppercase;letter-spacing:.6px;}
+.passo p{margin:3px 0;font-size:15.5px;line-height:1.55;}
+.passo .conta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:#122540;border-radius:7px;padding:7px 9px;margin:6px 0;word-break:break-all;}
+.resposta-final{
+  background:linear-gradient(150deg,#2a4a1f,#1d3517);border:1px solid var(--ok);
+  border-radius:var(--radius);padding:13px 15px;margin-top:12px;font-size:17px;font-weight:700;line-height:1.5;
+}
+.aviso-erro{background:#3d1d1b;border:1px solid var(--danger);color:#ffd9d6;border-radius:10px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.5;}
+/* ---------- GRÁFICO ---------- */
+#graficoCanvas{width:100%;height:330px;background:#0a1524;border:1.5px solid #2b4a73;border-radius:var(--radius);touch-action:none;display:block;}
+.graf-controles{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;}
+.graf-controles button{flex:1;background:var(--navy3);border:1px solid #2b4a73;color:var(--ink);border-radius:10px;min-height:44px;font-size:16px;font-weight:700;cursor:pointer;}
+#grafLeitura{font-size:14.5px;color:var(--gold2);min-height:22px;margin-top:8px;font-variant-numeric:tabular-nums;}
+table.tabela{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;}
+table.tabela th,table.tabela td{border:1px solid #2b4a73;padding:7px 9px;text-align:right;font-variant-numeric:tabular-nums;}
+table.tabela th{background:var(--navy3);color:var(--gold2);text-align:right;}
+table.tabela td:first-child,table.tabela th:first-child{text-align:left;}
+.cor-f{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+/* ---------- MATRIZES ---------- */
+.grade-mat{display:grid;gap:6px;margin:8px 0;}
+.grade-mat input{
+  width:100%;text-align:center;background:#0a1524;border:1.5px solid #2b4a73;border-radius:8px;
+  color:var(--ink);font-size:16px;padding:10px 2px;min-width:0;
+}
+.mat-res{overflow-x:auto;margin-top:10px;}
+.mat-res table{border-collapse:collapse;margin:4px auto;}
+.mat-res td{border:1px solid #2b4a73;padding:8px 11px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;background:#0a1524;}
+.mat-botoes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;}
+.mat-botoes button{background:var(--navy3);border:1px solid #2b4a73;color:var(--ink);border-radius:10px;min-height:46px;font-size:14.5px;font-weight:700;cursor:pointer;}
+.mat-botoes button:active{border-color:var(--gold);}
+/* ---------- ESTATÍSTICA ---------- */
+.stat-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.stat-item{background:#0a1524;border:1px solid #2b4a73;border-radius:10px;padding:10px 12px;}
+.stat-item small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.stat-item b{font-size:18px;color:var(--gold2);font-variant-numeric:tabular-nums;}
+/* ---------- CONVERSOR / HISTÓRICO / SOBRE ---------- */
+.conv-res{font-size:24px;font-weight:800;color:var(--gold2);text-align:center;padding:14px 6px 4px;word-break:break-all;}
+.conv-formula{text-align:center;color:var(--muted);font-size:13.5px;padding-bottom:8px;}
+.hist-item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #2b4a73;border-radius:11px;padding:11px 12px;margin-bottom:8px;cursor:pointer;}
+.hist-item .txt{flex:1;min-width:0;}
+.hist-item .e{font-size:15px;word-break:break-all;}
+.hist-item .r{font-size:16px;color:var(--gold2);font-weight:700;word-break:break-all;}
+.hist-item .estrela{background:none;border:none;font-size:23px;color:#54749e;cursor:pointer;padding:4px;line-height:1;}
+.hist-item .estrela.fav{color:var(--gold);}
+.sobre-txt p{font-size:15px;line-height:1.65;color:#dbe6f4;}
+.rodape{text-align:center;color:#54749e;font-size:12px;padding:20px 10px 6px;line-height:1.6;}
+.oculto{display:none!important;}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="logo">PL</div>
+  <h1>Prof. Lucas<small>Calculadora Científica</small></h1>
+</header>
+<main>
+
+<!-- ================= CAPA ================= -->
+<section class="tela ativa" id="tela-capa">
+  <div class="capa-hero">
+    <div class="selo">PL</div>
+    <p class="sub">CALCULADORA CIENTÍFICA</p>
+    <h2>Professor Lucas Gabriel</h2>
+  </div>
+  <div class="dedicatoria">
+    <p><span class="aspas">&ldquo;</span>Para o Professor Lucas Gabriel, com orgulho do tio que viu o menino virar mestre. Que esta ferramenta sirva às suas aulas, e que seus alunos descubram, como eu descobri, que a inteligência artificial é uma aliada de quem estuda. George, janeiro de 2027</p>
+  </div>
+  <p class="nota-ia"><b>Feita com inteligência artificial</b></p>
+  <div class="menu-grade">
+    <button data-ir="calc"><span class="ic">🧮</span>Científica<span>Calculadora completa, com frações exatas</span></button>
+    <button data-ir="resolver"><span class="ic">✏️</span>Passo a passo<span>Equações, Bhaskara, sistemas, frações, porcentagem e regra de três explicados</span></button>
+    <button data-ir="grafico"><span class="ic">📈</span>Gráfico<span>Até 3 funções, raízes e tabela de valores</span></button>
+    <button data-ir="matrizes"><span class="ic">🔢</span>Matrizes e sistemas<span>Matrizes até 4×4 e sistemas de 2 a 4 incógnitas</span></button>
+    <button data-ir="stats"><span class="ic">📊</span>Estatística<span>Média, mediana, moda, desvio padrão e quartis</span></button>
+    <button data-ir="conversor"><span class="ic">🔄</span>Conversor<span>Comprimento, massa, temperatura, velocidade, área, volume e tempo</span></button>
+    <button data-ir="historico"><span class="ic">🕘</span>Histórico<span>Suas últimas 100 contas e os favoritos</span></button>
+    <button data-ir="sobre"><span class="ic">ℹ️</span>Sobre<span>A história deste presente</span></button>
+  </div>
+</section>
+
+<!-- ================= CALCULADORA ================= -->
+<section class="tela" id="tela-calc">
+  <h2 class="titulo">Calculadora científica</h2>
+  <div class="visor">
+    <div class="expr" id="calcExpr"></div>
+    <div class="previa" id="calcPrevia"></div>
+    <div class="res" id="calcRes"></div>
+  </div>
+  <div class="calc-opcoes">
+    <button class="chip" id="chipAngulo">DEG</button>
+    <button class="chip" id="chipFracao">Modo fração exata</button>
+    <button class="chip" id="chipHist">Ver histórico</button>
+  </div>
+  <div class="teclado" id="teclado"></div>
+  <p class="dica">Toque no resultado para alternar entre fração e decimal. No modo fração exata, contas com inteiros e decimais são feitas sem erro de arredondamento. Use C(n;r) para combinações e P(n;r) para permutações.</p>
+</section>
+
+<!-- ================= PASSO A PASSO ================= -->
+<section class="tela" id="tela-resolver">
+  <h2 class="titulo">Resolver com passo a passo</h2>
+  <p class="dica">Escolha o tipo de problema, preencha os valores e veja a resolução completa, do jeito que se escreve no caderno.</p>
+  <div class="abas" id="abasSolver">
+    <button data-solver="eq1" class="ativo">Equação 1º grau</button>
+    <button data-solver="eq2">Equação 2º grau</button>
+    <button data-solver="sist">Sistema 2×2</button>
+    <button data-solver="frac">Frações</button>
+    <button data-solver="porc">Porcentagem</button>
+    <button data-solver="regra3">Regra de três</button>
+  </div>
+
+  <div class="form-solver ativo" id="sol-eq1">
+    <div class="card">
+      <div class="eq-linha">
+        <input id="e1a" inputmode="decimal" value="2"><span class="var">x</span>
+        <span class="sinal">+</span>
+        <input id="e1b" inputmode="decimal" value="4">
+        <span class="sinal">=</span>
+        <input id="e1c" inputmode="decimal" value="10">
+      </div>
+      <p class="dica">Formato: a·x + b = c</p>
+      <button class="btn" id="btnEq1">Resolver passo a passo</button>
+      <div id="outEq1"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-eq2">
+    <div class="card">
+      <div class="eq-linha">
+        <input id="e2a" inputmode="decimal" value="1"><span class="var">x²</span>
+        <span class="sinal">+</span>
+        <input id="e2b" inputmode="decimal" value="-5"><span class="var">x</span>
+        <span class="sinal">+</span>
+        <input id="e2c" inputmode="decimal" value="6">
+        <span class="sinal">= 0</span>
+      </div>
+      <p class="dica">Formato: a·x² + b·x + c = 0, resolvida pela fórmula de Bhaskara.</p>
+      <button class="btn" id="btnEq2">Resolver passo a passo</button>
+      <div id="outEq2"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-sist">
+    <div class="card">
+      <div class="eq-linha">
+        <input id="s1a" inputmode="decimal" value="1"><span class="var">x</span>
+        <span class="sinal">+</span>
+        <input id="s1b" inputmode="decimal" value="1"><span class="var">y</span>
+        <span class="sinal">=</span>
+        <input id="s1c" inputmode="decimal" value="5">
+      </div>
+      <div class="eq-linha">
+        <input id="s2a" inputmode="decimal" value="1"><span class="var">x</span>
+        <span class="sinal">+</span>
+        <input id="s2b" inputmode="decimal" value="-1"><span class="var">y</span>
+        <span class="sinal">=</span>
+        <input id="s2c" inputmode="decimal" value="1">
+      </div>
+      <p class="dica">Resolução pelo método da substituição.</p>
+      <button class="btn" id="btnSist">Resolver passo a passo</button>
+      <div id="outSist"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-frac">
+    <div class="card">
+      <div class="eq-linha">
+        <input id="f1n" inputmode="numeric" value="1"><span class="sinal">/</span>
+        <input id="f1d" inputmode="numeric" value="3">
+        <select id="fOp" class="campo" style="width:76px;flex:0 0 auto;padding:9px 6px;">
+          <option value="+">+</option><option value="-">−</option>
+          <option value="*">×</option><option value="/">÷</option>
+        </select>
+        <input id="f2n" inputmode="numeric" value="1"><span class="sinal">/</span>
+        <input id="f2d" inputmode="numeric" value="6">
+      </div>
+      <button class="btn" id="btnFrac">Resolver passo a passo</button>
+      <div id="outFrac"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-porc">
+    <div class="card">
+      <label class="rotulo">Tipo de conta</label>
+      <select id="porcTipo" class="campo">
+        <option value="de">Quanto é p% de um valor?</option>
+        <option value="quanto">Um valor é quantos % de outro?</option>
+        <option value="aumento">Aumento de p% sobre um valor</option>
+        <option value="desconto">Desconto de p% sobre um valor</option>
+      </select>
+      <div class="linha">
+        <div><label class="rotulo" id="porcRot1">Porcentagem (%)</label><input class="campo" id="porcP" inputmode="decimal" value="15"></div>
+        <div><label class="rotulo" id="porcRot2">Valor</label><input class="campo" id="porcV" inputmode="decimal" value="240"></div>
+      </div>
+      <button class="btn" id="btnPorc">Resolver passo a passo</button>
+      <div id="outPorc"></div>
+    </div>
+  </div>
+
+  <div class="form-solver" id="sol-regra3">
+    <div class="card">
+      <p class="dica">Se <b>a</b> está para <b>b</b>, então <b>c</b> está para quanto? Grandezas diretamente proporcionais.</p>
+      <div class="linha">
+        <div><label class="rotulo">a</label><input class="campo" id="r3a" inputmode="decimal" value="5"></div>
+        <div><label class="rotulo">b</label><input class="campo" id="r3b" inputmode="decimal" value="40"></div>
+        <div><label class="rotulo">c</label><input class="campo" id="r3c" inputmode="decimal" value="8"></div>
+      </div>
+      <p class="dica">Exemplo: 5 cadernos custam 40; quanto custam 8 cadernos?</p>
+      <button class="btn" id="btnR3">Resolver passo a passo</button>
+      <div id="outR3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRÁFICO ================= -->
+<section class="tela" id="tela-grafico">
+  <h2 class="titulo">Gráfico de funções</h2>
+  <div class="card">
+    <label class="rotulo"><span class="cor-f" style="background:#e6c65c"></span>f(x)</label>
+    <input class="campo graf-f" id="gf1" value="x^2-4" autocapitalize="off" autocomplete="off">
+    <label class="rotulo"><span class="cor-f" style="background:#63c98a"></span>g(x)</label>
+    <input class="campo graf-f" id="gf2" value="" placeholder="opcional" autocapitalize="off" autocomplete="off">
+    <label class="rotulo"><span class="cor-f" style="background:#7db4e6"></span>h(x)</label>
+    <input class="campo graf-f" id="gf3" value="" placeholder="opcional" autocapitalize="off" autocomplete="off">
+    <button class="btn" id="btnGraf">Desenhar</button>
+  </div>
+  <canvas id="graficoCanvas"></canvas>
+  <div id="grafLeitura">Toque no gráfico para ler os valores.</div>
+  <div class="graf-controles">
+    <button id="gzOut">− Zoom</button>
+    <button id="gzIn">+ Zoom</button>
+    <button id="gzReset">Centralizar</button>
+  </div>
+  <div id="grafRaizes"></div>
+  <h3 class="sub">Tabela de valores</h3>
+  <div class="card">
+    <div class="linha">
+      <div><label class="rotulo">De x =</label><input class="campo" id="tabIni" inputmode="decimal" value="-3"></div>
+      <div><label class="rotulo">Até x =</label><input class="campo" id="tabFim" inputmode="decimal" value="3"></div>
+      <div><label class="rotulo">Passo</label><input class="campo" id="tabPasso" inputmode="decimal" value="1"></div>
+    </div>
+    <button class="btn sec" id="btnTabela">Gerar tabela</button>
+    <div id="tabOut"></div>
+  </div>
+</section>
+
+<!-- ================= MATRIZES ================= -->
+<section class="tela" id="tela-matrizes">
+  <h2 class="titulo">Matrizes</h2>
+  <div class="card">
+    <label class="rotulo">Tamanho das matrizes</label>
+    <select id="matTam" class="campo">
+      <option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option>
+    </select>
+    <h3 class="sub">Matriz A</h3>
+    <div class="grade-mat" id="gradeA"></div>
+    <h3 class="sub">Matriz B</h3>
+    <div class="grade-mat" id="gradeB"></div>
+    <div class="mat-botoes">
+      <button data-mop="soma">A + B</button>
+      <button data-mop="sub">A − B</button>
+      <button data-mop="mul">A × B</button>
+      <button data-mop="detA">det(A)</button>
+      <button data-mop="invA">A⁻¹</button>
+      <button data-mop="trA">Aᵀ</button>
+      <button data-mop="detB">det(B)</button>
+      <button data-mop="invB">B⁻¹</button>
+      <button data-mop="trocar">Trocar A ↔ B</button>
+    </div>
+    <div id="matOut"></div>
+  </div>
+
+  <h2 class="titulo" style="margin-top:20px;">Sistemas lineares</h2>
+  <div class="card">
+    <label class="rotulo">Número de incógnitas</label>
+    <select id="sisTam" class="campo">
+      <option value="2">2 incógnitas (x, y)</option>
+      <option value="3">3 incógnitas (x, y, z)</option>
+      <option value="4">4 incógnitas (x, y, z, w)</option>
+    </select>
+    <p class="dica">Preencha os coeficientes e o termo independente (última coluna). A resposta é exata, em frações, pelo método da eliminação de Gauss.</p>
+    <div class="grade-mat" id="gradeSis"></div>
+    <button class="btn" id="btnSis">Resolver sistema</button>
+    <div id="sisOut"></div>
+  </div>
+</section>
+
+<!-- ================= ESTATÍSTICA ================= -->
+<section class="tela" id="tela-stats">
+  <h2 class="titulo">Estatística descritiva</h2>
+  <div class="card">
+    <label class="rotulo">Lista de valores (separados por vírgula, ponto e vírgula ou espaço)</label>
+    <textarea class="campo" id="statsIn">2, 4, 4, 4, 5, 5, 7, 9</textarea>
+    <button class="btn" id="btnStats">Calcular</button>
+    <div id="statsOut"></div>
+  </div>
+</section>
+
+<!-- ================= CONVERSOR ================= -->
+<section class="tela" id="tela-conversor">
+  <h2 class="titulo">Conversor de unidades</h2>
+  <div class="card">
+    <label class="rotulo">Grandeza</label>
+    <select id="convCat" class="campo"></select>
+    <label class="rotulo">Valor</label>
+    <input class="campo" id="convVal" inputmode="decimal" value="36">
+    <div class="linha">
+      <div><label class="rotulo">De</label><select id="convDe" class="campo"></select></div>
+      <div><label class="rotulo">Para</label><select id="convPara" class="campo"></select></div>
+    </div>
+    <button class="btn sec" id="btnTrocarConv">⇅ Trocar de/para</button>
+    <div class="conv-res" id="convRes"></div>
+    <div class="conv-formula" id="convFormula"></div>
+  </div>
+  <p class="dica">Clássico do ENEM: para transformar km/h em m/s, divida por 3,6. Para o caminho contrário, multiplique por 3,6.</p>
+</section>
+
+<!-- ================= HISTÓRICO ================= -->
+<section class="tela" id="tela-historico">
+  <h2 class="titulo">Histórico e favoritos</h2>
+  <div class="abas">
+    <button id="histTabTodos" class="ativo">Todas</button>
+    <button id="histTabFav">★ Favoritos</button>
+    <button id="histLimpar" style="margin-left:auto;">Limpar tudo</button>
+  </div>
+  <div id="histLista"></div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="tela" id="tela-sobre">
+  <h2 class="titulo">Sobre este presente</h2>
+  <div class="dedicatoria">
+    <p><span class="aspas">&ldquo;</span>Para o Professor Lucas Gabriel, com orgulho do tio que viu o menino virar mestre. Que esta ferramenta sirva às suas aulas, e que seus alunos descubram, como eu descobri, que a inteligência artificial é uma aliada de quem estuda. George, janeiro de 2027</p>
+  </div>
+  <div class="card sobre-txt">
+    <p>Esta calculadora foi feita sob medida para o <b>Professor Lucas Gabriel</b>, professor particular de matemática, como presente de seu tio George.</p>
+    <p>Ela funciona sem internet, não pede conta nem login e não coleta nenhum dado: o histórico fica guardado só neste aparelho.</p>
+    <p><b>Feita com inteligência artificial</b>, para que os alunos vejam de perto o que a tecnologia pode construir quando é usada para aprender e ensinar.</p>
+    <h3 class="sub">Ajustes</h3>
+    <label class="rotulo">Casas decimais nos resultados</label>
+    <select id="ajDecimais" class="campo">
+      <option value="4">4 casas</option>
+      <option value="6">6 casas</option>
+      <option value="8">8 casas</option>
+      <option value="10" selected>10 casas</option>
+    </select>
+    <label class="rotulo">Ângulo padrão da calculadora</label>
+    <select id="ajAngulo" class="campo">
+      <option value="DEG">Graus (DEG)</option>
+      <option value="RAD">Radianos (RAD)</option>
+    </select>
+  </div>
+</section>
+
+<div class="rodape">Calculadora Científica do Professor Lucas Gabriel<br>Funciona offline. Nenhum dado sai deste aparelho.</div>
+</main>
+
+<nav class="barra" id="barraNav">
+  <button data-ir="capa" class="ativo"><span class="ic">🏠</span>Início</button>
+  <button data-ir="calc"><span class="ic">🧮</span>Científica</button>
+  <button data-ir="resolver"><span class="ic">✏️</span>Passos</button>
+  <button data-ir="grafico"><span class="ic">📈</span>Gráfico</button>
+  <button data-ir="matrizes"><span class="ic">🔢</span>Matrizes</button>
+  <button data-ir="stats"><span class="ic">📊</span>Estatística</button>
+  <button data-ir="conversor"><span class="ic">🔄</span>Conversor</button>
+  <button data-ir="historico"><span class="ic">🕘</span>Histórico</button>
+  <button data-ir="sobre"><span class="ic">ℹ️</span>Sobre</button>
+</nav>
+
+<script>
+/*MATHCORE-BEGIN*/
+"use strict";
+/* ============================================================
+   MOTOR MATEMÁTICO — Prof. Lucas
+   Frações exatas com BigInt, parser próprio de expressões,
+   resolvedores, matrizes, estatística, conversões e raízes.
+   ============================================================ */
+
+/* ---------- Utilidades de inteiros grandes ---------- */
+function bgcd(a, b) {
+  a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+  while (b !== 0n) { const t = a % b; a = b; b = t; }
+  return a === 0n ? 1n : a;
+}
+
+/* ---------- Fração exata ---------- */
+class Frac {
+  constructor(n, d) {
+    if (d === undefined) d = 1n;
+    n = BigInt(n); d = BigInt(d);
+    if (d === 0n) throw new Error("Divisão por zero");
+    if (d < 0n) { n = -n; d = -d; }
+    const g = bgcd(n, d);
+    this.n = n / g; this.d = d / g;
+    Object.freeze(this);
+  }
+  static fromNumber(x) {
+    if (typeof x === "bigint") return new Frac(x, 1n);
+    if (Number.isInteger(x) && Math.abs(x) < 1e15) return new Frac(BigInt(x), 1n);
+    return Frac.fromString(String(x));
+  }
+  /* Aceita "3", "-2,5", "0.75", "1/2", "1 1/2" (mista) */
+  static fromString(s) {
+    if (s instanceof Frac) return s;
+    s = String(s).trim().replace(/\s+/g, " ");
+    if (s === "") throw new Error("Valor vazio");
+    const mm = s.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+    if (mm) {
+      const sinal = mm[1].startsWith("-") ? -1n : 1n;
+      const inteiro = BigInt(mm[1].replace("-", ""));
+      return new Frac(sinal * (inteiro * BigInt(mm[3]) + BigInt(mm[2])), BigInt(mm[3]));
+    }
+    if (s.includes("/")) {
+      const partes = s.split("/");
+      if (partes.length !== 2) throw new Error("Fração inválida: " + s);
+      const num = Frac.fromString(partes[0]);
+      const den = Frac.fromString(partes[1]);
+      return num.div(den);
+    }
+    s = normalizaNumero(s);
+    if (!/^-?\d+(\.\d+)?$/.test(s)) throw new Error("Número inválido: " + s);
+    const neg = s.startsWith("-");
+    const t = neg ? s.slice(1) : s;
+    const [ip, fp = ""] = t.split(".");
+    const escala = 10n ** BigInt(fp.length);
+    let num = BigInt(ip === "" ? "0" : ip) * escala + BigInt(fp === "" ? "0" : fp);
+    if (neg) num = -num;
+    return new Frac(num, escala);
+  }
+  add(o) { o = o instanceof Frac ? o : Frac.fromString(o); return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { o = o instanceof Frac ? o : Frac.fromString(o); return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { o = o instanceof Frac ? o : Frac.fromString(o); return new Frac(this.n * o.n, this.d * o.d); }
+  div(o) { o = o instanceof Frac ? o : Frac.fromString(o); if (o.n === 0n) throw new Error("Divisão por zero"); return new Frac(this.n * o.d, this.d * o.n); }
+  neg() { return new Frac(-this.n, this.d); }
+  abs() { return this.n < 0n ? this.neg() : this; }
+  pow(k) {
+    k = Number(k);
+    if (!Number.isInteger(k)) throw new Error("Expoente não inteiro");
+    if (k === 0) return new Frac(1n, 1n);
+    if (k > 0) return new Frac(this.n ** BigInt(k), this.d ** BigInt(k));
+    if (this.n === 0n) throw new Error("Divisão por zero");
+    return new Frac(this.d ** BigInt(-k), this.n ** BigInt(-k));
+  }
+  cmp(o) { o = o instanceof Frac ? o : Frac.fromString(o); const a = this.n * o.d, b = o.n * this.d; return a < b ? -1 : a > b ? 1 : 0; }
+  isZero() { return this.n === 0n; }
+  isInt() { return this.d === 1n; }
+  toNumber() { return Number(this.n) / Number(this.d); }
+  toString() { return this.d === 1n ? this.n.toString() : this.n.toString() + "/" + this.d.toString(); }
+  toMixedString() {
+    if (this.d === 1n) return this.n.toString();
+    const neg = this.n < 0n;
+    const an = neg ? -this.n : this.n;
+    const inteiro = an / this.d, resto = an % this.d;
+    if (inteiro === 0n) return this.toString();
+    if (resto === 0n) return (neg ? "-" : "") + inteiro.toString();
+    return (neg ? "-" : "") + inteiro.toString() + " " + resto.toString() + "/" + this.d.toString();
+  }
+}
+const F0 = new Frac(0n, 1n), F1 = new Frac(1n, 1n);
+
+/* ---------- Formatação brasileira ---------- */
+/* "1.234,56" ou "1234.56" ou "1234,56" -> "1234.56" (string p/ parse) */
+function normalizaNumero(s) {
+  s = String(s).trim().replace(/\s/g, "");
+  if (s.includes(",")) {
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(",", ".");
+  }
+  return s;
+}
+/* Formata número (float) no padrão brasileiro: 1.234,56 com até `casas` decimais significativas */
+function fmtNum(x, casas) {
+  if (casas === undefined) casas = 10;
+  if (typeof x === "bigint") x = Number(x);
+  if (!isFinite(x)) return "Erro";
+  if (x === 0) return "0";
+  const ax = Math.abs(x);
+  if (ax !== 0 && (ax >= 1e15 || ax < 1e-10)) {
+    let m = x.toExponential(6);
+    m = m.replace("e", "×10^").replace(".", ",");
+    return m;
+  }
+  let r = Number(x.toPrecision(12));
+  let s = r.toFixed(casas).replace(/\.?0+$/, "");
+  if (s === "-0") s = "0";
+  let [ip, fp] = s.split(".");
+  let sinal = "";
+  if (ip.startsWith("-")) { sinal = "-"; ip = ip.slice(1); }
+  ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return sinal + ip + (fp ? "," + fp : "");
+}
+/* Formata fração: exata, com decimal aproximado entre parênteses quando não é inteira */
+function fmtFrac(f, casas) {
+  if (f.isInt()) return fmtNum(f.toNumber(), casas);
+  const mista = f.toMixedString();
+  const simples = f.toString().replace("/", "⁄");
+  const dec = fmtNum(f.toNumber(), casas);
+  if (mista.includes(" ")) return simples + " = " + mista.replace("/", "⁄") + " ≈ " + dec;
+  return simples + " ≈ " + dec;
+}
+/* Fração em texto puro p/ passo a passo: -3/4, 5, 1 1/2 */
+function fracTxt(f) {
+  if (f.isInt()) return f.n.toString();
+  const m = f.toMixedString();
+  return m;
+}
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+/* ---------- Tokenizador ---------- */
+const FUNCOES = ["sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh",
+  "log", "ln", "log2", "sqrt", "cbrt", "abs", "exp", "raiz"];
+function tokeniza(src) {
+  const toks = [];
+  let i = 0;
+  const s = String(src);
+  while (i < s.length) {
+    const c = s[i];
+    if (c === " " || c === "\t") { i++; continue; }
+    if (/[0-9]/.test(c) || ((c === "," || c === ".") && /[0-9]/.test(s[i + 1] || ""))) {
+      let j = i, txt = "";
+      while (j < s.length && /[0-9.,]/.test(s[j])) { txt += s[j]; j++; }
+      toks.push({ t: "num", v: normalizaNumero(txt) });
+      i = j; continue;
+    }
+    if (/[a-zA-Zπ]/.test(c)) {
+      let j = i, nome = "";
+      while (j < s.length && /[a-zA-Z]/.test(s[j])) { nome += s[j]; j++; }
+      if (c === "π") { toks.push({ t: "const", v: "pi" }); i++; continue; }
+      nome = nome.toLowerCase();
+      if (nome === "pi") toks.push({ t: "const", v: "pi" });
+      else if (nome === "e") toks.push({ t: "const", v: "e" });
+      else if (nome === "x") toks.push({ t: "var", v: "x" });
+      else if (nome === "ans") toks.push({ t: "var", v: "ans" });
+      else if (nome === "c" || nome === "p") toks.push({ t: "func2", v: nome });
+      else if (FUNCOES.includes(nome)) toks.push({ t: "func", v: nome });
+      else throw new Error("Nome desconhecido: " + nome);
+      i = j; continue;
+    }
+    if ("+-*/^%!();".includes(c)) { toks.push({ t: "op", v: c }); i++; continue; }
+    if (c === "×") { toks.push({ t: "op", v: "*" }); i++; continue; }
+    if (c === "÷") { toks.push({ t: "op", v: "/" }); i++; continue; }
+    if (c === "−" || c === "–") { toks.push({ t: "op", v: "-" }); i++; continue; }
+    throw new Error("Símbolo não reconhecido: " + c);
+  }
+  return toks;
+}
+
+/* ---------- Parser (descida recursiva) -> AST ---------- */
+function parseExpr(src) {
+  const toks = tokeniza(src);
+  let pos = 0;
+  const peek = () => toks[pos];
+  const next = () => toks[pos++];
+  function espera(v) {
+    const tk = next();
+    if (!tk || tk.v !== v) throw new Error("Esperado '" + v + "'");
+  }
+  function expr() {
+    let esq = termo();
+    while (peek() && peek().t === "op" && (peek().v === "+" || peek().v === "-")) {
+      const op = next().v;
+      esq = { k: "bin", op, a: esq, b: termo() };
+    }
+    return esq;
+  }
+  function termo() {
+    let esq = fator();
+    for (;;) {
+      const tk = peek();
+      if (tk && tk.t === "op" && (tk.v === "*" || tk.v === "/")) {
+        next();
+        esq = { k: "bin", op: tk.v, a: esq, b: fator() };
+      } else if (tk && (tk.t === "num" || tk.t === "const" || tk.t === "var" || tk.t === "func" || tk.t === "func2" || (tk.t === "op" && tk.v === "("))) {
+        /* multiplicação implícita: 2π, 3(x+1), (a)(b), 2sin(30) */
+        esq = { k: "bin", op: "*", a: esq, b: fator() };
+      } else break;
+    }
+    return esq;
+  }
+  function fator() {
+    const base = posfixo();
+    const tk = peek();
+    if (tk && tk.t === "op" && tk.v === "^") {
+      next();
+      return { k: "bin", op: "^", a: base, b: fator() };
+    }
+    return base;
+  }
+  function posfixo() {
+    let no = unario();
+    for (;;) {
+      const tk = peek();
+      if (tk && tk.t === "op" && tk.v === "!") { next(); no = { k: "fat", a: no }; }
+      else if (tk && tk.t === "op" && tk.v === "%") { next(); no = { k: "porc", a: no }; }
+      else break;
+    }
+    return no;
+  }
+  function unario() {
+    const tk = peek();
+    if (tk && tk.t === "op" && tk.v === "-") { next(); return { k: "neg", a: unario() }; }
+    if (tk && tk.t === "op" && tk.v === "+") { next(); return unario(); }
+    return atomo();
+  }
+  function atomo() {
+    const tk = next();
+    if (!tk) throw new Error("Expressão incompleta");
+    if (tk.t === "num") return { k: "num", v: tk.v };
+    if (tk.t === "const") return { k: "const", v: tk.v };
+    if (tk.t === "var") return { k: "var", v: tk.v };
+    if (tk.t === "func") {
+      espera("(");
+      const arg = expr();
+      espera(")");
+      return { k: "func", v: tk.v, a: arg };
+    }
+    if (tk.t === "func2") {
+      espera("(");
+      const a1 = expr();
+      const sep = next();
+      if (!sep || sep.v !== ";") throw new Error("Use ; para separar: " + tk.v.toUpperCase() + "(n;r)");
+      const a2 = expr();
+      espera(")");
+      return { k: "func2", v: tk.v, a: a1, b: a2 };
+    }
+    if (tk.t === "op" && tk.v === "(") {
+      const e = expr();
+      espera(")");
+      return e;
+    }
+    throw new Error("Expressão inválida");
+  }
+  const ast = expr();
+  if (pos < toks.length) throw new Error("Expressão inválida");
+  return ast;
+}
+
+/* ---------- Avaliador numérico ---------- */
+function fatorial(n) {
+  if (n < 0 || !Number.isInteger(n)) throw new Error("Fatorial só existe para inteiros ≥ 0");
+  if (n > 170) throw new Error("Fatorial grande demais");
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
+function avalia(no, amb) {
+  amb = amb || {};
+  const ang = amb.angulo || "DEG";
+  const D = Math.PI / 180;
+  switch (no.k) {
+    case "num": return parseFloat(no.v);
+    case "const": return no.v === "pi" ? Math.PI : Math.E;
+    case "var":
+      if (no.v === "x") { if (amb.x === undefined) throw new Error("x sem valor"); return amb.x; }
+      return amb.ans || 0;
+    case "neg": return -avalia(no.a, amb);
+    case "fat": return fatorial(avalia(no.a, amb));
+    case "porc": return avalia(no.a, amb) / 100;
+    case "bin": {
+      const a = avalia(no.a, amb), b = avalia(no.b, amb);
+      if (no.op === "+") return a + b;
+      if (no.op === "-") return a - b;
+      if (no.op === "*") return a * b;
+      if (no.op === "/") { if (b === 0) throw new Error("Divisão por zero"); return a / b; }
+      if (no.op === "^") return Math.pow(a, b);
+      break;
+    }
+    case "func": {
+      const v = avalia(no.a, amb);
+      switch (no.v) {
+        case "sin": return Math.sin(ang === "DEG" ? v * D : v);
+        case "cos": return Math.cos(ang === "DEG" ? v * D : v);
+        case "tan": {
+          if (ang === "DEG" && Math.abs(((v % 180) + 180) % 180 - 90) < 1e-12) throw new Error("Tangente indefinida neste ângulo");
+          return Math.tan(ang === "DEG" ? v * D : v);
+        }
+        case "asin": { if (v < -1 || v > 1) throw new Error("Arco-seno fora do domínio"); const r = Math.asin(v); return ang === "DEG" ? r / D : r; }
+        case "acos": { if (v < -1 || v > 1) throw new Error("Arco-cosseno fora do domínio"); const r = Math.acos(v); return ang === "DEG" ? r / D : r; }
+        case "atan": { const r = Math.atan(v); return ang === "DEG" ? r / D : r; }
+        case "sinh": return Math.sinh(v);
+        case "cosh": return Math.cosh(v);
+        case "tanh": return Math.tanh(v);
+        case "log": if (v <= 0) throw new Error("Logaritmo de número não positivo"); return Math.log10(v);
+        case "ln": if (v <= 0) throw new Error("Logaritmo de número não positivo"); return Math.log(v);
+        case "log2": if (v <= 0) throw new Error("Logaritmo de número não positivo"); return Math.log2(v);
+        case "sqrt": case "raiz": if (v < 0) throw new Error("Raiz de número negativo"); return Math.sqrt(v);
+        case "cbrt": return Math.cbrt(v);
+        case "abs": return Math.abs(v);
+        case "exp": return Math.exp(v);
+      }
+      break;
+    }
+    case "func2": {
+      const n = avalia(no.a, amb), r = avalia(no.b, amb);
+      if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw new Error("Use inteiros com 0 ≤ r ≤ n");
+      if (no.v === "c") return fatorial(n) / (fatorial(r) * fatorial(n - r));
+      return fatorial(n) / fatorial(n - r);
+    }
+  }
+  throw new Error("Não foi possível calcular");
+}
+
+/* ---------- Avaliador exato (frações) ----------
+   Retorna Frac quando a conta é exata; null quando envolve
+   função ou potência não inteira (aí vale o valor decimal). */
+function avaliaExato(no, amb) {
+  amb = amb || {};
+  switch (no.k) {
+    case "num": return Frac.fromString(no.v);
+    case "const": return null;
+    case "var": return amb.ansFrac || null;
+    case "neg": { const a = avaliaExato(no.a, amb); return a ? a.neg() : null; }
+    case "porc": { const a = avaliaExato(no.a, amb); return a ? a.div(new Frac(100n)) : null; }
+    case "fat": {
+      const a = avaliaExato(no.a, amb);
+      if (!a || !a.isInt()) return null;
+      const n = Number(a.n);
+      if (n < 0 || n > 500) return null;
+      let r = 1n;
+      for (let i = 2n; i <= a.n; i++) r *= i;
+      return new Frac(r, 1n);
+    }
+    case "bin": {
+      const a = avaliaExato(no.a, amb), b = avaliaExato(no.b, amb);
+      if (!a || !b) return null;
+      if (no.op === "+") return a.add(b);
+      if (no.op === "-") return a.sub(b);
+      if (no.op === "*") return a.mul(b);
+      if (no.op === "/") return a.div(b);
+      if (no.op === "^") { if (!b.isInt()) return null; return a.pow(Number(b.n)); }
+      return null;
+    }
+    case "func": {
+      if (no.v === "abs") { const a = avaliaExato(no.a, amb); return a ? a.abs() : null; }
+      if (no.v === "sqrt" || no.v === "raiz") {
+        const a = avaliaExato(no.a, amb);
+        if (!a) return null;
+        const rn = raizInt(a.n), rd = raizInt(a.d);
+        if (rn === null || rd === null) return null;
+        return new Frac(rn, rd);
+      }
+      if (no.v === "cbrt") {
+        const a = avaliaExato(no.a, amb);
+        if (!a) return null;
+        const rn = raizCubInt(a.n), rd = raizCubInt(a.d);
+        if (rn === null || rd === null) return null;
+        return new Frac(rn, rd);
+      }
+      return null;
+    }
+    case "func2": {
+      const n = avaliaExato(no.a, amb), r = avaliaExato(no.b, amb);
+      if (!n || !r || !n.isInt() || !r.isInt()) return null;
+      const nn = n.n, rr = r.n;
+      if (nn < 0n || rr < 0n || rr > nn || nn > 500n) return null;
+      const fat = (k) => { let x = 1n; for (let i = 2n; i <= k; i++) x *= i; return x; };
+      if (no.v === "c") return new Frac(fat(nn) / (fat(rr) * fat(nn - rr)), 1n);
+      return new Frac(fat(nn) / fat(nn - rr), 1n);
+    }
+  }
+  return null;
+}
+function raizInt(n) {
+  if (n < 0n) return null;
+  let r = BigInt(Math.round(Math.sqrt(Number(n))));
+  while (r * r > n) r--;
+  while ((r + 1n) * (r + 1n) <= n) r++;
+  return r * r === n ? r : null;
+}
+function raizCubInt(n) {
+  const neg = n < 0n;
+  const a = neg ? -n : n;
+  let r = BigInt(Math.round(Math.cbrt(Number(a))));
+  while (r * r * r > a) r--;
+  while ((r + 1n) ** 3n <= a) r++;
+  if (r * r * r !== a) return null;
+  return neg ? -r : r;
+}
+/* ---------- Resolvedores passo a passo ---------- */
+function termoCoef(coef, variavel, primeiro) {
+  /* monta "2x", "-3x", "+ 4x", "x", "-x" */
+  const um = coef.cmp(F1) === 0, menosUm = coef.cmp(F1.neg()) === 0;
+  let corpo;
+  if (variavel) corpo = um ? variavel : menosUm ? "-" + variavel : fracTxt(coef) + variavel;
+  else corpo = fracTxt(coef);
+  if (primeiro) return corpo;
+  if (corpo.startsWith("-")) return " − " + corpo.slice(1);
+  return " + " + corpo;
+}
+function numeroSolto(f) { return fracTxt(f); }
+
+function solveEq1(a, b, c) {
+  const passos = [];
+  const eqTxt = termoCoef(a, "x", true) + termoCoef(b, "", false) + " = " + fracTxt(c);
+  passos.push({ titulo: "Equação dada", conta: eqTxt });
+  if (a.isZero()) {
+    if (b.cmp(c) === 0) return { passos, resposta: "Toda equação virou " + fracTxt(b) + " = " + fracTxt(c) + ", que é verdade para qualquer x: são infinitas soluções.", x: null };
+    return { passos, resposta: "Sem o termo em x, a igualdade " + fracTxt(b) + " = " + fracTxt(c) + " é falsa: a equação não tem solução.", x: null };
+  }
+  let rhs = c;
+  if (!b.isZero()) {
+    rhs = c.sub(b);
+    passos.push({
+      titulo: "Passo 1: isole o termo com x",
+      texto: "Passe o " + fracTxt(b) + " para o outro lado, trocando o sinal (subtraia " + fracTxt(b) + " dos dois lados):",
+      conta: termoCoef(a, "x", true) + " = " + fracTxt(c) + (b.cmp(F0) > 0 ? " − " + fracTxt(b) : " + " + fracTxt(b.neg())) + " = " + fracTxt(rhs)
+    });
+  }
+  let x;
+  if (a.cmp(F1) === 0) {
+    x = rhs;
+    passos.push({ titulo: "Passo final", texto: "O coeficiente de x já é 1, então x está isolado." });
+  } else {
+    x = rhs.div(a);
+    passos.push({
+      titulo: (b.isZero() ? "Passo 1" : "Passo 2") + ": divida os dois lados por " + fracTxt(a),
+      texto: "O que multiplica o x passa dividindo:",
+      conta: "x = " + fracTxt(rhs) + " ÷ " + fracTxt(a) + " = " + fracTxt(x)
+    });
+  }
+  passos.push({
+    titulo: "Conferência",
+    texto: "Substituindo x por " + fracTxt(x) + " na equação original:",
+    conta: fracTxt(a) + " · " + fracTxt(x) + termoCoef(b, "", false) + " = " + fracTxt(a.mul(x).add(b)) + " ✓"
+  });
+  return { passos, resposta: "x = " + fracTxt(x) + (x.isInt() ? "" : "  (em decimal: " + fmtNum(x.toNumber()) + ")"), x };
+}
+
+function solveEq2(a, b, c) {
+  const passos = [];
+  if (a.isZero()) return { erro: "O coeficiente a não pode ser zero. Sem x², não é equação do 2º grau." };
+  passos.push({
+    titulo: "Passo 1: identifique os coeficientes",
+    conta: "a = " + fracTxt(a) + ",  b = " + fracTxt(b) + ",  c = " + fracTxt(c),
+    texto: "A concavidade da parábola é para " + (a.cmp(F0) > 0 ? "cima (a > 0): o vértice é ponto de mínimo." : "baixo (a < 0): o vértice é ponto de máximo.")
+  });
+  const delta = b.mul(b).sub(a.mul(c).mul(new Frac(4n)));
+  passos.push({
+    titulo: "Passo 2: calcule o discriminante (Δ)",
+    conta: "Δ = b² − 4ac = (" + fracTxt(b) + ")² − 4 · " + fracTxt(a) + " · " + fracTxt(c) + " = " + fracTxt(b.mul(b)) + " − " + fracTxt(a.mul(c).mul(new Frac(4n))) + " = " + fracTxt(delta)
+  });
+  const xv = b.neg().div(a.mul(new Frac(2n)));
+  const yv = delta.neg().div(a.mul(new Frac(4n)));
+  const dois_a = a.mul(new Frac(2n));
+  let resposta, x1 = null, x2 = null;
+  if (delta.cmp(F0) > 0) {
+    const rdN = raizInt(delta.n), rdD = raizInt(delta.d);
+    let raizDelta, raizTxt;
+    if (rdN !== null && rdD !== null) {
+      raizDelta = new Frac(rdN, rdD);
+      raizTxt = fracTxt(raizDelta);
+      x1 = b.neg().add(raizDelta).div(dois_a);
+      x2 = b.neg().sub(raizDelta).div(dois_a);
+    } else {
+      const rd = Math.sqrt(delta.toNumber());
+      raizTxt = "√" + fmtNum(delta.toNumber()) + " ≈ " + fmtNum(rd);
+      const nb = b.neg().toNumber();
+      x1 = { dec: (nb + rd) / dois_a.toNumber() };
+      x2 = { dec: (nb - rd) / dois_a.toNumber() };
+    }
+    passos.push({
+      titulo: "Passo 3: aplique a fórmula de Bhaskara",
+      texto: "Como Δ > 0, a equação tem duas raízes reais diferentes:",
+      conta: "x = (−b ± √Δ) / 2a = (" + fracTxt(b.neg()) + " ± " + raizTxt + ") / " + fracTxt(dois_a)
+    });
+    if (x1 instanceof Frac) {
+      passos.push({ titulo: "Passo 4: as duas raízes", conta: "x₁ = " + fracTxt(x1) + "     x₂ = " + fracTxt(x2) });
+      resposta = "x₁ = " + fracTxt(x1) + "  e  x₂ = " + fracTxt(x2);
+    } else {
+      passos.push({ titulo: "Passo 4: as duas raízes", conta: "x₁ ≈ " + fmtNum(x1.dec) + "     x₂ ≈ " + fmtNum(x2.dec) });
+      resposta = "x₁ ≈ " + fmtNum(x1.dec) + "  e  x₂ ≈ " + fmtNum(x2.dec);
+    }
+  } else if (delta.isZero()) {
+    x1 = b.neg().div(dois_a); x2 = x1;
+    passos.push({
+      titulo: "Passo 3: aplique a fórmula de Bhaskara",
+      texto: "Como Δ = 0, as duas raízes são iguais (raiz dupla):",
+      conta: "x = −b / 2a = " + fracTxt(b.neg()) + " / " + fracTxt(dois_a) + " = " + fracTxt(x1)
+    });
+    resposta = "x = " + fracTxt(x1) + " (raiz dupla)";
+  } else {
+    passos.push({
+      titulo: "Passo 3: interprete o Δ negativo",
+      texto: "Como Δ < 0, a raiz quadrada de Δ não existe nos números reais. A parábola não cruza o eixo x: a equação não tem raízes reais. (Nos números complexos, as raízes seriam conjugadas.)"
+    });
+    resposta = "Não há raízes reais (Δ = " + fracTxt(delta) + " < 0).";
+  }
+  passos.push({
+    titulo: "Vértice da parábola",
+    conta: "xᵥ = −b / 2a = " + fracTxt(xv) + "     yᵥ = −Δ / 4a = " + fracTxt(yv),
+    texto: "O vértice é o ponto (" + fracTxt(xv) + "; " + fracTxt(yv) + ")."
+  });
+  return { passos, resposta, delta, x1, x2, xv, yv };
+}
+
+function solveSistemaSubst(a1, b1, c1, a2, b2, c2) {
+  const passos = [];
+  const eq1 = termoCoef(a1, "x", true) + termoCoef(b1, "y", false) + " = " + fracTxt(c1);
+  const eq2 = termoCoef(a2, "x", true) + termoCoef(b2, "y", false) + " = " + fracTxt(c2);
+  passos.push({ titulo: "Sistema dado", conta: "(I)  " + eq1 + "\n(II) " + eq2 });
+  const D = a1.mul(b2).sub(a2.mul(b1));
+  if (D.isZero()) {
+    const prop = a1.mul(c2).cmp(a2.mul(c1)) === 0 && b1.mul(c2).cmp(b2.mul(c1)) === 0;
+    if (prop) return { passos, resposta: "As duas equações dizem a mesma coisa (são proporcionais): o sistema tem infinitas soluções.", x: null, y: null };
+    return { passos, resposta: "As retas são paralelas e nunca se encontram: o sistema não tem solução.", x: null, y: null };
+  }
+  if (a1.isZero() && b1.isZero()) return { passos, resposta: "A primeira equação não tem incógnitas: sistema degenerado.", x: null, y: null };
+  /* Isole x na eq. (I) quando a1 ≠ 0; senão isole y */
+  let x, y;
+  if (!a1.isZero()) {
+    const A = c1.div(a1), B = b1.div(a1);
+    passos.push({
+      titulo: "Passo 1: isole o x na equação (I)",
+      conta: "x = " + fracTxt(A) + (B.isZero() ? "" : (B.cmp(F0) > 0 ? " − " + (B.cmp(F1) === 0 ? "" : fracTxt(B)) + "y" : " + " + (B.neg().cmp(F1) === 0 ? "" : fracTxt(B.neg())) + "y"))
+    });
+    /* substitui em (II): a2(A − B y) + b2 y = c2 */
+    const constParc = a2.mul(A);
+    const coefY = b2.sub(a2.mul(B));
+    const rhsY = c2.sub(constParc);
+    passos.push({
+      titulo: "Passo 2: substitua esse x na equação (II)",
+      conta: fracTxt(a2) + " · (" + fracTxt(A) + (B.isZero() ? "" : " − " + fracTxt(B) + "y") + ") " + termoCoef(b2, "y", false) + " = " + fracTxt(c2)
+    });
+    passos.push({
+      titulo: "Passo 3: resolva para y",
+      conta: termoCoef(coefY, "y", true) + " = " + fracTxt(c2) + (constParc.cmp(F0) > 0 ? " − " + fracTxt(constParc) : constParc.isZero() ? "" : " + " + fracTxt(constParc.neg())) + " = " + fracTxt(rhsY) + (coefY.cmp(F1) === 0 ? "" : "\ny = " + fracTxt(rhsY) + " ÷ " + fracTxt(coefY) + " = " + fracTxt(rhsY.div(coefY)))
+    });
+    y = rhsY.div(coefY);
+    x = A.sub(B.mul(y));
+    passos.push({
+      titulo: "Passo 4: volte à expressão do passo 1 e ache o x",
+      conta: "x = " + fracTxt(A) + (B.isZero() ? "" : " − " + fracTxt(B) + " · " + fracTxt(y)) + " = " + fracTxt(x)
+    });
+  } else {
+    const A = c1.div(b1), B = a1.div(b1);
+    passos.push({ titulo: "Passo 1: isole o y na equação (I)", conta: "y = " + fracTxt(A) + (B.isZero() ? "" : " − " + fracTxt(B) + "x") });
+    const constParc = b2.mul(A);
+    const coefX = a2.sub(b2.mul(B));
+    const rhsX = c2.sub(constParc);
+    y = null;
+    x = rhsX.div(coefX);
+    passos.push({
+      titulo: "Passo 2 e 3: substitua na (II) e resolva para x",
+      conta: termoCoef(coefX, "x", true) + " = " + fracTxt(rhsX) + "\nx = " + fracTxt(x)
+    });
+    y = A.sub(B.mul(x));
+    passos.push({ titulo: "Passo 4: volte e ache o y", conta: "y = " + fracTxt(A) + (B.isZero() ? "" : " − " + fracTxt(B) + " · " + fracTxt(x)) + " = " + fracTxt(y) });
+  }
+  passos.push({
+    titulo: "Conferência",
+    conta: "(I) " + fracTxt(a1) + "·" + fracTxt(x) + " + " + fracTxt(b1) + "·" + fracTxt(y) + " = " + fracTxt(a1.mul(x).add(b1.mul(y))) + " ✓   (II) " + fracTxt(a2.mul(x).add(b2.mul(y))) + " ✓"
+  });
+  return { passos, resposta: "x = " + fracTxt(x) + "  e  y = " + fracTxt(y), x, y };
+}
+
+function mmcB(a, b) { return (a / bgcd(a, b)) * b; }
+function solveFracoes(f1, op, f2) {
+  const passos = [];
+  const s1 = fracTxt(f1), s2 = fracTxt(f2);
+  let resultado;
+  if (op === "+" || op === "-") {
+    const m = mmcB(f1.d, f2.d);
+    const g1 = m / f1.d, g2 = m / f2.d;
+    const n1 = f1.n * g1, n2 = f2.n * g2;
+    passos.push({ titulo: "Passo 1: iguale os denominadores (mmc)", texto: "O mmc de " + f1.d.toString() + " e " + f2.d.toString() + " é " + m.toString() + ".", conta: s1 + " = " + n1.toString() + "/" + m.toString() + "     " + s2 + " = " + n2.toString() + "/" + m.toString() });
+    const soma = op === "+" ? n1 + n2 : n1 - n2;
+    passos.push({ titulo: "Passo 2: " + (op === "+" ? "some" : "subtraia") + " os numeradores", conta: "(" + n1.toString() + (op === "+" ? " + " : " − ") + n2.toString() + ") / " + m.toString() + " = " + soma.toString() + "/" + m.toString() });
+    resultado = new Frac(soma, m);
+    if (resultado.toString() !== soma.toString() + "/" + m.toString())
+      passos.push({ titulo: "Passo 3: simplifique", texto: "Dividindo numerador e denominador pelo mdc:", conta: soma.toString() + "/" + m.toString() + " = " + resultado.toString() });
+  } else if (op === "*") {
+    passos.push({ titulo: "Passo 1: multiplique numerador por numerador e denominador por denominador", conta: "(" + f1.n.toString() + " · " + f2.n.toString() + ") / (" + f1.d.toString() + " · " + f2.d.toString() + ") = " + (f1.n * f2.n).toString() + "/" + (f1.d * f2.d).toString() });
+    resultado = f1.mul(f2);
+    if (resultado.toString() !== (f1.n * f2.n).toString() + "/" + (f1.d * f2.d).toString())
+      passos.push({ titulo: "Passo 2: simplifique", conta: (f1.n * f2.n).toString() + "/" + (f1.d * f2.d).toString() + " = " + resultado.toString() });
+  } else {
+    if (f2.isZero()) return { erro: "Não existe divisão por zero: a segunda fração é zero." };
+    const inv = new Frac(f2.d, f2.n);
+    passos.push({ titulo: "Passo 1: dividir é multiplicar pelo inverso", texto: "Inverta a segunda fração e multiplique:", conta: s1 + " ÷ " + s2 + " = " + s1 + " × " + fracTxt(inv) });
+    resultado = f1.mul(inv);
+    passos.push({ titulo: "Passo 2: multiplique e simplifique", conta: "= " + resultado.toString() });
+  }
+  const mista = resultado.toMixedString();
+  return { passos, resultado, resposta: (op === "+" ? s1 + " + " + s2 : op === "-" ? s1 + " − " + s2 : op === "*" ? s1 + " × " + s2 : s1 + " ÷ " + s2) + " = " + resultado.toString() + (mista !== resultado.toString() ? " = " + mista : "") + " ≈ " + fmtNum(resultado.toNumber()) };
+}
+
+function solvePorcentagem(tipo, p, v) {
+  const passos = [];
+  const cem = new Frac(100n);
+  if (tipo === "de") {
+    const r = p.div(cem).mul(v);
+    passos.push({ titulo: "Passo 1: transforme a porcentagem em fração", conta: fracTxt(p) + "% = " + fracTxt(p) + "/100 = " + fmtNum(p.toNumber() / 100) });
+    passos.push({ titulo: "Passo 2: multiplique pelo valor", conta: fmtNum(p.toNumber() / 100) + " × " + fracTxt(v) + " = " + fracTxt(r) });
+    return { passos, resposta: fracTxt(p) + "% de " + fracTxt(v) + " = " + fracTxt(r) };
+  }
+  if (tipo === "quanto") {
+    if (v.isZero()) return { erro: "O valor total não pode ser zero." };
+    const r = p.div(v).mul(cem);
+    passos.push({ titulo: "Passo 1: divida a parte pelo todo", conta: fracTxt(p) + " ÷ " + fracTxt(v) + " = " + fmtNum(p.div(v).toNumber()) });
+    passos.push({ titulo: "Passo 2: multiplique por 100 para virar %", conta: fmtNum(p.div(v).toNumber()) + " × 100 = " + fmtNum(r.toNumber()) + "%" });
+    return { passos, resposta: fracTxt(p) + " é " + fmtNum(r.toNumber()) + "% de " + fracTxt(v) };
+  }
+  if (tipo === "aumento" || tipo === "desconto") {
+    const parte = p.div(cem).mul(v);
+    const r = tipo === "aumento" ? v.add(parte) : v.sub(parte);
+    passos.push({ titulo: "Passo 1: calcule " + fracTxt(p) + "% do valor", conta: fracTxt(p) + "% de " + fracTxt(v) + " = " + fracTxt(parte) });
+    passos.push({ titulo: "Passo 2: " + (tipo === "aumento" ? "some ao valor" : "subtraia do valor"), conta: fracTxt(v) + (tipo === "aumento" ? " + " : " − ") + fracTxt(parte) + " = " + fracTxt(r) });
+    return { passos, resposta: (tipo === "aumento" ? "Com aumento de " : "Com desconto de ") + fracTxt(p) + "%: " + fracTxt(r) };
+  }
+  return { erro: "Tipo inválido" };
+}
+
+function solveRegra3(a, b, c) {
+  const passos = [];
+  if (a.isZero()) return { erro: "O valor de a não pode ser zero." };
+  const x = b.mul(c).div(a);
+  passos.push({ titulo: "Passo 1: monte a proporção", texto: "Grandezas diretamente proporcionais: quando uma dobra, a outra dobra.", conta: fracTxt(a) + " está para " + fracTxt(b) + ", assim como " + fracTxt(c) + " está para x\n" + fracTxt(a) + "/" + fracTxt(b) + " = " + fracTxt(c) + "/x" });
+  passos.push({ titulo: "Passo 2: multiplique cruzado", conta: fracTxt(a) + " · x = " + fracTxt(b) + " · " + fracTxt(c) + " = " + fracTxt(b.mul(c)) });
+  passos.push({ titulo: "Passo 3: isole o x", conta: "x = " + fracTxt(b.mul(c)) + " ÷ " + fracTxt(a) + " = " + fracTxt(x) });
+  return { passos, resposta: "x = " + fracTxt(x) + (x.isInt() ? "" : " ≈ " + fmtNum(x.toNumber())), x };
+}
+
+/* ---------- Matrizes (Frac) ---------- */
+function matSoma(A, B, sinal) {
+  return A.map((linha, i) => linha.map((v, j) => sinal > 0 ? v.add(B[i][j]) : v.sub(B[i][j])));
+}
+function matMul(A, B) {
+  const n = A.length, m = B[0].length, k = B.length;
+  const R = [];
+  for (let i = 0; i < n; i++) {
+    R.push([]);
+    for (let j = 0; j < m; j++) {
+      let s = F0;
+      for (let t = 0; t < k; t++) s = s.add(A[i][t].mul(B[t][j]));
+      R[i].push(s);
+    }
+  }
+  return R;
+}
+function matTransposta(A) {
+  return A[0].map((_, j) => A.map(linha => linha[j]));
+}
+function matDet(A) {
+  const n = A.length;
+  const M = A.map(l => l.slice());
+  let det = F1, trocas = 0;
+  for (let col = 0; col < n; col++) {
+    let piv = -1;
+    for (let r = col; r < n; r++) if (!M[r][col].isZero()) { piv = r; break; }
+    if (piv === -1) return F0;
+    if (piv !== col) { const t = M[piv]; M[piv] = M[col]; M[col] = t; trocas++; }
+    const pv = M[col][col];
+    det = det.mul(pv);
+    for (let r = col + 1; r < n; r++) {
+      if (M[r][col].isZero()) continue;
+      const f = M[r][col].div(pv);
+      for (let c = col; c < n; c++) M[r][c] = M[r][c].sub(f.mul(M[col][c]));
+    }
+  }
+  return trocas % 2 === 0 ? det : det.neg();
+}
+function matInversa(A) {
+  const n = A.length;
+  const M = A.map((l, i) => l.concat(A.map((_, j) => i === j ? F1 : F0)));
+  for (let col = 0; col < n; col++) {
+    let piv = -1;
+    for (let r = col; r < n; r++) if (!M[r][col].isZero()) { piv = r; break; }
+    if (piv === -1) return null;
+    if (piv !== col) { const t = M[piv]; M[piv] = M[col]; M[col] = t; }
+    const pv = M[col][col];
+    for (let c = 0; c < 2 * n; c++) M[col][c] = M[col][c].div(pv);
+    for (let r = 0; r < n; r++) {
+      if (r === col || M[r][col].isZero()) continue;
+      const f = M[r][col];
+      for (let c = 0; c < 2 * n; c++) M[r][c] = M[r][c].sub(f.mul(M[col][c]));
+    }
+  }
+  return M.map(l => l.slice(n));
+}
+/* Sistema linear por eliminação de Gauss-Jordan (matriz aumentada n×(n+1)) */
+function solveSistemaGauss(aug) {
+  const n = aug.length;
+  const M = aug.map(l => l.slice());
+  const onde = new Array(n).fill(-1);
+  let linha = 0;
+  for (let col = 0; col < n && linha < n; col++) {
+    let piv = -1;
+    for (let r = linha; r < n; r++) if (!M[r][col].isZero()) { piv = r; break; }
+    if (piv === -1) continue;
+    const t = M[piv]; M[piv] = M[linha]; M[linha] = t;
+    onde[col] = linha;
+    const pv = M[linha][col];
+    for (let c = col; c <= n; c++) M[linha][c] = M[linha][c].div(pv);
+    for (let r = 0; r < n; r++) {
+      if (r === linha || M[r][col].isZero()) continue;
+      const f = M[r][col];
+      for (let c = col; c <= n; c++) M[r][c] = M[r][c].sub(f.mul(M[linha][c]));
+    }
+    linha++;
+  }
+  for (let r = 0; r < n; r++) {
+    let tudoZero = true;
+    for (let c = 0; c < n; c++) if (!M[r][c].isZero()) { tudoZero = false; break; }
+    if (tudoZero && !M[r][n].isZero()) return { status: "sem", sol: null };
+  }
+  for (let c = 0; c < n; c++) if (onde[c] === -1) return { status: "infinitas", sol: null };
+  const sol = new Array(n);
+  for (let c = 0; c < n; c++) sol[c] = M[onde[c]][n];
+  return { status: "unica", sol };
+}
+
+/* ---------- Estatística ---------- */
+function medianaDe(v) {
+  const n = v.length;
+  if (n === 0) return NaN;
+  return n % 2 === 1 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
+}
+function estatisticas(valores) {
+  const v = valores.slice().sort((a, b) => a - b);
+  const n = v.length;
+  const soma = v.reduce((s, x) => s + x, 0);
+  const media = soma / n;
+  const mediana = medianaDe(v);
+  const freq = new Map();
+  v.forEach(x => freq.set(x, (freq.get(x) || 0) + 1));
+  const maxF = Math.max(...freq.values());
+  const moda = maxF > 1 ? [...freq.keys()].filter(k => freq.get(k) === maxF) : [];
+  let sq = 0;
+  v.forEach(x => { sq += (x - media) * (x - media); });
+  const varPop = sq / n;
+  const varAm = n > 1 ? sq / (n - 1) : NaN;
+  /* Quartis de Tukey (metades, excluindo a mediana quando n é ímpar) */
+  let q1, q3;
+  if (n === 1) { q1 = q3 = v[0]; }
+  else if (n === 2) { q1 = v[0]; q3 = v[1]; }
+  else {
+    const meio = Math.floor(n / 2);
+    const inf = v.slice(0, meio);
+    const sup = n % 2 === 1 ? v.slice(meio + 1) : v.slice(meio);
+    q1 = medianaDe(inf); q3 = medianaDe(sup);
+  }
+  return {
+    n, soma, media, mediana, moda, min: v[0], max: v[n - 1], amplitude: v[n - 1] - v[0],
+    varPop, varAmostra: varAm, dpPop: Math.sqrt(varPop), dpAmostra: n > 1 ? Math.sqrt(varAm) : NaN,
+    q1, q3, ordenados: v
+  };
+}
+
+/* ---------- Conversões ---------- */
+const CONVERSOES = {
+  comprimento: { rotulo: "Comprimento", base: "m", unidades: {
+    mm: ["milímetro (mm)", 0.001], cm: ["centímetro (cm)", 0.01], m: ["metro (m)", 1],
+    km: ["quilômetro (km)", 1000], pol: ["polegada (in)", 0.0254], pe: ["pé (ft)", 0.3048],
+    jarda: ["jarda (yd)", 0.9144], milha: ["milha (mi)", 1609.344] } },
+  massa: { rotulo: "Massa", base: "kg", unidades: {
+    mg: ["miligrama (mg)", 0.000001], g: ["grama (g)", 0.001], kg: ["quilograma (kg)", 1],
+    t: ["tonelada (t)", 1000], lb: ["libra (lb)", 0.45359237], oz: ["onça (oz)", 0.028349523125] } },
+  temperatura: { rotulo: "Temperatura", base: "C", unidades: {
+    C: ["Celsius (°C)", "C"], F: ["Fahrenheit (°F)", "F"], K: ["Kelvin (K)", "K"] } },
+  velocidade: { rotulo: "Velocidade", base: "m/s", unidades: {
+    ms: ["metros por segundo (m/s)", 1], kmh: ["quilômetros por hora (km/h)", 1 / 3.6],
+    mph: ["milhas por hora (mph)", 0.44704], no: ["nós (kn)", 0.514444] } },
+  area: { rotulo: "Área", base: "m²", unidades: {
+    cm2: ["centímetro quadrado (cm²)", 0.0001], m2: ["metro quadrado (m²)", 1],
+    ha: ["hectare (ha)", 10000], km2: ["quilômetro quadrado (km²)", 1000000],
+    ft2: ["pé quadrado (ft²)", 0.09290304], acre: ["acre", 4046.8564224] } },
+  volume: { rotulo: "Volume", base: "L", unidades: {
+    mL: ["mililitro (mL)", 0.001], L: ["litro (L)", 1], m3: ["metro cúbico (m³)", 1000],
+    gal: ["galão americano (gal)", 3.785411784], xic: ["xícara (240 mL)", 0.24] } },
+  tempo: { rotulo: "Tempo", base: "s", unidades: {
+    s: ["segundo (s)", 1], min: ["minuto (min)", 60], h: ["hora (h)", 3600],
+    dia: ["dia", 86400], semana: ["semana", 604800], ano: ["ano (365 dias)", 31536000] } }
+};
+function converter(cat, valor, de, para) {
+  const C = CONVERSOES[cat];
+  if (!C) throw new Error("Categoria inválida");
+  if (cat === "temperatura") {
+    let c;
+    if (de === "C") c = valor;
+    else if (de === "F") c = (valor - 32) * 5 / 9;
+    else c = valor - 273.15;
+    if (para === "C") return c;
+    if (para === "F") return c * 9 / 5 + 32;
+    return c + 273.15;
+  }
+  const fDe = C.unidades[de][1], fPara = C.unidades[para][1];
+  return valor * fDe / fPara;
+}
+
+/* ---------- Raízes de função no intervalo (para o gráfico) ---------- */
+function raizesGrafico(ast, x0, x1, angulo) {
+  const f = (x) => { try { const v = avalia(ast, { x, angulo }); return isFinite(v) ? v : NaN; } catch (e) { return NaN; } };
+  const raizes = [];
+  const N = 1200;
+  let px = x0, pf = f(x0);
+  for (let i = 1; i <= N; i++) {
+    const x = x0 + (x1 - x0) * i / N;
+    const fx = f(x);
+    if (!isNaN(pf) && !isNaN(fx)) {
+      if (pf === 0) raizes.push(px);
+      else if (pf * fx < 0) {
+        let a = px, b = x, fa = pf;
+        for (let it = 0; it < 60; it++) {
+          const m = (a + b) / 2, fm = f(m);
+          if (isNaN(fm)) break;
+          if (fa * fm <= 0) b = m; else { a = m; fa = fm; }
+        }
+        raizes.push((a + b) / 2);
+      }
+    }
+    px = x; pf = fx;
+  }
+  raizes.sort((a, b) => a - b);
+  return raizes.filter((r, i) => i === 0 || Math.abs(r - raizes[i - 1]) > 1e-6);
+}
+/*MATHCORE-END*/
+</script>
+
+<script>
+/* ============================================================
+   INTERFACE — Prof. Lucas
+   ============================================================ */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, padrao) { try { const v = localStorage.getItem("proflucas." + k); return v === null ? padrao : JSON.parse(v); } catch (e) { return padrao; } },
+    set(k, v) { try { localStorage.setItem("proflucas." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let casasDec = store.get("decimais", 10);
+  let angulo = store.get("angulo", "DEG");
+
+  /* ---------- Navegação ---------- */
+  const telas = ["capa", "calc", "resolver", "grafico", "matrizes", "stats", "conversor", "historico", "sobre"];
+  function ir(nome) {
+    telas.forEach(t => $("tela-" + t).classList.toggle("ativa", t === nome));
+    document.querySelectorAll("#barraNav button").forEach(b => b.classList.toggle("ativo", b.dataset.ir === nome));
+    window.scrollTo(0, 0);
+    if (nome === "grafico") setTimeout(desenharGrafico, 30);
+    if (nome === "historico") renderHistorico();
+  }
+  document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => ir(b.dataset.ir)));
+
+  /* ---------- Histórico ---------- */
+  let historico = store.get("historico", []);
+  let histSoFav = false;
+  function salvaHistorico() { store.set("historico", historico); }
+  function addHistorico(exprTxt, resTxt) {
+    if (!exprTxt) return;
+    historico.unshift({ e: exprTxt, r: resTxt, fav: false, ts: Date.now() });
+    if (historico.length > 100) historico = historico.slice(0, 100);
+    salvaHistorico();
+  }
+  function renderHistorico() {
+    const box = $("histLista");
+    const itens = historico.filter(h => !histSoFav || h.fav);
+    if (!itens.length) {
+      box.innerHTML = '<p class="dica">' + (histSoFav ? "Nenhum favorito ainda. Toque na estrela de uma conta para guardá-la aqui." : "Nenhuma conta ainda. Use a calculadora e suas contas aparecem aqui.") + "</p>";
+      return;
+    }
+    box.innerHTML = "";
+    historico.forEach((h, idx) => {
+      if (histSoFav && !h.fav) return;
+      const div = document.createElement("div");
+      div.className = "hist-item";
+      div.innerHTML = '<div class="txt"><div class="e">' + esc(h.e) + '</div><div class="r">= ' + esc(h.r) + '</div></div>';
+      const estrela = document.createElement("button");
+      estrela.className = "estrela" + (h.fav ? " fav" : "");
+      estrela.textContent = h.fav ? "★" : "☆";
+      estrela.setAttribute("aria-label", "Favoritar");
+      estrela.addEventListener("click", (ev) => { ev.stopPropagation(); h.fav = !h.fav; salvaHistorico(); renderHistorico(); });
+      div.appendChild(estrela);
+      div.addEventListener("click", () => { calc.expr = h.e.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-"); calc.resultado = null; ir("calc"); atualizaVisor(); });
+      box.appendChild(div);
+    });
+  }
+  $("histTabTodos").addEventListener("click", () => { histSoFav = false; $("histTabTodos").classList.add("ativo"); $("histTabFav").classList.remove("ativo"); renderHistorico(); });
+  $("histTabFav").addEventListener("click", () => { histSoFav = true; $("histTabFav").classList.add("ativo"); $("histTabTodos").classList.remove("ativo"); renderHistorico(); });
+  $("histLimpar").addEventListener("click", () => { if (confirm("Apagar todo o histórico?")) { historico = []; salvaHistorico(); renderHistorico(); } });
+
+  /* ---------- Calculadora ---------- */
+  const calc = { expr: "", resultado: null, resFrac: null, mostrarFrac: true, ans: 0, ansFrac: null, segunda: false, modoFracao: store.get("modoFracao", false) };
+  const TECLAS = [
+    [{ t: "2ⁿᵈ", cls: "fn", acao: "segunda" }, { t: "(", cls: "fn", v: "(" }, { t: ")", cls: "fn", v: ")" }, { t: "⌫", cls: "apagar", acao: "apagar" }, { t: "C", cls: "limpar", acao: "limpar" }],
+    [{ t: "sin", cls: "fn", v: "sin(", a2: "asin(", t2: "sin⁻¹" }, { t: "cos", cls: "fn", v: "cos(", a2: "acos(", t2: "cos⁻¹" }, { t: "tan", cls: "fn", v: "tan(", a2: "atan(", t2: "tan⁻¹" }, { t: "π", cls: "fn", v: "π" }, { t: "%", cls: "op", v: "%" }],
+    [{ t: "ln", cls: "fn", v: "ln(", a2: "exp(", t2: "eˣ" }, { t: "log", cls: "fn", v: "log(", a2: "log2(", t2: "log₂" }, { t: "√", cls: "fn", v: "sqrt(", a2: "cbrt(", t2: "∛" }, { t: "x²", cls: "fn", v: "^2", a2: "^3", t2: "x³" }, { t: "xʸ", cls: "fn", v: "^" }],
+    [{ t: "7", cls: "num", v: "7" }, { t: "8", cls: "num", v: "8" }, { t: "9", cls: "num", v: "9" }, { t: "÷", cls: "op", v: "/", a2: "^(-1)", t2: "1/x" }, { t: "−", cls: "op", v: "-" }],
+    [{ t: "4", cls: "num", v: "4" }, { t: "5", cls: "num", v: "5" }, { t: "6", cls: "num", v: "6" }, { t: "×", cls: "op", v: "*" }, { t: "+", cls: "op", v: "+" }],
+    [{ t: "1", cls: "num", v: "1" }, { t: "2", cls: "num", v: "2" }, { t: "3", cls: "num", v: "3" }, { t: "nCr", cls: "fn", v: "C(", a2: "P(", t2: "nPr" }, { t: "x!", cls: "fn", v: "!" }],
+    [{ t: "±", cls: "fn", acao: "sinal" }, { t: "0", cls: "num", v: "0" }, { t: ",", cls: "num", v: "," }, { t: "Ans", cls: "fn", v: "Ans" }, { t: "=", cls: "igual", acao: "igual" }]
+  ];
+  const tecEl = $("teclado");
+  TECLAS.forEach(linha => linha.forEach(tecla => {
+    const b = document.createElement("button");
+    b.className = tecla.cls;
+    b.textContent = tecla.t;
+    b.dataset.rotulo = tecla.t;
+    if (tecla.t2) b.dataset.rotulo2 = tecla.t2;
+    b.addEventListener("click", () => teclaCalc(tecla, b));
+    tecEl.appendChild(b);
+  }));
+  function rotulosSegunda() {
+    tecEl.querySelectorAll("button").forEach(b => {
+      if (b.dataset.rotulo2) b.textContent = calc.segunda ? b.dataset.rotulo2 : b.dataset.rotulo;
+    });
+  }
+  function mostraExpr(s) {
+    return s.replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−")
+      .replace(/sqrt\(/g, "√(").replace(/cbrt\(/g, "∛(")
+      .replace(/asin\(/g, "sin⁻¹(").replace(/acos\(/g, "cos⁻¹(").replace(/atan\(/g, "tan⁻¹(")
+      .replace(/log2\(/g, "log₂(").replace(/pi/g, "π");
+  }
+  function atualizaVisor() {
+    $("calcExpr").textContent = mostraExpr(calc.expr);
+    const prev = $("calcPrevia"), res = $("calcRes");
+    if (calc.resultado !== null) {
+      prev.textContent = "";
+      if (calc.resFrac && calc.mostrarFrac) res.textContent = "= " + fmtFrac(calc.resFrac, casasDec);
+      else res.textContent = "= " + fmtNum(calc.resultado, casasDec);
+      return;
+    }
+    res.textContent = "";
+    if (!calc.expr) { prev.textContent = ""; return; }
+    try {
+      const ast = parseExpr(calc.expr);
+      const v = avalia(ast, { angulo, ans: calc.ans });
+      prev.textContent = "= " + fmtNum(v, casasDec);
+    } catch (e) { prev.textContent = ""; }
+  }
+  $("calcRes").parentElement.addEventListener("click", () => {
+    if (calc.resFrac) { calc.mostrarFrac = !calc.mostrarFrac; atualizaVisor(); }
+  });
+  function teclaCalc(tecla, btn) {
+    if (tecla.acao === "segunda") { calc.segunda = !calc.segunda; rotulosSegunda(); return; }
+    if (tecla.acao === "limpar") { calc.expr = ""; calc.resultado = null; calc.resFrac = null; atualizaVisor(); return; }
+    if (tecla.acao === "apagar") {
+      if (calc.resultado !== null) { calc.resultado = null; calc.resFrac = null; atualizaVisor(); return; }
+      const fins = ["sin(", "cos(", "tan(", "asin(", "acos(", "atan(", "sinh(", "cosh(", "tanh(", "log2(", "log(", "ln(", "sqrt(", "cbrt(", "abs(", "exp(", "Ans"];
+      let cortou = false;
+      for (const f of fins) if (calc.expr.endsWith(f)) { calc.expr = calc.expr.slice(0, -f.length); cortou = true; break; }
+      if (!cortou) calc.expr = calc.expr.slice(0, -1);
+      atualizaVisor(); return;
+    }
+    if (tecla.acao === "sinal") {
+      const m = calc.expr.match(/(.*?)(-?[\d][\d.,]*)$/);
+      if (m) calc.expr = m[1] + (m[2].startsWith("-") ? m[2].slice(1) : "-" + m[2]);
+      else if (!calc.expr) calc.expr = "-";
+      calc.resultado = null; atualizaVisor(); return;
+    }
+    if (tecla.acao === "igual") { calcular(); return; }
+    let v = tecla.v;
+    if (calc.segunda && tecla.a2) { v = tecla.a2; calc.segunda = false; rotulosSegunda(); }
+    if (calc.resultado !== null) {
+      if (/^[\d,(]/.test(v) || v === "π" || /^(sin|cos|tan|asin|acos|atan|ln|log|log2|sqrt|cbrt|abs|exp|C\(|P\()/.test(v)) calc.expr = "";
+      else calc.expr = "Ans";
+      calc.resultado = null; calc.resFrac = null;
+    }
+    calc.expr += v;
+    atualizaVisor();
+  }
+  function calcular() {
+    if (!calc.expr) return;
+    try {
+      const ast = parseExpr(calc.expr);
+      const v = avalia(ast, { angulo, ans: calc.ans });
+      if (typeof v !== "number" || isNaN(v)) throw new Error("Resultado indefinido");
+      if (!isFinite(v)) throw new Error("Resultado grande demais");
+      let frac = null;
+      try { frac = avaliaExato(ast, { ansFrac: calc.ansFrac }); } catch (e) { frac = null; }
+      calc.resultado = v;
+      calc.resFrac = frac;
+      calc.ans = v; calc.ansFrac = frac;
+      calc.mostrarFrac = !!frac && calc.modoFracao ? true : !!frac;
+      const resTxt = frac ? fmtFrac(frac, casasDec) : fmtNum(v, casasDec);
+      addHistorico(mostraExpr(calc.expr), resTxt);
+      atualizaVisor();
+    } catch (e) {
+      $("calcPrevia").textContent = "";
+      $("calcRes").textContent = e.message || "Erro";
+    }
+  }
+  /* chips */
+  function pintaChips() {
+    $("chipAngulo").textContent = angulo;
+    $("chipAngulo").classList.toggle("ligado", angulo === "RAD");
+    $("chipFracao").classList.toggle("ligado", calc.modoFracao);
+  }
+  $("chipAngulo").addEventListener("click", () => { angulo = angulo === "DEG" ? "RAD" : "DEG"; store.set("angulo", angulo); $("ajAngulo").value = angulo; pintaChips(); atualizaVisor(); });
+  $("chipFracao").addEventListener("click", () => { calc.modoFracao = !calc.modoFracao; store.set("modoFracao", calc.modoFracao); pintaChips(); });
+  $("chipHist").addEventListener("click", () => ir("historico"));
+  document.addEventListener("keydown", (e) => {
+    if (!$("tela-calc").classList.contains("ativa")) return;
+    if (/^[0-9]$/.test(e.key)) calc.expr += e.key;
+    else if (e.key === "," || e.key === ".") calc.expr += ",";
+    else if (["+", "-", "*", "/", "^", "%", "(", ")"].includes(e.key)) calc.expr += e.key;
+    else if (e.key === "Enter" || e.key === "=") { calcular(); e.preventDefault(); return; }
+    else if (e.key === "Backspace") { calc.expr = calc.expr.slice(0, -1); }
+    else if (e.key === "Escape") { calc.expr = ""; calc.resultado = null; }
+    else return;
+    atualizaVisor();
+  });
+
+  /* ---------- Passo a passo (UI) ---------- */
+  document.querySelectorAll("#abasSolver button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#abasSolver button").forEach(x => x.classList.toggle("ativo", x === b));
+    document.querySelectorAll(".form-solver").forEach(f => f.classList.toggle("ativo", f.id === "sol-" + b.dataset.solver));
+  }));
+  function leFrac(id) { return Frac.fromString($(id).value); }
+  function leNum(id) { const v = parseFloat(normalizaNumero($(id).value)); if (isNaN(v)) throw new Error("Preencha todos os campos com números."); return v; }
+  function renderPassos(out, dados) {
+    if (dados.erro) { out.innerHTML = '<div class="aviso-erro">' + esc(dados.erro) + "</div>"; return; }
+    let h = '<div class="passos">';
+    (dados.passos || []).forEach(p => {
+      h += '<div class="passo">' + (p.titulo ? "<h4>" + esc(p.titulo) + "</h4>" : "");
+      if (p.texto) h += "<p>" + esc(p.texto) + "</p>";
+      if (p.conta) h += '<div class="conta">' + esc(p.conta).replace(/\n/g, "<br>") + "</div>";
+      h += "</div>";
+    });
+    h += "</div>";
+    if (dados.resposta) h += '<div class="resposta-final">' + esc(dados.resposta) + "</div>";
+    out.innerHTML = h;
+  }
+  function rodaSolver(outId, fn) {
+    const out = $(outId);
+    try { renderPassos(out, fn()); } catch (e) { out.innerHTML = '<div class="aviso-erro">' + esc(e.message) + "</div>"; }
+  }
+  $("btnEq1").addEventListener("click", () => rodaSolver("outEq1", () => solveEq1(leFrac("e1a"), leFrac("e1b"), leFrac("e1c"))));
+  $("btnEq2").addEventListener("click", () => rodaSolver("outEq2", () => solveEq2(leFrac("e2a"), leFrac("e2b"), leFrac("e2c"))));
+  $("btnSist").addEventListener("click", () => rodaSolver("outSist", () => solveSistemaSubst(leFrac("s1a"), leFrac("s1b"), leFrac("s1c"), leFrac("s2a"), leFrac("s2b"), leFrac("s2c"))));
+  $("btnFrac").addEventListener("click", () => rodaSolver("outFrac", () => {
+    const d1 = leFrac("f1d"), d2 = leFrac("f2d");
+    if (d1.isZero() || d2.isZero()) return { erro: "O denominador não pode ser zero." };
+    return solveFracoes(new Frac(leFrac("f1n").n, d1.n), $("fOp").value, new Frac(leFrac("f2n").n, d2.n));
+  }));
+  $("porcTipo").addEventListener("change", () => {
+    const t = $("porcTipo").value;
+    $("porcRot1").textContent = t === "quanto" ? "Parte (valor menor)" : "Porcentagem (%)";
+    $("porcRot2").textContent = t === "quanto" ? "Todo (valor total)" : "Valor";
+  });
+  $("btnPorc").addEventListener("click", () => rodaSolver("outPorc", () => solvePorcentagem($("porcTipo").value, leFrac("porcP"), leFrac("porcV"))));
+  $("btnR3").addEventListener("click", () => rodaSolver("outR3", () => solveRegra3(leFrac("r3a"), leFrac("r3b"), leFrac("r3c"))));
+
+  /* ---------- Gráfico ---------- */
+  const graf = { cx: 0, cy: 0, escala: 28, toque: null };
+  const canvas = $("graficoCanvas");
+  const CORES = ["#e6c65c", "#63c98a", "#7db4e6"];
+  const NOMES = ["f", "g", "h"];
+  function funcoesGraf() {
+    const lista = [];
+    for (let i = 0; i < 3; i++) {
+      const txt = $("gf" + (i + 1)).value.trim();
+      if (!txt) continue;
+      try { lista.push({ ast: parseExpr(txt), cor: CORES[i], nome: NOMES[i], txt }); }
+      catch (e) { lista.push({ erro: e.message, cor: CORES[i], nome: NOMES[i], txt }); }
+    }
+    return lista;
+  }
+  function ajustaCanvas() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(330 * dpr);
+    return dpr;
+  }
+  function desenharGrafico() {
+    const dpr = ajustaCanvas();
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const escalaPx = graf.escala * dpr;
+    const ox = W / 2 + graf.cx * dpr, oy = H / 2 + graf.cy * dpr;
+    const X = (px) => (px - ox) / escalaPx, Y = (py) => (oy - py) / escalaPx;
+    const PX = (x) => ox + x * escalaPx, PY = (y) => oy - y * escalaPx;
+    /* grade */
+    ctx.strokeStyle = "#16283f"; ctx.lineWidth = 1;
+    const passoGrade = graf.escala >= 14 ? 1 : graf.escala >= 6 ? 2 : 5;
+    ctx.beginPath();
+    for (let gx = Math.floor(X(0) / passoGrade) * passoGrade; gx <= X(W); gx += passoGrade) { const px = PX(gx); ctx.moveTo(px, 0); ctx.lineTo(px, H); }
+    for (let gy = Math.floor(Y(H) / passoGrade) * passoGrade; gy <= Y(0); gy += passoGrade) { const py = PY(gy); ctx.moveTo(0, py); ctx.lineTo(W, py); }
+    ctx.stroke();
+    /* eixos */
+    ctx.strokeStyle = "#54749e"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+    /* números dos eixos */
+    ctx.fillStyle = "#9db2cc"; ctx.font = (11 * dpr) + "px sans-serif";
+    for (let gx = Math.floor(X(0) / passoGrade) * passoGrade; gx <= X(W); gx += passoGrade) {
+      if (gx === 0) continue;
+      ctx.fillText(String(gx), PX(gx) - 4 * dpr, oy + 14 * dpr);
+    }
+    for (let gy = Math.floor(Y(H) / passoGrade) * passoGrade; gy <= Y(0); gy += passoGrade) {
+      if (gy === 0) continue;
+      ctx.fillText(String(gy), ox + 5 * dpr, PY(gy) + 4 * dpr);
+    }
+    /* funções */
+    const xmin = X(0), xmax = X(W);
+    const lista = funcoesGraf();
+    lista.forEach(fn => {
+      if (fn.erro) return;
+      ctx.strokeStyle = fn.cor; ctx.lineWidth = 2.2 * dpr; ctx.beginPath();
+      let desenhando = false;
+      const passosPx = Math.max(200, Math.floor(W / dpr) * 2);
+      for (let i = 0; i <= passosPx; i++) {
+        const x = xmin + (xmax - xmin) * i / passosPx;
+        let y;
+        try { y = avalia(fn.ast, { x, angulo }); } catch (e) { y = NaN; }
+        if (!isFinite(y)) { desenhando = false; continue; }
+        const py = PY(y);
+        if (py < -H * 1.5 || py > H * 2.5) { desenhando = false; continue; }
+        if (!desenhando) { ctx.moveTo(PX(x), py); desenhando = true; } else ctx.lineTo(PX(x), py);
+      }
+      ctx.stroke();
+      /* raízes */
+      const rz = raizesGrafico(fn.ast, xmin, xmax, angulo);
+      ctx.fillStyle = "#fff";
+      rz.forEach(r => {
+        ctx.beginPath(); ctx.arc(PX(r), PY(0), 4.5 * dpr, 0, 7); ctx.fill();
+        ctx.strokeStyle = fn.cor; ctx.lineWidth = 2 * dpr; ctx.stroke();
+      });
+      fn.raizes = rz;
+    });
+    /* ponto de leitura */
+    if (graf.toque) {
+      const tx = graf.toque.x;
+      ctx.strokeStyle = "rgba(230,198,92,.55)"; ctx.lineWidth = 1.2 * dpr;
+      ctx.beginPath(); ctx.moveTo(PX(tx), 0); ctx.lineTo(PX(tx), H); ctx.stroke();
+      let texto = "x = " + fmtNum(tx, 4);
+      lista.forEach(fn => {
+        if (fn.erro) return;
+        try {
+          const y = avalia(fn.ast, { x: tx, angulo });
+          if (isFinite(y)) {
+            texto += "   " + fn.nome + "(x) = " + fmtNum(y, 4);
+            ctx.fillStyle = fn.cor;
+            ctx.beginPath(); ctx.arc(PX(tx), PY(y), 5 * dpr, 0, 7); ctx.fill();
+          }
+        } catch (e) {}
+      });
+      $("grafLeitura").textContent = texto;
+    }
+    /* lista de raízes */
+    let rh = "";
+    lista.forEach(fn => {
+      if (fn.erro) { rh += '<p class="dica" style="color:#e0655f;">' + esc(fn.nome) + "(x) = " + esc(fn.txt) + ": " + esc(fn.erro) + "</p>"; return; }
+      if (fn.raizes && fn.raizes.length)
+        rh += '<p class="dica"><span class="cor-f" style="background:' + fn.cor + '"></span>Raízes de ' + esc(fn.nome) + "(x) neste intervalo: " + fn.raizes.map(r => fmtNum(r, 6)).join("  ·  ") + "</p>";
+      else if (fn.raizes)
+        rh += '<p class="dica"><span class="cor-f" style="background:' + fn.cor + '"></span>' + esc(fn.nome) + "(x) não cruza o eixo x no intervalo visível.</p>";
+    });
+    $("grafRaizes").innerHTML = rh;
+  }
+  $("btnGraf").addEventListener("click", desenharGrafico);
+  ["gf1", "gf2", "gf3"].forEach(id => $(id).addEventListener("change", desenharGrafico));
+  $("gzIn").addEventListener("click", () => { graf.escala = Math.min(400, graf.escala * 1.3); desenharGrafico(); });
+  $("gzOut").addEventListener("click", () => { graf.escala = Math.max(2, graf.escala / 1.3); desenharGrafico(); });
+  $("gzReset").addEventListener("click", () => { graf.cx = 0; graf.cy = 0; graf.escala = 28; graf.toque = null; $("grafLeitura").textContent = "Toque no gráfico para ler os valores."; desenharGrafico(); });
+  const ponteiros = new Map();
+  let arrasto = null, pincaDist = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ponteiros.size === 2) {
+      const pts = [...ponteiros.values()];
+      pincaDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      arrasto = null;
+    } else {
+      arrasto = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: graf.cx, cy: graf.cy, moveu: false };
+    }
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!ponteiros.has(e.pointerId)) return;
+    ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ponteiros.size === 2) {
+      const pts = [...ponteiros.values()];
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (pincaDist > 0 && d > 0) { graf.escala = Math.max(2, Math.min(400, graf.escala * d / pincaDist)); desenharGrafico(); }
+      pincaDist = d;
+      return;
+    }
+    if (!arrasto || arrasto.id !== e.pointerId) return;
+    const dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) arrasto.moveu = true;
+    if (arrasto.moveu) {
+      graf.cx = arrasto.cx + dx; graf.cy = arrasto.cy + dy;
+      desenharGrafico();
+    }
+  });
+  function fimPonteiro(e) {
+    ponteiros.delete(e.pointerId);
+    if (ponteiros.size < 2) pincaDist = 0;
+    if (arrasto && arrasto.id === e.pointerId) {
+      if (!arrasto.moveu) {
+        const r = canvas.getBoundingClientRect();
+        const ox = r.width / 2 + graf.cx;
+        graf.toque = { x: ((e.clientX - r.left) - ox) / graf.escala };
+        desenharGrafico();
+      }
+      arrasto = null;
+    }
+  }
+  canvas.addEventListener("pointerup", fimPonteiro);
+  canvas.addEventListener("pointercancel", fimPonteiro);
+  canvas.addEventListener("wheel", (e) => { e.preventDefault(); graf.escala = Math.max(2, Math.min(400, graf.escala * (e.deltaY < 0 ? 1.12 : 0.9))); desenharGrafico(); }, { passive: false });
+  $("btnTabela").addEventListener("click", () => {
+    const out = $("tabOut");
+    try {
+      const ini = leNum("tabIni"), fim = leNum("tabFim"), passo = leNum("tabPasso");
+      if (passo <= 0) throw new Error("O passo deve ser positivo.");
+      if ((fim - ini) / passo > 200) throw new Error("Intervalo grande demais para a tabela.");
+      const lista = funcoesGraf().filter(f => !f.erro);
+      if (!lista.length) throw new Error("Digite ao menos uma função válida.");
+      let h = '<table class="tabela"><tr><th>x</th>' + lista.map(f => "<th>" + f.nome + "(x)</th>").join("") + "</tr>";
+      for (let x = ini; x <= fim + 1e-12; x += passo) {
+        h += "<tr><td>" + fmtNum(x, 6) + "</td>";
+        lista.forEach(f => {
+          let y;
+          try { y = avalia(f.ast, { x, angulo }); } catch (e) { y = NaN; }
+          h += "<td>" + (isFinite(y) ? fmtNum(y, 6) : "—") + "</td>";
+        });
+        h += "</tr>";
+      }
+      out.innerHTML = h + "</table>";
+    } catch (e) { out.innerHTML = '<div class="aviso-erro">' + esc(e.message) + "</div>"; }
+  });
+  window.addEventListener("resize", () => { if ($("tela-grafico").classList.contains("ativa")) desenharGrafico(); });
+
+  /* ---------- Matrizes e sistemas ---------- */
+  function montaGrade(el, linhas, colunas, valores) {
+    el.style.gridTemplateColumns = "repeat(" + colunas + ", 1fr)";
+    el.innerHTML = "";
+    for (let i = 0; i < linhas * colunas; i++) {
+      const inp = document.createElement("input");
+      inp.inputMode = "decimal";
+      inp.value = valores && valores[i] !== undefined ? valores[i] : (i % (colunas + 1) === 0 ? "1" : "0");
+      el.appendChild(inp);
+    }
+  }
+  function leGrade(el, linhas, colunas) {
+    const inputs = el.querySelectorAll("input");
+    const M = [];
+    for (let i = 0; i < linhas; i++) {
+      M.push([]);
+      for (let j = 0; j < colunas; j++) M[i].push(Frac.fromString(inputs[i * colunas + j].value || "0"));
+    }
+    return M;
+  }
+  function escreveGrade(el, M) {
+    const inputs = el.querySelectorAll("input");
+    M.forEach((linha, i) => linha.forEach((v, j) => { inputs[i * M[0].length + j].value = fracTxt(v); }));
+  }
+  function matHTML(M) {
+    return '<div class="mat-res"><table>' + M.map(l => "<tr>" + l.map(v => "<td>" + esc(fracTxt(v)) + "</td>").join("") + "</tr>").join("") + "</table></div>";
+  }
+  let matTam = 2;
+  function montaMatrizes() {
+    montaGrade($("gradeA"), matTam, matTam, matTam === 2 ? ["1", "2", "3", "4"] : null);
+    montaGrade($("gradeB"), matTam, matTam, null);
+  }
+  $("matTam").addEventListener("change", () => { matTam = parseInt($("matTam").value); montaMatrizes(); $("matOut").innerHTML = ""; });
+  document.querySelectorAll("[data-mop]").forEach(b => b.addEventListener("click", () => {
+    const out = $("matOut");
+    try {
+      const A = leGrade($("gradeA"), matTam, matTam);
+      const B = leGrade($("gradeB"), matTam, matTam);
+      const op = b.dataset.mop;
+      if (op === "soma") out.innerHTML = "<h3 class='sub'>A + B</h3>" + matHTML(matSoma(A, B, 1));
+      else if (op === "sub") out.innerHTML = "<h3 class='sub'>A − B</h3>" + matHTML(matSoma(A, B, -1));
+      else if (op === "mul") out.innerHTML = "<h3 class='sub'>A × B</h3>" + matHTML(matMul(A, B));
+      else if (op === "detA") out.innerHTML = '<div class="resposta-final">det(A) = ' + esc(fracTxt(matDet(A))) + "</div>";
+      else if (op === "detB") out.innerHTML = '<div class="resposta-final">det(B) = ' + esc(fracTxt(matDet(B))) + "</div>";
+      else if (op === "trA") out.innerHTML = "<h3 class='sub'>Aᵀ (transposta)</h3>" + matHTML(matTransposta(A));
+      else if (op === "invA" || op === "invB") {
+        const M = op === "invA" ? A : B, nome = op === "invA" ? "A" : "B";
+        const inv = matInversa(M);
+        out.innerHTML = inv ? "<h3 class='sub'>" + nome + "⁻¹</h3>" + matHTML(inv) + '<p class="dica">Confira: ' + nome + " × " + nome + '⁻¹ deve dar a matriz identidade.</p>' : '<div class="aviso-erro">A matriz ' + nome + " não tem inversa (determinante zero).</div>";
+      } else if (op === "trocar") {
+        escreveGrade($("gradeA"), B); escreveGrade($("gradeB"), A);
+        out.innerHTML = '<p class="dica">Matrizes trocadas.</p>';
+      }
+    } catch (e) { out.innerHTML = '<div class="aviso-erro">' + esc(e.message) + "</div>"; }
+  }));
+  let sisTam = 2;
+  function montaSistema() { montaGrade($("gradeSis"), sisTam, sisTam + 1, sisTam === 2 ? ["1", "1", "5", "1", "-1", "1"] : null); }
+  $("sisTam").addEventListener("change", () => { sisTam = parseInt($("sisTam").value); montaSistema(); $("sisOut").innerHTML = ""; });
+  $("btnSis").addEventListener("click", () => {
+    const out = $("sisOut");
+    try {
+      const aug = leGrade($("gradeSis"), sisTam, sisTam + 1);
+      const r = solveSistemaGauss(aug);
+      const vars = ["x", "y", "z", "w"];
+      if (r.status === "unica") {
+        out.innerHTML = '<div class="resposta-final">' + r.sol.map((v, i) => vars[i] + " = " + fracTxt(v)).join(" &nbsp;·&nbsp; ") + "</div>" +
+          '<p class="dica">Solução exata, em frações, pela eliminação de Gauss.</p>';
+        addHistorico("Sistema " + sisTam + "×" + sisTam, r.sol.map((v, i) => vars[i] + "=" + fracTxt(v)).join(", "));
+      } else if (r.status === "sem") out.innerHTML = '<div class="aviso-erro">O sistema não tem solução: as equações se contradizem.</div>';
+      else out.innerHTML = '<div class="aviso-erro">O sistema tem infinitas soluções: as equações não determinam uma única resposta.</div>';
+    } catch (e) { out.innerHTML = '<div class="aviso-erro">' + esc(e.message) + "</div>"; }
+  });
+
+  /* ---------- Estatística ---------- */
+  $("btnStats").addEventListener("click", () => {
+    const out = $("statsOut");
+    try {
+      const txt = $("statsIn").value.trim();
+      /* Separadores: "; ", quebra de linha, ", " (vírgula+espaço) e espaços.
+         Vírgula sem espaço é decimal brasileiro (1,5). "2,4,4" vira lista. */
+      let tokens = [];
+      txt.split(/[;\n]+/).forEach(parte => {
+        parte.split(/,\s+|\s+/).forEach(tok => {
+          tok = tok.trim();
+          if (!tok) return;
+          if ((tok.match(/,/g) || []).length >= 2) tok.split(",").forEach(q => { if (q !== "") tokens.push(q); });
+          else tokens.push(tok.replace(/,$/, ""));
+        });
+      });
+      const valores = tokens.map(q => parseFloat(normalizaNumero(q))).filter(v => !isNaN(v));
+      if (valores.length < 1) throw new Error("Digite ao menos um valor.");
+      const st = estatisticas(valores);
+      const item = (rot, val) => '<div class="stat-item"><small>' + rot + "</small><b>" + val + "</b></div>";
+      out.innerHTML =
+        '<p class="dica">Valores ordenados: ' + st.ordenados.map(v => fmtNum(v, 6)).join(" · ") + "</p>" +
+        '<div class="stat-grade">' +
+        item("Quantidade (n)", st.n) +
+        item("Soma", fmtNum(st.soma, casasDec)) +
+        item("Média", fmtNum(st.media, casasDec)) +
+        item("Mediana", fmtNum(st.mediana, casasDec)) +
+        item("Moda", st.moda.length ? st.moda.map(v => fmtNum(v, 6)).join(", ") : "não há (amodal)") +
+        item("Mínimo / Máximo", fmtNum(st.min, 6) + " / " + fmtNum(st.max, 6)) +
+        item("Amplitude", fmtNum(st.amplitude, casasDec)) +
+        item("1º quartil (Q1)", fmtNum(st.q1, casasDec)) +
+        item("3º quartil (Q3)", fmtNum(st.q3, casasDec)) +
+        item("Variância populacional", fmtNum(st.varPop, casasDec)) +
+        item("Desvio padrão populacional", fmtNum(st.dpPop, casasDec)) +
+        item("Variância amostral", isNaN(st.varAmostra) ? "—" : fmtNum(st.varAmostra, casasDec)) +
+        item("Desvio padrão amostral", isNaN(st.dpAmostra) ? "—" : fmtNum(st.dpAmostra, casasDec)) +
+        "</div>" +
+        '<p class="dica">Use o desvio populacional quando a lista é o conjunto inteiro; o amostral, quando a lista é uma amostra de um conjunto maior.</p>';
+      addHistorico("Estatística (" + st.n + " valores)", "média " + fmtNum(st.media, 4));
+    } catch (e) { out.innerHTML = '<div class="aviso-erro">' + esc(e.message) + "</div>"; }
+  });
+
+  /* ---------- Conversor ---------- */
+  const catSel = $("convCat"), deSel = $("convDe"), paraSel = $("convPara");
+  Object.keys(CONVERSOES).forEach(k => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = CONVERSOES[k].rotulo;
+    catSel.appendChild(o);
+  });
+  catSel.value = "velocidade";
+  function montaUnidades() {
+    const unidades = CONVERSOES[catSel.value].unidades;
+    deSel.innerHTML = ""; paraSel.innerHTML = "";
+    Object.keys(unidades).forEach(k => {
+      const o1 = document.createElement("option"); o1.value = k; o1.textContent = unidades[k][0]; deSel.appendChild(o1);
+      const o2 = document.createElement("option"); o2.value = k; o2.textContent = unidades[k][0]; paraSel.appendChild(o2);
+    });
+    if (catSel.value === "velocidade") { deSel.value = "kmh"; paraSel.value = "ms"; }
+    else if (catSel.value === "comprimento") { deSel.value = "m"; paraSel.value = "cm"; }
+    else if (catSel.value === "temperatura") { deSel.value = "F"; paraSel.value = "C"; }
+    calcConversao();
+  }
+  function calcConversao() {
+    try {
+      const v = parseFloat(normalizaNumero($("convVal").value));
+      if (isNaN(v)) { $("convRes").textContent = ""; $("convFormula").textContent = ""; return; }
+      const r = converter(catSel.value, v, deSel.value, paraSel.value);
+      const u = CONVERSOES[catSel.value].unidades;
+      const simb = (k) => { const m = u[k][0].match(/\(([^)]+)\)/); return m ? m[1] : k; };
+      const nomeDe = u[deSel.value][0].replace(/\s*\(.*\)/, ""), nomePara = u[paraSel.value][0].replace(/\s*\(.*\)/, "");
+      $("convRes").textContent = fmtNum(v, 8) + " " + simb(deSel.value) + " = " + fmtNum(r, casasDec) + " " + simb(paraSel.value);
+      $("convFormula").textContent = nomeDe + " → " + nomePara;
+    } catch (e) { $("convRes").textContent = e.message; }
+  }
+  catSel.addEventListener("change", montaUnidades);
+  [deSel, paraSel].forEach(s => s.addEventListener("change", calcConversao));
+  $("convVal").addEventListener("input", calcConversao);
+  $("btnTrocarConv").addEventListener("click", () => { const t = deSel.value; deSel.value = paraSel.value; paraSel.value = t; calcConversao(); });
+
+  /* ---------- Ajustes ---------- */
+  $("ajDecimais").value = String(casasDec);
+  $("ajAngulo").value = angulo;
+  $("ajDecimais").addEventListener("change", () => { casasDec = parseInt($("ajDecimais").value); store.set("decimais", casasDec); atualizaVisor(); });
+  $("ajAngulo").addEventListener("change", () => { angulo = $("ajAngulo").value; store.set("angulo", angulo); pintaChips(); atualizaVisor(); });
+
+  /* ---------- Início ---------- */
+  montaMatrizes();
+  montaSistema();
+  montaUnidades();
+  pintaChips();
+  atualizaVisor();
+})();
+</script>
+</body>
+</html>
