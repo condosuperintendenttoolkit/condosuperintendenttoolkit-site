@@ -295,6 +295,64 @@
         <div class="kicker">The Founding Pilot</div>
         <h2>A founding group, formed company by company.</h2>
         <p>CST is forming its founding pilot group with the first property management and facilities companies. The pilot runs in one of your buildings, with scope and goals defined together before anything begins, and its start is confirmed company by company.</p>
+        <p>The founding pilot is free for 60 days, in one of your buildings. It begins with registration: complete the registration form below, and your company&rsquo;s place in the founding group is recorded. There is no anonymous test.</p>
+        <!-- ============================================================
+             PILOT REGISTRATION — house forms service (since 2026-12-27).
+             This form posts to our own endpoint at
+             painel.condosuperintendenttoolkit.com/forms-api/piloto-cst
+             Every registration is saved on our own server and emailed
+             to admin@condosuperintendenttoolkit.com; on success the
+             visitor sees the confirmation below, with the reference ID.
+             ============================================================ -->
+        <form id="pilot-form" action="https://painel.condosuperintendenttoolkit.com/forms-api/piloto-cst" method="POST" style="border:1px solid var(--gold-soft);background:#fdf8ea;padding:20px 18px 8px;margin:18px 0 14px;">
+          <div style="font-size:18px;color:var(--green-700);font-weight:bold;margin-bottom:4px;">Register for the founding pilot</div>
+          <label for="pf-name" style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;">Your name *</label>
+          <input id="pf-name" type="text" name="name" autocomplete="name" required style="width:100%;padding:12px;font-family:Georgia,'Times New Roman',serif;font-size:16px;border:1px solid var(--gold-soft);background:#ffffff;color:var(--ink);">
+          <label for="pf-company" style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;">Company *</label>
+          <input id="pf-company" type="text" name="company" autocomplete="organization" required style="width:100%;padding:12px;font-family:Georgia,'Times New Roman',serif;font-size:16px;border:1px solid var(--gold-soft);background:#ffffff;color:var(--ink);">
+          <label for="pf-email" style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;">Work email *</label>
+          <input id="pf-email" type="email" name="email" autocomplete="email" required style="width:100%;padding:12px;font-family:Georgia,'Times New Roman',serif;font-size:16px;border:1px solid var(--gold-soft);background:#ffffff;color:var(--ink);">
+          <label for="pf-building" style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;">Building for the pilot (name and address) *</label>
+          <input id="pf-building" type="text" name="building" required style="width:100%;padding:12px;font-family:Georgia,'Times New Roman',serif;font-size:16px;border:1px solid var(--gold-soft);background:#ffffff;color:var(--ink);">
+          <input type="hidden" name="src" value="piloto-cst">
+          <input type="hidden" name="source" value="platform-demo">
+          <button class="cta" type="submit" style="cursor:pointer;margin:20px 0 14px;">Register for the pilot</button>
+          <p id="pilot-error" style="display:none;font-size:14.5px;line-height:1.55;color:#a4442f;">We could not complete your registration. Please try again, or write to <a href="mailto:contact@condosuperintendenttoolkit.com?subject=Founding%20pilot%20registration">contact@condosuperintendenttoolkit.com</a> and we will register your company directly.</p>
+        </form>
+        <div id="pilot-done" role="status" style="display:none;border:1px solid var(--gold);background:#fdf8ea;padding:20px 18px;margin:18px 0 14px;">
+          <p style="margin-bottom:8px;"><strong style="color:var(--green-700);">Registration received.</strong> Your company&rsquo;s place in the founding pilot group is recorded, and your registration was sent to our team. We will contact you at the email you provided to define the scope and the start date together.</p>
+          <p style="margin-bottom:0;">Your registration reference is <strong id="pilot-ref" style="color:var(--green-700);"></strong>.</p>
+        </div>
+        <script>
+        (function(){
+          var form=document.getElementById('pilot-form');
+          if(!form||!window.fetch){return;}
+          form.addEventListener('submit',function(ev){
+            ev.preventDefault();
+            var btn=form.querySelector('button[type="submit"]');
+            var err=document.getElementById('pilot-error');
+            if(err){err.style.display='none';}
+            if(btn){btn.disabled=true;btn.textContent='Sending\u2026';}
+            fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){
+              return r.json().then(function(j){return {ok:r.ok,j:j};});
+            }).then(function(res){
+              if(res.ok&&res.j&&res.j.ok){
+                form.style.display='none';
+                var ref=document.getElementById('pilot-ref');
+                if(ref){ref.textContent=res.j.id||'';}
+                var d=document.getElementById('pilot-done');
+                if(d){d.style.display='block';}
+              }else{
+                if(btn){btn.disabled=false;btn.textContent='Register for the pilot';}
+                if(err){err.style.display='block';}
+              }
+            }).catch(function(){
+              if(btn){btn.disabled=false;btn.textContent='Register for the pilot';}
+              if(err){err.style.display='block';}
+            });
+          });
+        })();
+        </script>
         <p>Companies that adopt the platform on an annual plan align the rollout on a video call with CST leadership, so the first building goes live with the operation, the team and the goals already agreed.</p>
       </section>
 
