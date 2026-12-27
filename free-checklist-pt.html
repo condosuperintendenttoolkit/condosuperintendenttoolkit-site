@@ -436,15 +436,14 @@ footer h4.foot-brand{font-size:1.22rem;display:flex;align-items:center;gap:11px}
         <h3>Receba o checklist gratuito</h3>
         <p class="small">Diga para onde enviar. Você recebe o PDF por e-mail, além de dicas práticas ocasionais para superintendentes, da equipe CST. (O PDF está em inglês.)</p>
         <!-- ============================================================
-             FORM BACKEND — ACTION REQUIRED BEFORE THIS FORM CAN RECEIVE SUBMISSIONS
-             The site is static and has no form backend yet. To activate:
-             1. Create a free account at formspree.io with contact@condosuperintendenttoolkit.com
-             2. Create a new form there and copy its form ID
-             3. Replace YOUR_FORM_ID in the form action below with that ID
-             The form then emails every signup to the brand inbox and
-             redirects the visitor to checklist-thanks-pt.html (see _next).
+             FORM BACKEND — house forms service (since 2026-12-27).
+             This form posts to our own endpoint at
+             painel.condosuperintendenttoolkit.com/forms-api/checklist-cst
+             (migrated from Formspree). Every signup is saved on our own
+             server and emailed to admin@condosuperintendenttoolkit.com;
+             on success the visitor goes to checklist-thanks-pt.html (see _next).
              ============================================================ -->
-        <form id="cf-form" action="https://formspree.io/f/mzerrykl" method="POST">
+        <form id="cf-form" action="https://painel.condosuperintendenttoolkit.com/forms-api/checklist-cst" method="POST">
           <label for="cf-name">Seu nome</label>
           <input id="cf-name" type="text" name="name" autocomplete="name" placeholder="ex.: Alex Martin">
           <label for="cf-email">E-mail *</label>
