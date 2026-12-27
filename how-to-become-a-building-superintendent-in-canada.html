@@ -451,8 +451,35 @@ footer h4.foot-brand{font-size:1.22rem;display:flex;align-items:center;gap:11px}
 
     <div class="cta-box reveal">
       <h3>See the job as a daily routine</h3>
-      <p>Download the free <strong>Daily Superintendent Checklist</strong> — the start-of-shift, rounds, systems, garbage, amenities, safety and handover checks a condo superintendent runs every day, in a printable one-to-two-page format.</p>
-      <a class="btn" href="free-checklist.html">Download the free checklist</a>
+      <p>Get the free <strong>Daily Superintendent Checklist</strong> — the start-of-shift, rounds, systems, garbage, amenities, safety and handover checks a condo superintendent runs every day, in a printable one-to-two-page format. Fill in the short form and download it on the next page.</p>
+      <style>
+        .capture-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:left}
+        .capture-form label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+        .capture-form label:first-of-type{margin-top:0}
+        .capture-form input,.capture-form select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.98rem;color:var(--ink);background:#fff;box-sizing:border-box}
+        .capture-form input:focus,.capture-form select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,148,136,.15)}
+        .capture-form .btn{margin-top:20px;cursor:pointer;border:none}
+      </style>
+      <form class="capture-form" action="https://painel.condosuperintendenttoolkit.com/forms-api/checklist-cst" method="POST">
+        <label for="ca-name">Your name</label>
+        <input id="ca-name" type="text" name="name" autocomplete="name" placeholder="e.g. Alex Martin">
+        <label for="ca-email">Email address *</label>
+        <input id="ca-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="ca-role">Your role</label>
+        <select id="ca-role" name="role">
+          <option value="superintendent">Building Superintendent</option>
+          <option value="assistant-relief">Assistant / Relief Superintendent</option>
+          <option value="cleaner">Cleaning Team</option>
+          <option value="property-manager">Property Manager</option>
+          <option value="newcomer">New to the profession</option>
+          <option value="other">Other</option>
+        </select>
+        <input type="hidden" name="_subject" value="New checklist request — CST website">
+        <input type="hidden" name="_next" value="https://condosuperintendenttoolkit.com/checklist-thanks.html">
+        <input type="hidden" name="src" value="carreira">
+        <input type="hidden" name="source" value="artigo-carreira">
+        <button class="btn" type="submit">Send me the checklist</button>
+      </form>
     </div>
 
     <h2>What employers and property managers screen for</h2>
